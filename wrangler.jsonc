@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "iveta-smolkova-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Worker se spouští jen pro API, vše ostatní jde rovnou ze statických souborů.
+    "run_worker_first": ["/api/*"]
+  }
+  // Vazby na D1 a R2 a cron přibudou v krocích 3 a 6, až budou zdroje založené.
+}

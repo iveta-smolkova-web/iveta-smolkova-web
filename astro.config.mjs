@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
+// Stránky se generují staticky do dist/. API a cron běží ve Workeru (worker/),
+// který statické soubory servíruje přes vazbu ASSETS – viz wrangler.jsonc.
 export default defineConfig({
   site: 'https://ivetasmolkova.cz',
-  integrations: [tailwind(), sitemap()],
   output: 'static',
-  build: {
-    format: 'directory'
-  }
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  vite: { plugins: [tailwindcss()] },
 });

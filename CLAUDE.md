@@ -1,0 +1,53 @@
+# ivetasmolkova-web
+
+Web realitní makléřky Ivety Smolkové. Astro (statický výstup) + Tailwind,
+API a cron v Cloudflare Workeru, data v D1, fotky v R2.
+Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
+
+## Pravidla
+
+- Jazyk webu je čeština, tón lidský, ne úřední.
+- Žádná placená služba ze zahraničí na Diamond Living.
+- Vše musí běžet na bezplatném tarifu Cloudflare. Stránky generovat staticky.
+- Žádné tajné klíče v repozitáři, jen jako secrets ve Workeru.
+- Před odesláním čehokoli ven nebo smazáním dat se zeptat.
+
+## Jak je to poskládané
+
+- `src/` – stránky, layouty a komponenty Astro. Sestaví se do `dist/`.
+- `worker/` – Worker. Obsluhuje jen `/api/*` a cron, zbytek jde ze statických souborů.
+- `migrations/` – schéma D1.
+- `redirects/` – přesměrování starých adres z WordPressu.
+- `public/brand/` – logo, portrét, favicon.
+
+Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.
+Texty z něj lze převzít, kód ne.
+
+## Příkazy
+
+- `npm run dev` – vývoj stránek
+- `npm run build` – sestavení do `dist/`
+- `npm run preview` – sestavení a lokální běh i s Workerem
+- `npm run check` – kontrola typů
+- `npm run deploy` – nasazení (jinak se nasazuje z GitHubu po commitu do `main`)
+
+## Odchylky od původní kostry
+
+- Tailwind 4 nemá `tailwind.config.mjs`. Barvy a písma značky jsou v `src/styles/global.css` v bloku `@theme`.
+- Adaptér `@astrojs/cloudflare` se nepoužívá. Stránky jsou čistě statické a API má vlastní Worker ve `worker/`.
+
+## Před přepnutím na ostrou doménu
+
+- Odstranit `noindex` z `src/layouts/Base.astro`.
+
+## Pořadí prací
+
+1. Repozitář, Astro, Tailwind, nasazení na testovací adresu.
+2. Značka v Tailwindu, layout, úvod a kontakt.
+3. Migrace databáze, formulář leadu s Turnstile a zápisem do D1.
+4. Zápis leadu do puls-crm. Nejdřív přečíst jeho schéma a navrhnout mapování.
+5. Stránky nabídky nad ručně vloženými zkušebními inzeráty.
+6. Import ze zdroje, až bude jasné, co dá Proradost.
+7. Chatbot s odhadem jako ostrůvek, logika do Workeru.
+8. Měření, cookie lišta, noční stahování čísel.
+9. Přesměrování starých adres a přepnutí domény.
