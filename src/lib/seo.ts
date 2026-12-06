@@ -125,3 +125,23 @@ export function serviceJsonLd(siteUrl: string, service: { name: string; descript
     areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
   };
 }
+
+/** Strukturovaná data článku. Autorkou je Iveta z agentJsonLd. */
+export function articleJsonLd(
+  siteUrl: string,
+  article: { slug: string; title: string; description: string; date: string; modified: string },
+) {
+  const url = siteUrl.replace(/\/$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.modified,
+    inLanguage: 'cs',
+    mainEntityOfPage: `${url}/blog/${article.slug}`,
+    author: { '@id': `${url}/#iveta` },
+    publisher: { '@id': `${url}/#agent` },
+  };
+}

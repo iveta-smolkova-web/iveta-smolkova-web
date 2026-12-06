@@ -37,7 +37,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `src/` – stránky, layouty a komponenty Astro. Sestaví se do `dist/`.
 - `worker/` – Worker. Obsluhuje jen `/api/*` a cron, zbytek jde ze statických souborů.
 - `migrations/` – schéma D1.
-- `redirects/_redirects` – přesměrování starých adres z WordPressu. `npm run build` ho kopíruje do `dist/`. Blog, rubriky, štítky a e-book jdou zatím dočasně (302) na úvod, dokud nový web nemá články a e-book.
+- `redirects/_redirects` – přesměrování starých adres z WordPressu. `npm run build` ho kopíruje do `dist/`. Staré články z roku 2019, rubriky a štítky vedou na `/blog`, e-book zatím dočasně (302) na úvod. Pravidlo `/blog/*` tam být nesmí, přebilo by převedené články.
 - `public/brand/` – logo, portrét, favicon. Na webu se používá `iveta-logo.png` (oříznuté na obsah), `iveta-logo-full.png` s okraji zůstává pro strukturovaná data.
 - Na telefonu stojí Iveta v úvodu hned vedle textu (malý výřez na lince nad tlačítkem), velký výřez je až od šířky `md`.
 - Karty inzerátů mají fotku v poměru 4 : 3 (`ratio="classic"`), stejně jako zdrojové fotky, ať se neořízne vodoznak vizualizace.
@@ -165,6 +165,13 @@ Texty z něj lze převzít, kód ne.
 - Kroky pronájmu (`rentSteps`) a stránku O mně musí před spuštěním potvrdit Iveta. O mně obsahuje jen doložená fakta, vlastní příběh se doplní, až ho dodá.
 - Závěrečná výzva na podstránkách je `src/components/CtaBand.astro` (bez postavy).
 - Hodnocení (Review) do strukturovaných dat nedávat, vlastní reference na vlastním webu vyhledávače neberou.
+
+## Články
+
+- `/blog` a `/blog/<slug>`. Šest článků z roku 2026 je převzatých ze starého webu na stejných adresách. Metadata jsou v `src/data/clanky.json`, texty jako vyčištěné HTML v `src/data/clanky/`, obrázky v `public/clanky/`. Načítá je `src/lib/clanky.ts`, vzhled textu je třída `.article` v `global.css`.
+- Při převodu se měnily jen titulky, pomlčky v textu (nahrazené čárkou), závěrečná výzva starého webu a ilustrační obrázky (pryč). Odkazy na zdroje zůstaly.
+- Články z roku 2019 (autor „admin“, zastaralé nebo mimo obor) se nepřevádějí.
+- U článku je vždy datum a upozornění, že sazby a zákony platí k datu vydání.
 
 ## Adresa
 

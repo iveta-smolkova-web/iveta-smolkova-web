@@ -205,3 +205,20 @@
     navigation: none;
   }
 }
+
+/* Text článku (src/pages/blog/[slug].astro). HTML je převzaté ze starého webu, proto se styluje podle značek. */
+.article { font-size: 1.125rem; line-height: 1.75; color: var(--color-slate-700); }
+.article > * + * { margin-top: 1.25rem; }
+.article h2 { margin-top: 2.75rem; font-family: var(--font-sans); font-size: 1.625rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-petrol-900); }
+.article strong { color: var(--color-ink-900); }
+.article a { color: var(--color-petrol-500); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.article ul, .article ol { padding-left: 1.4rem; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li + li { margin-top: 0.5rem; }
+.article figure { margin-top: 2rem; margin-bottom: 2rem; }
+.article img { width: 100%; height: auto; border-radius: 1rem; }
+.article .table-wrap { overflow-x: auto; }
+.article table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+.article th, .article td { border-top: 1px solid var(--color-line); padding: 0.75rem 0.75rem 0.75rem 0; text-align: left; vertical-align: top; }
+.article th { font-weight: 700; color: var(--color-ink-900); }

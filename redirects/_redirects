@@ -15,14 +15,24 @@
 /sample-page / 301
 /sample-page/ / 301
 
-# Dočasně (302), dokud nový web nemá e-book a články. Až budou, nahradit trvalým přesměrováním na konkrétní stránky.
+# Šest článků z roku 2026 je převedených na stejných adresách /blog/<slug>, proto tu není /blog/*.
+# Staré články z roku 2019 (zastaralé, mimo obor) vedou na přehled článků.
+/blog/vicegeneracni-bydleni-jake-jsou-jeho-vyhody-a-nevyhody/ /blog 301
+/blog/potrebujete-novou-sedacku/ /blog 301
+/blog/relaxujte-chytre-a-vsemi-smysly/ /blog 301
+/blog/nizsi-najem-vyssi-vynos-jak-spravne-nastavit-cenu/ /blog 301
+/blog/ceny-bytu-opet-raketove-rostou/ /blog 301
+/blog/jak-se-bydli-ve-meste-a-jak-na-venkove/ /blog 301
+/blog/jak-si-usporadat-dum-a-zit-stastneji-zkuste-to-podle-feng-suej/ /blog 301
+/blog/hypoteka-pres-financniho-poradce-opravdu-jej-potrebujete/ /blog 301
+/blog/ted-je-idealni-cas-na-trochu-domaciho-hygge/ /blog 301
+/finance/* /blog 301
+/interierovy-design/* /blog 301
+/recepty/* /blog 301
+/uncategorized/* /blog 301
+/category/* /blog 301
+/tag/* /blog 301
+
+# Dočasně (302), dokud nový web nemá e-book.
 /ebook / 302
 /ebook/ / 302
-/blog / 302
-/blog/* / 302
-/finance/* / 302
-/interierovy-design/* / 302
-/recepty/* / 302
-/uncategorized/* / 302
-/category/* / 302
-/tag/* / 302

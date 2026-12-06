@@ -95,7 +95,11 @@ const serviceLd = serviceJsonLd(Astro.site!.toString(), { name: 'Prodej nemovito
           </div>
         ))}
       </div>
-      <a href="/caste-dotazy" class="link-arrow mt-8">Všechny dotazy <Icon name="arrow-right" class="h-4 w-4" /></a>
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <a href="/caste-dotazy" class="link-arrow">Všechny dotazy <Icon name="arrow-right" class="h-4 w-4" /></a>
+        <a href="/blog/prodej-bytu-z-dedictvi-6-kroku" class="link-arrow">Prodej bytu z dědictví v šesti krocích <Icon name="arrow-right" class="h-4 w-4" /></a>
+        <a href="/blog/cena-bytu-pri-prodeji-8-faktoru" class="link-arrow">Co rozhoduje o ceně bytu <Icon name="arrow-right" class="h-4 w-4" /></a>
+      </div>
     </div>
   </section>
 
