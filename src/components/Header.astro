@@ -15,7 +15,7 @@ import { site, nav, mainCta } from '../lib/site';
         />
       </a>
 
-      <nav aria-label="Hlavní" class="hidden items-center gap-7 whitespace-nowrap text-sm font-medium text-slate-700 xl:flex">
+      <nav aria-label="Hlavní" class="hidden items-center gap-7 whitespace-nowrap text-sm font-semibold text-ink-900 xl:flex">
         {nav.map((item) => (
           <a href={item.href} class="transition hover:text-brand-700">{item.label}</a>
         ))}
@@ -24,7 +24,7 @@ import { site, nav, mainCta } from '../lib/site';
       <div class="flex items-center gap-2">
         <a
           href={mainCta.href}
-          class="hidden rounded-sm bg-petrol-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-petrol-700 sm:inline-flex"
+          class="hidden rounded-full bg-petrol-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-petrol-700 sm:inline-flex"
         >
           {mainCta.label}
         </a>
@@ -50,10 +50,10 @@ import { site, nav, mainCta } from '../lib/site';
                 {item.label}
               </a>
             ))}
-            <a href={mainCta.href} class="mt-2 block rounded-sm bg-petrol-900 px-4 py-3 text-center font-semibold text-white">
+            <a href={mainCta.href} class="mt-2 block rounded-full bg-petrol-900 px-4 py-3 text-center font-bold text-white">
               {mainCta.label}
             </a>
-            <a href={site.phoneHref} class="mt-2 block rounded-sm border border-slate-200 px-4 py-3 text-center font-semibold text-ink-900">
+            <a href={site.phoneHref} class="mt-2 block rounded-full border border-slate-200 px-4 py-3 text-center font-semibold text-ink-900">
               {site.phone}
             </a>
           </nav>

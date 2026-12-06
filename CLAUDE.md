@@ -17,11 +17,11 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 
 Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
 
-- Směr „čistě a moderně“ (prosinec 2026, na přání zadavatele, nahrazuje „Klid u kuchyňského stolu“): bílý podklad (`paper`), světle šedá plocha na odlišení sekcí (`paper-dark`), tenké linky (`line`) místo karet. Jedno písmo Montserrat na nadpisy i text, nadpisy těsně prostrkané, bez patek a bez kurzívy. Tmavé plochy petrolejové (`petrol-900`), nejvýš dvě na stránku.
+- Směr „sebevědomě a barevně“ (prosinec 2026, na přání zadavatele, vzor dataclub.cz, nahrazuje „čistě a moderně“): tučné nadpisy (Montserrat 800), velké a těsně prostrkané. Úvod, služby a závěr na tmavé petrolejové ploše s měkkým světlem (`hero-dark`), mezi nimi bílé a světlé sekce. Tlačítka plně zaoblená. Karty a fotky s velkým zaoblením. Služby jako barevné dlaždice. Velké číslice u kroků a rozdílů. Bez patek a bez kurzívy.
 - Hlavní tlačítko je na světlé ploše petrolejové, na tmavé zlaté (rodič má třídu `on-dark`). Zlatá jinak jen v logu a drobných akcentech, žádné velké zlaté plochy.
-- Bez ozdob, které nic nesdělují: žádné linky před nadtitulky, ozdobné číslice, nakloněné tvary ani stíny.
+- Žádné linky před nadtitulky, nakloněné tvary ani stíny.
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
-- Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Za ní je jeden plný rovný obdélník, žádný obrys ani další ozdoby. Dělá to `src/components/Cutout.astro`.
+- Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Na světlé ploše je za ní jeden plný rovný obdélník, na tmavé ploše stojí bez něj (`tone="none"`). Dělá to `src/components/Cutout.astro`.
 - Grafika má být čistá a nesmí působit jako z generátoru. Vyříznutá postava jen tam, kde nese sdělení (úvod, sekce o Ivetě, závěrečná výzva), ne na každé stránce. Plochy bez stínů, dlaždice jen s tenkou linkou.
 - Třída `.tilt-frame` zůstává pro obdélníkové fotky bez lidí.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.

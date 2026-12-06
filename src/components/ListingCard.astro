@@ -28,7 +28,7 @@ const facts = [
 ---
 
 <article
-  class="listing-card group relative flex flex-col w-full overflow-hidden rounded-sm border border-line bg-white transition hover:border-ink-900/40"
+  class="listing-card group relative flex flex-col w-full overflow-hidden rounded-2xl border border-line bg-white transition hover:border-ink-900/40"
   data-deal={listing.deal_type}
   data-type={listing.property_type}
   data-city={listing.city ?? ''}
@@ -54,21 +54,21 @@ const facts = [
     <div class="absolute left-4 top-4 flex flex-wrap gap-2 text-xs font-semibold">
       {
         sold ? (
-          <span class="rounded-sm bg-ink-900 px-3 py-1.5 text-white">{closedLabel(listing)}</span>
+          <span class="rounded-full bg-ink-900 px-3 py-1.5 text-white">{closedLabel(listing)}</span>
         ) : (
-          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-ink-900">
+          <span class="rounded-full bg-white/95 px-3 py-1.5 text-ink-900">
             {dealLabels[listing.deal_type]}
           </span>
         )
       }
       {
         listing.status === 'reserved' && (
-          <span class="rounded-sm bg-brand-500 px-3 py-1.5 text-ink-900">Rezervováno</span>
+          <span class="rounded-full bg-brand-500 px-3 py-1.5 text-ink-900">Rezervováno</span>
         )
       }
       {
         listing.isTest && (
-          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-slate-600">Ukázka</span>
+          <span class="rounded-full bg-white/95 px-3 py-1.5 text-slate-600">Ukázka</span>
         )
       }
     </div>

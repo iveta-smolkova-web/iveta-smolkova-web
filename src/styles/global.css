@@ -28,7 +28,7 @@
 
   /* Čistý bílý podklad, světle šedá plocha na odlišení sekcí a tenká linka */
   --color-paper: #ffffff;
-  --color-paper-dark: #f4f5f3;
+  --color-paper-dark: #eef4f4;
   --color-line: #e3e5e1;
 
   /* Doplňková tmavomodrá */
@@ -54,11 +54,11 @@
     /* Nakloněný rámeček fotky nesmí na mobilu roztáhnout stránku do šířky. */
     overflow-x: clip;
   }
-  /* Nadpisy stejným písmem jako text, těsně prostrkané. Žádná kurzíva ani patky. */
+  /* Nadpisy stejným písmem jako text, tučné a těsně prostrkané. Žádná kurzíva ani patky. */
   h1, h2 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   h1 em, h2 em {
@@ -81,15 +81,25 @@
   .container-page {
     @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
   }
-  /* Tlačítka: rovné tvary s malým zaoblením. Na světlé ploše petrolejová, na tmavé zlatá. */
+  /* Tlačítka: plně zaoblená a tučná. Na světlé ploše petrolejová, na tmavé zlatá. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-petrol-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-700;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-petrol-900 px-8 py-4 font-bold text-white transition hover:bg-petrol-700;
   }
   .on-dark .btn-primary {
-    @apply bg-brand-400 text-ink-900 hover:bg-brand-300;
+    @apply bg-linear-to-r from-brand-300 to-brand-500 text-ink-900 hover:brightness-105;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink-900/25 bg-transparent px-7 py-4 font-semibold text-ink-900 transition hover:border-ink-900;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink-900/20 bg-transparent px-8 py-4 font-bold text-ink-900 transition hover:border-ink-900;
+  }
+  .on-dark .link-arrow {
+    @apply border-white/40 text-white hover:border-white;
+  }
+  /* Tmavá plocha úvodu a závěru: petrolejová s měkkým světlem, žádný plochý obdélník. */
+  .hero-dark {
+    background:
+      radial-gradient(60% 80% at 85% 100%, rgb(178 159 75 / 0.28), transparent 70%),
+      radial-gradient(70% 90% at 10% 0%, #1f6f7a, transparent 65%),
+      #0a2c33;
   }
   /* Textový odkaz se šipkou, pro vedlejší výzvy. */
   .link-arrow {
@@ -99,7 +109,7 @@
     @apply mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-petrol-500;
   }
   .section-title {
-    @apply text-3xl leading-[1.1] text-ink-900 md:text-[2.75rem] md:leading-[1.08];
+    @apply text-[2rem] leading-[1.08] text-petrol-900 md:text-5xl md:leading-[1.05];
   }
   /* Rámeček z monogramu: nakloněný čtverec za fotkou. */
   .tilt-frame {
@@ -132,6 +142,10 @@
   }
   .cutout-deep {
     --cutout-fill: var(--color-petrol-700);
+  }
+  /* Na tmavé ploše s vlastním světlem stojí postava bez obdélníku. */
+  .cutout-none {
+    --cutout-fill: transparent;
   }
 }
 
