@@ -41,15 +41,24 @@ Texty z něj lze převzít, kód ne.
 - Tailwind 4 nemá `tailwind.config.mjs`. Barvy a písma značky jsou v `src/styles/global.css` v bloku `@theme`.
 - Adaptér `@astrojs/cloudflare` se nepoužívá. Stránky jsou čistě statické a API má vlastní Worker ve `worker/`.
 
+## Leady a formuláře
+
+- Formulář je `src/components/LeadForm.astro`, zpracování `worker/api/lead.ts`, cíl `POST /api/lead`.
+- Databáze D1 `ivetasmolkova-web` je v evropské jurisdikci. Migrace: `npx wrangler d1 migrations apply ivetasmolkova-web --remote`.
+- Text o zpracování údajů u formuláře musí odpovídat konstantám ve `worker/api/lead.ts`; při změně zvýšit `CONSENT_TEXT_VERSION`.
+- Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
+- Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
+
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 
 ## Dočasná řešení
 
 - `mainCta` vede na `/kontakt`, dokud nevznikne `/odhad-ceny`.
-- Kontakt nemá formulář, přibude s `/api/lead` v kroku 3.
+- Leady se zatím ukládají jen do D1 (`leads`), nikam se neposílají. Zápis do puls-crm a upozornění e-mailem přibudou v kroku 4.
 
 ## Pořadí prací
 

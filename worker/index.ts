@@ -1,13 +1,21 @@
+import { handleLead } from './api/lead';
+
 export interface Env {
   ASSETS: Fetcher;
+  DB: D1Database;
+  /** Secret: wrangler secret put TURNSTILE_SECRET */
+  TURNSTILE_SECRET?: string;
+  /** Jen pro lokální testy. V provozu nenastavovat. */
+  TURNSTILE_VERIFY_URL?: string;
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
+    const { pathname } = new URL(request.url);
 
-    if (url.pathname.startsWith('/api/')) {
-      // Trasy /api/lead a /api/chat přibudou v krocích 3 a 7.
+    if (pathname === '/api/lead') return handleLead(request, env);
+
+    if (pathname.startsWith('/api/')) {
       return Response.json({ error: 'not_found' }, { status: 404 });
     }
 

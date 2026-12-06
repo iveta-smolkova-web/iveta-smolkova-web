@@ -26,6 +26,10 @@ export const site = {
     'https://www.sreality.cz/adresar/iveta-smolkova-reality-proradost-olomouc-nove-sady/38508',
 } as const;
 
+// Veřejný klíč widgetu Cloudflare Turnstile „iveta-smolkova-web“ (platí pro ivetasmolkova.cz
+// a honza-keller.workers.dev). Tajný klíč je ve Workeru jako secret TURNSTILE_SECRET.
+export const turnstileSiteKey = '0x4AAAAAAGh0ZkmpAek_8joy';
+
 // Hlavní výzva webu. Až vznikne stránka /odhad-ceny, stačí změnit href.
 export const mainCta = {
   href: '/kontakt',

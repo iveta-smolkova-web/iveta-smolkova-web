@@ -66,3 +66,22 @@
     @apply text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl;
   }
 }
+
+/* Dlouhé právní a blogové texty. */
+@layer components {
+  .legal h2 {
+    @apply mt-10 mb-4 text-2xl font-extrabold tracking-tight text-ink-900;
+  }
+  .legal h3 {
+    @apply mt-6 mb-2 font-sans text-lg font-bold text-ink-900;
+  }
+  .legal p {
+    @apply mb-4 leading-relaxed text-slate-700;
+  }
+  .legal ul {
+    @apply mb-4 list-disc space-y-2 pl-6 leading-relaxed text-slate-700 marker:text-brand-500;
+  }
+  .legal a {
+    @apply font-medium text-brand-700 underline;
+  }
+}
