@@ -1,6 +1,6 @@
 ---
 // Vlastní kreslené piktogramy služeb. Podrobnější než ikony z Icon.astro, s motivem nemovitostí.
-// Hlavní linka má barvu textu, zvýrazněný detail bere barvu z proměnné --pik (výchozí zlatá).
+// Jednobarevné, v barvě textu. Jiná barva detailu jde nastavit proměnnou --pik, běžně se nepoužívá.
 // Kreslí se do mřížky 64 × 64, linka 2, kulaté konce.
 const pictograms = {
   servis: `
@@ -52,11 +52,11 @@ const pictograms = {
     <path d="M8 18.500h10M8 28h10M8 37.500h10M8 47h10M46 18.500h10M46 28h10M46 37.500h10M46 47h10"/>
     <path class="a" d="M27.500 24.500v15L39 32z"/>`,
   pravo: `
-    <path d="M22 57h20M26 57c0-4 2.500-6 6-6s6 2 6 6M32 51V13"/>
-    <circle class="a" cx="32" cy="9" r="3.500"/>
-    <path d="M10 19c6 0 8-3 14-3h16c6 0 8 3 14 3"/>
-    <path d="M12 19 5 37M12 19l7 18M52 19l-7 18M52 19l7 18"/>
-    <path class="a" d="M3.500 37a8.500 8.500 0 0 0 17 0zM43.500 37a8.500 8.500 0 0 0 17 0z"/>`,
+    <path d="M19 57.500h26v-4H19zM24 53.500v-4h16v4M30 49.500V17M34 49.500V17"/>
+    <circle class="a" cx="32" cy="8.500" r="3"/>
+    <path d="M7 17c5 0 7-4 12-4h26c5 0 7 4 12 4v4c-5 0-7-4-12-4H19c-5 0-7 4-12 4z"/>
+    <path d="M10 21 4 39M10 21l6 18M54 21l-6 18M54 21l6 18"/>
+    <path class="a" d="M2 39h16M3 39c0 4.500 3 7.500 7 7.500s7-3 7-7.500M46 39h16M47 39c0 4.500 3 7.500 7 7.500s7-3 7-7.500"/>`,
 };
 
 export type PictogramName = keyof typeof pictograms;
@@ -84,6 +84,6 @@ const { name, class: className = 'h-20 w-20' } = Astro.props;
 
 <style is:global>
   .pictogram .a {
-    stroke: var(--pik, var(--color-brand-400));
+    stroke: var(--pik, currentColor);
   }
 </style>

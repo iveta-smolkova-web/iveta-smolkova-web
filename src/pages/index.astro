@@ -25,11 +25,11 @@ const offer = getOfferListings().slice(0, 3);
 const homeFaqs = faqs.slice(0, 6);
 
 // Barevné dlaždice služeb. Pořadí se po čtyřech posouvá, ať pod sebou nejsou dvě stejné.
-// Každá dlaždice má vlastní barvu plochy a barvu zvýrazněného detailu v piktogramu.
-const tileA = { box: 'bg-linear-to-br from-petrol-500 to-petrol-700 text-white', pik: '[--pik:var(--color-brand-300)]' };
-const tileB = { box: 'bg-linear-to-br from-brand-300 to-brand-500 text-ink-900', pik: '[--pik:#ffffff]' };
-const tileC = { box: 'bg-white text-petrol-900', pik: '[--pik:var(--color-brand-500)]' };
-const tileD = { box: 'bg-white/10 text-white ring-1 ring-inset ring-white/20', pik: '[--pik:var(--color-brand-300)]' };
+// Každá dlaždice má vlastní barvu plochy. Piktogram je jednobarevný v barvě textu dlaždice.
+const tileA = { box: 'bg-linear-to-br from-petrol-500 to-petrol-700 text-white', pik: '' };
+const tileB = { box: 'bg-linear-to-br from-brand-300 to-brand-500 text-ink-900', pik: '' };
+const tileC = { box: 'bg-white text-petrol-900', pik: '' };
+const tileD = { box: 'bg-white/10 text-white ring-1 ring-inset ring-white/20', pik: '' };
 const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
 ---
 

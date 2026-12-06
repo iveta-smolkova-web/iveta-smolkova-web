@@ -41,7 +41,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `src/lib/site.ts` – telefon, e-mail, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
 - Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), vyříznuté postavy přes `src/components/Cutout.astro`. Originály do `src/assets/photos/`.
 - Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
-- Výjimka: piktogramy služeb jsou vlastní kresby v `src/components/Pictogram.astro` (podrobnější linka s motivem nemovitostí, zlatý detail přes proměnnou `--pik`). Inspirace původním webem, kresby jsou naše.
+- Výjimka: piktogramy služeb jsou vlastní kresby v `src/components/Pictogram.astro` (podrobnější linka s motivem nemovitostí, jednobarevné v barvě textu). Inspirace původním webem, kresby jsou naše.
 - Písmo Montserrat je v balíčku `@fontsource`, nenačítá se z cizích serverů.
 
 Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.
