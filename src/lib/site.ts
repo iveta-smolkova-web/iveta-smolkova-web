@@ -12,11 +12,6 @@ export const site = {
   // WhatsApp na stejném čísle jako telefon.
   whatsappHref: 'https://wa.me/420777879317',
   email: 'Iveta.Smolkova@email.cz',
-  address: {
-    street: 'Trnkova 539/36',
-    city: 'Olomouc – Nové Sady',
-    zip: '779 00',
-  },
   regions: ['Olomouc', 'Brno', 'Zlín'],
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/ivetasmolkova.cz/' },

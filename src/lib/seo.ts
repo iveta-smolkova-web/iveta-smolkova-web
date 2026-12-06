@@ -29,10 +29,8 @@ export function agentJsonLd(siteUrl: string) {
         email: site.email,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: site.address.street,
           addressLocality: 'Olomouc',
           addressRegion: 'Olomoucký kraj',
-          postalCode: site.address.zip,
           addressCountry: 'CZ',
         },
         parentOrganization: { '@type': 'Organization', name: site.partner },
