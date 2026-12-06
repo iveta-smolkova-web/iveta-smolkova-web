@@ -13,18 +13,19 @@ Připraveno 6. 12. 2026. Přepnutí proběhne sloučením PR a připojením dom�
 
 1. **Export DNS.** Cloudflare, doména ivetasmolkova.cz, DNS, Records, Import and Export, Export. Soubor uložit k záloze. Jsou v něm původní záznamy A a CNAME, podle kterých jde starý web vrátit.
 2. **Plná záloha WordPressu** z administrace hostingu nebo od podpory Mioweb (databáze a soubory), pokud ještě není.
-3. **Sloučit PR s přepnutím.** Zapne indexování (`indexable = true`), Worker přesměruje www na hlavní doménu a testovací adresu drží mimo vyhledávače. Počkat na nasazení.
-4. **Smazat staré záznamy webu v DNS.** Jen záznamy A, AAAA a CNAME pro `ivetasmolkova.cz` a `www`. **MX, TXT (SPF, ověření Google) a vše pro poštu u WEDOS nechat beze změny.**
-5. **Připojit doménu k Workeru.** Workers & Pages, iveta-smolkova-web, Settings, Domains & Routes, Add, Custom domain. Přidat `ivetasmolkova.cz` a potom `www.ivetasmolkova.cz`. Cloudflare sám založí DNS záznamy a certifikát.
-6. **Kontrola** (dělá Claude):
+3. **Odpojit Netlify od repozitáře** (nebo projekt na Netlify smazat). Jinak by po sloučení vystavil na své adrese kopii webu bez ochrany proti vyhledávačům.
+4. **Sloučit PR s přepnutím.** Zapne indexování (`indexable = true`), Worker přesměruje www na hlavní doménu a testovací adresu drží mimo vyhledávače. Počkat na nasazení.
+5. **Smazat staré záznamy webu v DNS.** Jen záznamy A, AAAA a CNAME pro `ivetasmolkova.cz` a `www`. **MX, TXT (SPF, ověření Google) a vše pro poštu u WEDOS nechat beze změny.**
+6. **Připojit doménu k Workeru.** Workers & Pages, iveta-smolkova-web, Settings, Domains & Routes, Add, Custom domain. Přidat `ivetasmolkova.cz` a potom `www.ivetasmolkova.cz`. Cloudflare sám založí DNS záznamy a certifikát.
+7. **Kontrola** (dělá Claude):
    - `https://ivetasmolkova.cz` vrací nový web, bez `noindex`, robots.txt pouští vyhledávače.
    - `https://www.ivetasmolkova.cz/...` přesměruje na hlavní doménu.
    - Staré adresy (`/about`, `/nabidka-nemovitosti`, `/prodane-nemovitosti`, staré články) vedou 301 na nové.
    - Pošta na @ivetasmolkova.cz dál chodí (MX u WEDOS).
    - Jeden testovací lead z telefonu, ten už na ostré doméně nebude mít `[TEST]`. Po kontrole ho smazat.
    - GA4 v Realtime vidí ostrou doménu.
-7. **Search Console.** Odeslat `https://ivetasmolkova.cz/sitemap.xml`. Zkontrolovat, že blokování robotů AI je v Cloudflare vypnuté (Security, Bots).
-8. Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md`.
+8. **Search Console.** Odeslat `https://ivetasmolkova.cz/sitemap.xml`. Zkontrolovat, že blokování robotů AI je v Cloudflare vypnuté (Security, Bots).
+9. Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md`.
 
 ## Návrat ke starému webu
 
