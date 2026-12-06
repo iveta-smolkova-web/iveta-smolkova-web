@@ -7,6 +7,7 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 ## Pravidla
 
 - Jazyk webu je čeština, tón lidský, ne úřední.
+- Jméno vždy s titulem: Mgr. Iveta Smolková. V kódu brát ze `site.name`.
 - Žádná placená služba ze zahraničí na Diamond Living.
 - Vše musí běžet na bezplatném tarifu Cloudflare. Stránky generovat staticky.
 - Žádné tajné klíče v repozitáři, jen jako secrets ve Workeru.
@@ -19,6 +20,10 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 - `migrations/` – schéma D1.
 - `redirects/` – přesměrování starých adres z WordPressu.
 - `public/brand/` – logo, portrét, favicon.
+- `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
+- Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), originály do `src/assets/photos/`.
+- Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
+- Písma Montserrat jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
 
 Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.
 Texty z něj lze převzít, kód ne.
@@ -39,6 +44,12 @@ Texty z něj lze převzít, kód ne.
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
+
+## Dočasná řešení
+
+- `mainCta` vede na `/kontakt`, dokud nevznikne `/odhad-ceny`.
+- Kontakt nemá formulář, přibude s `/api/lead` v kroku 3.
 
 ## Pořadí prací
 

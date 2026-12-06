@@ -1,0 +1,48 @@
+---
+// Jednotné linkové piktogramy (sada Lucide, licence ISC). Novou ikonu přidat do mapy níže.
+import badgePercent from 'lucide-static/icons/badge-percent.svg?raw';
+import calendarClock from 'lucide-static/icons/calendar-clock.svg?raw';
+import check from 'lucide-static/icons/check.svg?raw';
+import handshake from 'lucide-static/icons/handshake.svg?raw';
+import keyRound from 'lucide-static/icons/key-round.svg?raw';
+import mail from 'lucide-static/icons/mail.svg?raw';
+import mapPin from 'lucide-static/icons/map-pin.svg?raw';
+import messageCircle from 'lucide-static/icons/message-circle.svg?raw';
+import phone from 'lucide-static/icons/phone.svg?raw';
+import searchCheck from 'lucide-static/icons/search-check.svg?raw';
+
+const icons = {
+  'badge-percent': badgePercent,
+  'calendar-clock': calendarClock,
+  check,
+  handshake,
+  'key-round': keyRound,
+  mail,
+  'map-pin': mapPin,
+  'message-circle': messageCircle,
+  phone,
+  'search-check': searchCheck,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'h-6 w-6' } = Astro.props;
+const inner = icons[name].replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={inner}
+/>
