@@ -7,6 +7,7 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 ## Pravidla
 
 - Jazyk webu je čeština, tón lidský, ne úřední.
+- Jméno vždy s titulem: Mgr. Iveta Smolková. V kódu brát ze `site.name`.
 - Žádná placená služba ze zahraničí na Diamond Living.
 - Vše musí běžet na bezplatném tarifu Cloudflare. Stránky generovat staticky.
 - Žádné tajné klíče v repozitáři, jen jako secrets ve Workeru.
@@ -44,7 +45,6 @@ Texty z něj lze převzít, kód ne.
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
 - Ověřit s Ivetou tvrzení „prodej do 30 dní“ na úvodu. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
-- Doplnit do patičky sídlo podnikatelky, až ho Iveta potvrdí.
 
 ## Dočasná řešení
 
