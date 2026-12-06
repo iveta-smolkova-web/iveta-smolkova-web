@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
-const rows = [...read('prodane-nemovitosti.json'), ...read('zkusebni-inzeraty.json')];
+const rows = [...read('prodane-nemovitosti.json'), ...read('nabidka.json')];
 
 const q = (v) => {
   if (v === null || v === undefined) return 'NULL';

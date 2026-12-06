@@ -81,7 +81,7 @@ Texty z něj lze převzít, kód ne.
 ## Nabídka
 
 - Stránky berou inzeráty jen přes `src/lib/db.ts`. Tvar odpovídá tabulkám `listings` a `listing_photos`.
-- Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `zkusebni-inzeraty.json` (zkušební nabídka, id od 9001, `source_id` začíná `test-`). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
+- Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `nabidka.json` (skutečná nabídka opsaná ručně z uložených stránek reality-proradost.cz, id je číslo zakázky, zatím bez fotek a většinou bez popisu). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
 - Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
 - U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
 - Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.
@@ -102,7 +102,7 @@ Texty z něj lze převzít, kód ne.
 - Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (ověření robots.txt a llms.txt, nástroje pro správce webu, kontrola odpovědí AI).
 - Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
 - Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
-- Odstranit zkušební inzeráty (`zkusebni-inzeraty.json` i řádky v D1 s id od 9001).
+- Odstranit zkušební inzeráty z D1 (řádky s id od 9001). Ze souborů už jsou pryč.
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 
