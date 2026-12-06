@@ -19,6 +19,8 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 - `migrations/` – schéma D1.
 - `redirects/` – přesměrování starých adres z WordPressu.
 - `public/brand/` – logo, portrét, favicon.
+- `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
+- Písma Montserrat jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
 
 Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.
 Texty z něj lze převzít, kód ne.
@@ -39,6 +41,12 @@ Texty z něj lze převzít, kód ne.
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Ověřit s Ivetou čísla a reference na úvodu (12 let, prodej do 30 dní, tři citace klientů). Jsou převzaté ze starého webu.
+
+## Dočasná řešení
+
+- `mainCta` vede na `/kontakt`, dokud nevznikne `/odhad-ceny`.
+- Kontakt nemá formulář, přibude s `/api/lead` v kroku 3.
 
 ## Pořadí prací
 

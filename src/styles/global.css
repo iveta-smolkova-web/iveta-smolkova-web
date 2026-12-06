@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Písma jsou součástí webu, nenačítají se z cizích serverů. */
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource/montserrat-alternates/latin-600.css";
+@import "@fontsource/montserrat-alternates/latin-ext-600.css";
+@import "@fontsource/montserrat-alternates/latin-700.css";
+@import "@fontsource/montserrat-alternates/latin-ext-700.css";
+@import "@fontsource/montserrat-alternates/latin-800.css";
+@import "@fontsource/montserrat-alternates/latin-ext-800.css";
+
 /* Barvy a písma značky. Tailwind 4 je bere odsud, ne z tailwind.config.mjs. */
 @theme {
   /* Olivově-zlatá, hlavní barva značky (#B29F4B) */
@@ -21,7 +30,39 @@
   --color-ink-700: #1f2b3e;
   --color-ink-900: #0f172a;
 
-  /* Soubory písem přijdou do public/fonts v kroku 2, do té doby se použije systémové. */
-  --font-sans: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Montserrat Alternates", Montserrat, system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Montserrat Alternates", "Montserrat Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  /* Zlaté tlačítko s tmavým textem: bílý text na zlaté by byl špatně čitelný. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-4 font-semibold text-ink-900 shadow-lg shadow-brand-500/25 transition hover:bg-brand-400;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-4 font-semibold text-ink-900 transition hover:border-brand-500;
+  }
+  .eyebrow {
+    @apply mb-3 text-xs font-semibold uppercase tracking-widest text-brand-700;
+  }
+  .section-title {
+    @apply text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl;
+  }
 }

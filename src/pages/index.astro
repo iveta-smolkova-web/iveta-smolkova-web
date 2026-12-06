@@ -1,10 +1,296 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site, mainCta } from '../lib/site';
+import { faqJsonLd } from '../lib/seo';
+
+const title = `Pomáhám lidem s bydlením | ${site.name}`;
+const description =
+  'Mgr. Iveta Smolková, realitní makléřka pro Olomoucko, Brno a Zlín. Osobní přístup, 12 let zkušeností, ocenění nemovitosti zdarma a nezávazně.';
+
+const pains = [
+  {
+    title: 'Nechci kupu prohlídek po práci',
+    text: 'Zorganizuji prohlídky tak, aby zabraly minimum vašeho času. V mnoha případech prodám i bez nich.',
+  },
+  {
+    title: 'Bojím se, že prodejem ztratím tisíce',
+    text: 'Nastavím tržně ověřenou cenu, na které neproděláte. Vyjednávám za vás, ne za kupce.',
+  },
+  {
+    title: 'Realitka už mě jednou zklamala',
+    text: 'Žádné šablonovité nabízení. Pravidelně vás informuji, jste u všeho. Smlouva s jasnými výstupy.',
+  },
+];
+
+const steps = [
+  { n: '01', title: 'Ozvete se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
+  { n: '02', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
+  { n: '03', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
+];
+
+const refs = [
+  {
+    quote: 'Iveta nás provedla prodejem v Žabovřeskách. Za 14 dní bylo prodáno, dostali jsme cenu vyšší, než jsme čekali.',
+    name: 'Jana K.',
+    location: 'Brno-Žabovřesky',
+  },
+  {
+    quote: 'Po špatné zkušenosti s jinou kanceláří jsme ztratili rok. S Ivetou byl byt prodán do měsíce.',
+    name: 'Pavel M.',
+    location: 'Brno-střed',
+  },
+  {
+    quote: 'Pozitivní přístup, milé vystupování, ochota při prodeji bytu v Litovli byla velmi příjemnou zkušeností. Vše proběhlo v pořádku a mohu jen doporučit.',
+    name: 'Dagmar',
+    location: 'Litovel',
+  },
+];
+
+const promises = [
+  'Osobní vedení od A do Z, žádný koordinátor',
+  'Tržně ověřené ocenění, ne hádání',
+  'Smlouva s jasnými milníky a možností vystoupit',
+  'Kompletní právní servis (advokátní úschova, katastr)',
+];
+
+const faqs = [
+  {
+    q: 'Kolik stojí vaše služby a jaká je provize?',
+    a: 'Provize je standardní v oboru a vždy se domlouvá předem písemně, bez skrytých poplatků. Cílem je, aby výsledek po mé práci byl pro vás jednoznačně lepší, než kdybyste prodávali sami.',
+  },
+  {
+    q: 'Kdo platí provizi, prodávající, nebo kupující?',
+    a: 'Provizi hradí strana, se kterou mám podepsanou zprostředkovatelskou smlouvu, nejčastěji prodávající. Kdo co platí, víte předem a černé na bílém, žádné překvapení u podpisu.',
+  },
+  {
+    q: 'Jak dlouho trvá prodej nemovitosti?',
+    a: 'V mé praxi je průměr kolem 30 dní od podpisu smlouvy do rezervace. Dobře připravený a správně oceněný byt se často prodá do 14 dní.',
+  },
+  {
+    q: 'Co když se byt nepodaří prodat?',
+    a: 'Smlouvu uzavírám s jasnými výstupy a milníky. Pokud nemovitost v dohodnutém čase neprodáme, máte právo od smlouvy bez sankcí odstoupit.',
+  },
+  {
+    q: 'Jak stanovíte cenu nemovitosti?',
+    a: 'Cenu stavím na reálných datech z dané lokality a z aktuální poptávky, ne na přání. Tržní odhad ceny vám udělám nezávazně a zdarma ještě před tím, než se do prodeje pustíme.',
+  },
+  {
+    q: 'Co potřebuju k prodeji zděděného bytu?',
+    a: 'Hlavní je mít pravomocně skončené dědické řízení a být zapsaný jako vlastník v katastru. Pak stačí výpis z katastru, nabývací titul (usnesení o dědictví) a doklad totožnosti. Pokud je dědiců víc, provedu vás i dohodou mezi spoluvlastníky. Zbytek papírů zařídím za vás.',
+  },
+  {
+    q: 'Jde prodat nemovitost, kterou vlastní víc lidí?',
+    a: 'Ano. K prodeji celé nemovitosti je potřeba souhlas všech spoluvlastníků. Pomůžu s komunikací mezi nimi i s rozdělením výtěžku podle podílů, aby to bylo férové a bez sporů.',
+  },
+  {
+    q: 'Jaký je rozdíl mezi vámi a velkou realitní kanceláří?',
+    a: 'Nejsem franšíza ani algoritmus. Prodej vedu osobně, znáte mě jménem a máte na mě přímé číslo. Nedostanete koordinátora z call centra, jednáte pořád se mnou.',
+  },
+  {
+    q: 'Zařídíte i smlouvy a převod v katastru?',
+    a: 'Ano, kompletně. Rezervační i kupní smlouva, advokátní úschova, návrh na vklad do katastru i předání nemovitosti. Vy jen podepisujete na předem domluvených schůzkách.',
+  },
+  {
+    q: 'Jak je ošetřené, že o peníze nepřijdu?',
+    a: 'Kupní cena jde přes advokátní nebo notářskou úschovu a prodávajícímu se uvolní až po zápisu nového vlastníka do katastru. Ani jedna strana tak neriskuje.',
+  },
+  {
+    q: 'V jakých lokalitách působíte?',
+    a: 'Především Olomouc a okolí, běžně ale vedu obchody i v Brně a Zlíně. Když si nejste jistí, jestli k vám dojedu, zavolejte. Většinou to jde vyřešit.',
+  },
+];
 ---
 
-<Base title="Iveta Smolková – realitní makléřka">
-  <main class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6">
-    <h1 class="text-4xl font-display font-semibold text-brand-600">Iveta Smolková</h1>
-    <p class="mt-4 text-lg text-slate-600">Nový web se připravuje.</p>
-  </main>
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+
+  <!-- Úvod -->
+  <section class="bg-linear-to-b from-brand-50 via-white to-white">
+    <div class="container-page grid items-center gap-12 pb-16 pt-12 md:grid-cols-2 md:pb-24 md:pt-20">
+      <div>
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-brand-800 shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+          Realitní služby s osobním přístupem
+        </p>
+        <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink-900 md:text-5xl lg:text-6xl">
+          Pomáhám lidem
+          <span class="block text-brand-600">s&nbsp;bydlením</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">
+          Prodám vaši nemovitost na&nbsp;Olomoucku do 30&nbsp;dní a&nbsp;bez prohlídek na úkor vašich
+          víkendů. {site.name}, 12&nbsp;let zkušeností, Olomouc, Brno a&nbsp;Zlín.
+        </p>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          <a href={mainCta.href} class="btn-primary">{mainCta.label} <span aria-hidden="true">→</span></a>
+          <a href={site.phoneHref} class="btn-secondary">{site.phone}</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+          {['Nezávazně', 'Ocenění zdarma', 'Odpověď do 24 hodin'].map((t) => (
+            <li class="flex items-center gap-2"><span class="font-bold text-brand-700" aria-hidden="true">✓</span>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <img
+          src="/brand/iveta-portrait.jpg"
+          alt={site.name}
+          class="mx-auto aspect-[4/5] w-full max-w-md rounded-3xl object-cover shadow-2xl shadow-ink-700/20"
+          width="728"
+          height="1024"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Motto -->
+  <section class="bg-ink-900 text-white">
+    <p class="container-page py-6 text-center text-sm font-medium tracking-wide md:text-base">
+      „Vše je o&nbsp;komunikaci. Garantuji vám, že společně najdeme nejlepší možné řešení.“
+    </p>
+  </section>
+
+  <!-- Pro koho -->
+  <section id="pro-koho" class="py-16 md:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Pro koho</p>
+        <h2 class="section-title">Tohle vás zdržuje od prodeje?</h2>
+        <p class="mt-4 text-lg text-slate-600">Vidím to každý den. A přesně proto pracuji jinak než většina kanceláří.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {pains.map((p) => (
+          <div class="rounded-2xl border border-slate-100 border-t-4 border-t-brand-500 bg-white p-8 shadow-sm">
+            <h3 class="mb-3 text-xl font-bold text-ink-900">„{p.title}“</h3>
+            <p class="leading-relaxed text-slate-600">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Jak to funguje -->
+  <section id="jak-to-funguje" class="bg-slate-50 py-16 md:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Postup</p>
+        <h2 class="section-title">Jak to u mě funguje</h2>
+        <p class="mt-4 text-lg text-slate-600">Jednoduše. Tři kroky, žádné překvapení.</p>
+      </div>
+      <ol class="mt-10 grid gap-6 md:grid-cols-3">
+        {steps.map((s) => (
+          <li class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+            <div class="mb-4 text-sm font-bold tracking-widest text-brand-700">{s.n}</div>
+            <h3 class="mb-3 text-xl font-bold text-ink-900">{s.title}</h3>
+            <p class="leading-relaxed text-slate-600">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 text-center">
+        <a href={mainCta.href} class="btn-primary">Začít prvním krokem <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference -->
+  <section id="reference" class="py-16 md:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Reference</p>
+        <h2 class="section-title">Co o mně říkají klienti</h2>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {refs.map((r) => (
+          <figure class="flex flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+            <blockquote class="flex-1 leading-relaxed text-slate-700">„{r.quote}“</blockquote>
+            <figcaption class="mt-6 border-t border-slate-100 pt-4">
+              <div class="text-sm font-semibold text-ink-900">{r.name}</div>
+              <div class="text-xs text-slate-500">{r.location}</div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- O Ivetě -->
+  <section id="iveta" class="bg-slate-50 py-16 md:py-24">
+    <div class="container-page grid items-center gap-12 md:grid-cols-5">
+      <div class="md:col-span-2">
+        <img
+          src="/brand/iveta-portrait.jpg"
+          alt={site.name}
+          class="mx-auto aspect-square w-full max-w-sm rounded-3xl object-cover object-top shadow-xl shadow-ink-700/15"
+          width="728"
+          height="1024"
+          loading="lazy"
+        />
+      </div>
+      <div class="md:col-span-3">
+        <p class="eyebrow">Vaše realitní makléřka</p>
+        <h2 class="section-title">{site.name}</h2>
+        <p class="mt-3 text-sm text-slate-500">
+          Smluvní partner <span class="font-semibold text-slate-700">{site.partner}</span>
+        </p>
+        <p class="mt-6 text-lg leading-relaxed text-slate-700">
+          Realitám se věnuji <strong>12&nbsp;let</strong> a pomohla jsem s&nbsp;desítkami úspěšně
+          prodaných a&nbsp;pronajatých nemovitostí, především na&nbsp;Olomoucku. Prodej vedu osobně
+          od&nbsp;první schůzky po&nbsp;předání klíčů.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-slate-700">
+          Každý člověk je jiný, stejně jako jeho potřeby. Přesně tak pracuji. Společně se podíváme na
+          to, co pro vás bude nejvýhodnější.
+        </p>
+        <ul class="mt-6 space-y-3 text-slate-700">
+          {promises.map((t) => (
+            <li class="flex gap-3"><span class="font-bold text-brand-700" aria-hidden="true">✓</span>{t}</li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          <a href={site.phoneHref} class="btn-primary">{site.phone}</a>
+          <a href={`mailto:${site.email}`} class="btn-secondary">{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Časté dotazy -->
+  <section id="caste-dotazy" class="py-16 md:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="eyebrow">Časté dotazy</p>
+        <h2 class="section-title">Na co se lidé ptají</h2>
+        <p class="mt-4 text-lg text-slate-600">
+          Nenašli jste odpověď? Napište mi na{' '}
+          <a href={`mailto:${site.email}`} class="font-medium text-brand-700 underline">{site.email}</a>.
+        </p>
+      </div>
+      <div class="mt-10 space-y-3">
+        {faqs.map((f) => (
+          <details class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition open:shadow-md hover:border-brand-200">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
+              <span>{f.q}</span>
+              <span class="text-2xl leading-none text-brand-700 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Závěrečná výzva -->
+  <section class="bg-ink-900 py-16 text-white md:py-24">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">Připraveni na první krok?</h2>
+      <p class="mt-6 text-lg leading-relaxed text-slate-300 md:text-xl">
+        Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
+      </p>
+      <a href={mainCta.href} class="btn-primary mt-10 text-lg">{mainCta.label} <span aria-hidden="true">→</span></a>
+      <p class="mt-6 text-sm text-slate-400">
+        nebo zavolejte přímo na{' '}
+        <a href={site.phoneHref} class="font-semibold text-white underline">{site.phone}</a>
+      </p>
+    </div>
+  </section>
 </Base>

@@ -1,0 +1,31 @@
+// Údaje, které se opakují napříč webem. Měnit jen tady.
+export const site = {
+  name: 'Mgr. Iveta Smolková',
+  role: 'Realitní makléřka',
+  partner: 'REALITY PRORADOST s.r.o.',
+  phone: '+420 777 879 317',
+  phoneHref: 'tel:+420777879317',
+  email: 'Iveta.Smolkova@email.cz',
+  address: {
+    street: 'Trnkova 539/36',
+    city: 'Olomouc – Nové Sady',
+    zip: '779 00',
+  },
+  regions: ['Olomouc', 'Brno', 'Zlín'],
+  srealityUrl:
+    'https://www.sreality.cz/adresar/iveta-smolkova-reality-proradost-olomouc-nove-sady/38508',
+} as const;
+
+// Hlavní výzva webu. Až vznikne stránka /odhad-ceny, stačí změnit href.
+export const mainCta = {
+  href: '/kontakt',
+  label: 'Chci ocenit nemovitost',
+} as const;
+
+export const nav = [
+  { href: '/#pro-koho', label: 'Pro koho' },
+  { href: '/#jak-to-funguje', label: 'Jak to funguje' },
+  { href: '/#reference', label: 'Reference' },
+  { href: '/#caste-dotazy', label: 'Časté dotazy' },
+  { href: '/kontakt', label: 'Kontakt' },
+] as const;
