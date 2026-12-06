@@ -85,6 +85,8 @@ Texty z něj lze převzít, kód ne.
 
 - V `src/lib/site.ts` přepnout `indexable` na `true`: zmizí `noindex` a `robots.txt` pustí vyhledávače i roboty AI.
 - V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI.
+- Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (ověření robots.txt a llms.txt, nástroje pro správce webu, kontrola odpovědí AI).
+- Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
 - Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
 - Odstranit zkušební inzeráty (`zkusebni-inzeraty.json` i řádky v D1 s id od 9001).
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
