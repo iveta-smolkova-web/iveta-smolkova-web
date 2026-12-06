@@ -19,6 +19,12 @@
       "database_name": "ivetasmolkova-web",
       "database_id": "362c6b30-f38c-4bf4-91df-2c30edb4f6a8",
       "migrations_dir": "migrations"
+    },
+    // puls-crm: sem se zapisují leady z formulářů (worker/crm.ts).
+    {
+      "binding": "CRM",
+      "database_name": "puls-crm",
+      "database_id": "d9eed192-ce16-4cc8-a350-26a396624076"
     }
   ]
   // Secret TURNSTILE_SECRET: wrangler secret put TURNSTILE_SECRET

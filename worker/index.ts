@@ -3,6 +3,8 @@ import { handleLead } from './api/lead';
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  /** Databáze puls-crm. Když vazba chybí, lead zůstane jen v DB. */
+  CRM?: D1Database;
   /** Secret: wrangler secret put TURNSTILE_SECRET */
   TURNSTILE_SECRET?: string;
   /** Jen pro lokální testy. V provozu nenastavovat. */

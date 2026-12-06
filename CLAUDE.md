@@ -64,6 +64,14 @@ Texty z něj lze převzít, kód ne.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
 - Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
 
+## puls-crm
+
+- Po uložení do D1 zapíše Worker lead i do databáze `puls-crm` (vazba `CRM`, kód `worker/crm.ts`) a vyplní `crm_synced_at`. Když to selže, formulář projde a lead zůstane v D1 s prázdným `crm_synced_at`.
+- Mapování: kontakt se hledá podle e-mailu nebo telefonu, jinak se založí (zdroj `web ivetasmolkova.cz`). Odhad a dotaz jdou jako obchod do pipeline 7 (fáze 45), pronájem do pipeline 6 (fáze 39), e-book do pipeline 3 (fáze 37). Zájem o prohlídku je záznam v `demands` bez obchodu. Zpráva a zdroj návštěvy jsou v `notes`. Obchody mají subjekt `iveta_smolkova` a zdroj leadu „Web“.
+- Leady odeslané mimo ostrou doménu (testovací adresa, náhledy) mají v CRM před názvem `[TEST]`.
+- Schéma puls-crm patří jinému projektu. Neměnit ho odsud; když se tam změní, upravit `worker/crm.ts`.
+- Lokální test: `scripts/crm-local.sql` založí v lokální kopii potřebné tabulky.
+
 ## Nabídka
 
 - Stránky berou inzeráty jen přes `src/lib/db.ts`. Tvar odpovídá tabulkám `listings` a `listing_photos`.
@@ -92,7 +100,7 @@ Texty z něj lze převzít, kód ne.
 ## Dočasná řešení
 
 - `mainCta` vede na `/kontakt`, dokud nevznikne `/odhad-ceny`.
-- Leady se zatím ukládají jen do D1 (`leads`), nikam se neposílají. Zápis do puls-crm a upozornění e-mailem přibudou v kroku 4.
+- Upozornění na nový lead e-mailem zatím není, nový lead je vidět v puls-crm.
 
 ## Pořadí prací
 
@@ -112,5 +120,6 @@ Texty z něj lze převzít, kód ne.
 
 ## WhatsApp
 
+- Tlačítka na WhatsApp mají jeho zelenou (`bg-whatsapp`) s tmavým textem, bílý text by na ní nebyl čitelný.
 - Odkaz na WhatsApp jde vždy přes `site.whatsappHref` nebo `whatsappLink(text)` v `src/lib/site.ts` (stejné číslo jako telefon).
 - Plovoucí tlačítko je v `src/components/WhatsAppButton.astro` a vkládá ho `Base.astro` na každou stránku.
