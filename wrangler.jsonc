@@ -28,5 +28,8 @@
     }
   ]
   // Secret TURNSTILE_SECRET: wrangler secret put TURNSTILE_SECRET
+  // Upozornění na lead e-mailem (worker/notify.ts). Odkomentovat, až bude v Cloudflare zapnutý
+  // Email Routing a ověřená cílová adresa, jinak nasazení neprojde. Adresy jsou secrets NOTIFY_TO a NOTIFY_FROM.
+  // "send_email": [{ "name": "NOTIFY" }],
   // Vazba na R2 a cron přibudou v kroku 6.
 }

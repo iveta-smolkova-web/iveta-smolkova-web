@@ -9,13 +9,18 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   /** Jen pro lokální testy. V provozu nenastavovat. */
   TURNSTILE_VERIFY_URL?: string;
+  /** Odesílání e-mailů (send_email ve wrangler.jsonc). Bez vazby se upozornění neposílá. */
+  NOTIFY?: SendEmail;
+  /** Secrets: kam a odkud jde upozornění na nový lead. Viz worker/notify.ts. */
+  NOTIFY_TO?: string;
+  NOTIFY_FROM?: string;
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(request.url);
 
-    if (pathname === '/api/lead') return handleLead(request, env);
+    if (pathname === '/api/lead') return handleLead(request, env, ctx);
 
     if (pathname.startsWith('/api/')) {
       return Response.json({ error: 'not_found' }, { status: 404 });
