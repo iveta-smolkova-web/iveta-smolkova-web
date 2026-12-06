@@ -61,5 +61,26 @@ const imageUrl = new URL(image, Astro.site).toString();
     <MobileBar />
     <ChatWidget />
     <CookieBanner />
+    <script>
+      // Jemný nástup sekcí při rolování. Týká se jen sekcí pod první obrazovkou,
+      // při omezeném pohybu se nespouští. Bez JavaScriptu je obsah vidět rovnou.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('reveal-in');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll<HTMLElement>('main > section > *').forEach((block) => {
+          if (block.getBoundingClientRect().top < innerHeight) return;
+          block.classList.add('reveal');
+          observer.observe(block);
+        });
+      }
+    </script>
   </body>
 </html>

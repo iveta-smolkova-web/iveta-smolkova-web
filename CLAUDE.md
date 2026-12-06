@@ -24,6 +24,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
 - Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Na světlé ploše je za ní jeden plný rovný obdélník, na tmavé ploše stojí bez něj (`tone="none"`). Dělá to `src/components/Cutout.astro`.
 - Grafika má být čistá a nesmí působit jako z generátoru. Vyříznutá postava jen tam, kde nese sdělení (úvod, sekce o Ivetě, závěrečná výzva), ne na každé stránce. Plochy bez stínů, dlaždice jen s tenkou linkou.
+- Pohyb je jen jemný: bloky sekcí pod první obrazovkou nastoupí při rolování (třída `.reveal`, skript v `Base.astro`), fotka v kartě inzerátu se při najetí lehce přiblíží a stránky se při přechodu prolnou. Při omezeném pohybu v systému se nic z toho nespouští.
 - Třída `.tilt-frame` zůstává pro obdélníkové fotky bez lidí.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
 - Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
@@ -112,7 +113,7 @@ Texty z něj lze převzít, kód ne.
 - Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
 - U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
 - Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.
-- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese.
+- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese. Filtr se ukáže až od osmi inzerátů.
 - U inzerátu bytu a domu musí být energetická třída (zákon o hospodaření energií). Import ji musí plnit.
 
 ## Zástupné obrázky

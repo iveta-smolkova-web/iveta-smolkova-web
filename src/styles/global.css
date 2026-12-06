@@ -67,6 +67,34 @@
   .font-display {
     letter-spacing: -0.02em;
   }
+  /* Jemný nástup sekcí při rolování. Třídy přidává skript v Base.astro, bez JavaScriptu je obsah vidět rovnou. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media print {
+    .reveal { opacity: 1; transform: none; }
+  }
+  /* Karta inzerátu: fotka se při najetí lehce přiblíží. */
+  .listing-card img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .listing-card:hover img {
+    transform: scale(1.04);
+  }
+  .btn-primary svg,
+  .link-arrow svg {
+    transition: transform 0.2s ease-out;
+  }
+  .btn-primary:hover svg:last-child,
+  .link-arrow:hover svg:last-child {
+    transform: translateX(3px);
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -165,5 +193,15 @@
   }
   .legal a {
     @apply font-medium text-brand-700 underline;
+  }
+}
+
+/* Plynulé prolnutí při přechodu mezi stránkami (prohlížeče, které to umí). */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
