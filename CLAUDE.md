@@ -34,7 +34,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `migrations/` – schéma D1.
 - `redirects/` – přesměrování starých adres z WordPressu.
 - `public/brand/` – logo, portrét, favicon.
-- `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
+- `src/lib/site.ts` – telefon, e-mail, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
 - Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), vyříznuté postavy přes `src/components/Cutout.astro`. Originály do `src/assets/photos/`.
 - Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
 - Písma Montserrat a Fraunces jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
@@ -105,6 +105,10 @@ Texty z něj lze převzít, kód ne.
 7. Chatbot s odhadem jako ostrůvek, logika do Workeru.
 8. Měření, cookie lišta, noční stahování čísel.
 9. Přesměrování starých adres a přepnutí domény.
+
+## Adresa
+
+- Adresu kanceláře (ulici) na web nikde neuvádět, ani v patičce, na Kontaktu nebo ve strukturovaných datech. Stačí „Olomouc a okolí“. Sídlo podnikání z ARES v patičce zůstává jako zákonný údaj.
 
 ## WhatsApp
 
