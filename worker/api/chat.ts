@@ -108,6 +108,10 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
     } else {
       console.error('Asistentka selhala', err);
     }
-    return Response.json({ error: `Omlouvám se, teď se mi nepodařilo odpovědět. ${CONTACT_HINT}` }, { status: 502 });
+    // Mimo ostrou doménu vracíme i příčinu, ať jde chyba dohledat bez přístupu k logům.
+    const host = new URL(request.url).hostname;
+    const test = host !== 'ivetasmolkova.cz' && host !== 'www.ivetasmolkova.cz';
+    const detail = test ? String(err instanceof Error ? err.message : err).slice(0, 600) : undefined;
+    return Response.json({ error: `Omlouvám se, teď se mi nepodařilo odpovědět. ${CONTACT_HINT}`, detail }, { status: 502 });
   }
 }
