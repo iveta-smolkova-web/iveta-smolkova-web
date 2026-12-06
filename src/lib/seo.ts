@@ -111,3 +111,17 @@ export function listingJsonLd(
       }),
   };
 }
+
+/** Strukturovaná data služby (stránky Prodej a Pronájem). Poskytovatelem je Iveta z agentJsonLd. */
+export function serviceJsonLd(siteUrl: string, service: { name: string; description: string; path: string }) {
+  const url = siteUrl.replace(/\/$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: `${url}${service.path}`,
+    provider: { '@id': `${url}/#agent` },
+    areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
+  };
+}

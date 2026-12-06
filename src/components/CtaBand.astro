@@ -1,0 +1,27 @@
+---
+// Závěrečná výzva na podstránkách: tmavý pruh s hlavním tlačítkem a telefonem. Bez postavy,
+// ta patří jen na úvod a tam, kde nese sdělení.
+import Icon from './Icon.astro';
+import { site, mainCta } from '../lib/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Zavolejte mi. Zeptat se nic nestojí.',
+  text = 'Řeknete mi, co řešíte, a já vám řeknu, jak bych postupovala. Když nezvednu, do 24 hodin volám zpátky.',
+} = Astro.props;
+---
+
+<section class="on-dark hero-dark py-16 text-white md:py-24">
+  <div class="container-page">
+    <h2 class="max-w-3xl text-4xl leading-[1.05] md:text-6xl">{title}</h2>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:text-xl">{text}</p>
+    <div class="mt-10 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
+      <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
+      <a href={site.phoneHref} class="link-arrow self-start sm:self-auto"><Icon name="phone" class="h-4 w-4" />{site.phone}</a>
+    </div>
+  </div>
+</section>
