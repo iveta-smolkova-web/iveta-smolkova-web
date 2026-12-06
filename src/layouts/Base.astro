@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import ChatWidget from '../components/ChatWidget.astro';
+import MobileBar from '../components/MobileBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { agentJsonLd } from '../lib/seo';
 import { indexable } from '../lib/site';
@@ -57,6 +58,7 @@ const imageUrl = new URL(image, Astro.site).toString();
     </main>
     <Footer />
     <WhatsAppButton />
+    <MobileBar />
     <ChatWidget />
     <CookieBanner />
   </body>
