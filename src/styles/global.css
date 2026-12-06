@@ -20,6 +20,8 @@
   --color-brand-900: #574d2c;
 
   /* Petrolejová, doplněk značky: tmavé plochy a odkazy */
+  /* Zelená WhatsAppu, jen na tlačítka a odkazy na WhatsApp. */
+  --color-whatsapp: #25d366;
   --color-petrol-50: #eef5f5;
   --color-petrol-100: #d7e6e7;
   --color-petrol-500: #1f6f7a;

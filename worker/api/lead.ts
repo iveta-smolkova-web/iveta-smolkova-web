@@ -1,8 +1,10 @@
 // POST /api/lead
 // Přijme formulář z webu, ověří Turnstile a zapíše lead do D1.
-// Zápis do puls-crm přibude v kroku 4 (sloupec crm_synced_at zůstává prázdný).
+// Potom ho zapíše i do puls-crm (worker/crm.ts) a poznamená si čas do crm_synced_at.
+// Když zápis do puls-crm selže, lead zůstává v D1 s prázdným crm_synced_at a formulář i tak projde.
 
 import type { Env } from '../index';
+import { syncLeadToCrm } from '../crm';
 
 const TYPES = ['odhad', 'poptavka', 'ebook', 'kontakt', 'chat'] as const;
 type LeadType = (typeof TYPES)[number];
@@ -95,7 +97,7 @@ async function verifyTurnstile(token: string | null, request: Request, env: Env)
   }
 }
 
-async function insertLead(db: D1Database, lead: LeadInput): Promise<number> {
+async function insertLead(db: D1Database, lead: LeadInput): Promise<{ id: number; lead: LeadInput }> {
   // Inzerát mezitím mohl z databáze zmizet (stará stránka v mezipaměti). Poptávku kvůli tomu
   // neztratíme: uloží se bez vazby na inzerát, odkud přišla, je vidět v landing_page.
   if (lead.listingId !== null) {
@@ -135,7 +137,35 @@ async function insertLead(db: D1Database, lead: LeadInput): Promise<number> {
       consentText,
     )
     .run();
-  return result.meta.last_row_id;
+  return { id: result.meta.last_row_id, lead };
+}
+
+async function pushToCrm(request: Request, env: Env, id: number, lead: LeadInput): Promise<void> {
+  if (!env.CRM) return;
+  const listing =
+    lead.listingId !== null
+      ? await env.DB.prepare('SELECT title, deal_type, property_type, city FROM listings WHERE id = ?')
+          .bind(lead.listingId)
+          .first<{ title: string; deal_type: string; property_type: string; city: string | null }>()
+      : null;
+  const host = new URL(request.url).hostname;
+  await syncLeadToCrm(env.CRM, {
+    id,
+    type: lead.type,
+    name: lead.name ?? '',
+    email: lead.email,
+    phone: lead.phone,
+    message: lead.message,
+    payload: lead.payload,
+    utm: lead.utm,
+    referrer: lead.referrer,
+    landingPage: lead.landingPage,
+    consentMarketing: lead.consentMarketing,
+    listing,
+    // Všechno mimo ostrou doménu je zkouška a v CRM se tak označí.
+    test: host !== 'ivetasmolkova.cz' && host !== 'www.ivetasmolkova.cz',
+  });
+  await env.DB.prepare('UPDATE leads SET crm_synced_at = ? WHERE id = ?').bind(new Date().toISOString(), id).run();
 }
 
 export async function handleLead(request: Request, env: Env): Promise<Response> {
@@ -182,11 +212,19 @@ export async function handleLead(request: Request, env: Env): Promise<Response> 
     return fail('Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo mi zavolejte.', 403);
   }
 
+  let saved: { id: number; lead: LeadInput };
   try {
-    await insertLead(env.DB, lead);
+    saved = await insertLead(env.DB, lead);
   } catch (err) {
     console.error('Zápis leadu selhal', err);
     return fail('Zprávu se nepodařilo uložit. Zkuste to prosím znovu, nebo mi zavolejte.', 500);
+  }
+
+  try {
+    await pushToCrm(request, env, saved.id, saved.lead);
+  } catch (err) {
+    // Lead je bezpečně v D1, do CRM se dá doplnit později podle prázdného crm_synced_at.
+    console.error(`Zápis leadu ${saved.id} do puls-crm selhal`, err);
   }
 
   return isJson ? Response.json({ ok: true }) : Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
