@@ -80,13 +80,18 @@ const facts = [
         {listing.title}
       </a>
     </h3>
+    {
+      /* U prodaných je místo i dispozice už v názvu. */
+      !sold && (
+        <>
     <p class="mt-2 flex items-center gap-1.5 text-sm text-slate-600">
       <Icon name="map-pin" class="h-4 w-4 shrink-0 text-brand-700" />
       {locationOf(listing)}
     </p>
     {facts.length > 0 && <p class="mt-1 text-sm text-slate-600">{facts.join(' · ')}</p>}
-    <p class="mt-auto pt-5 text-xl font-extrabold text-ink-900">
-      {sold ? closedLabel(listing) : formatPrice(listing)}
-    </p>
+        </>
+      )
+    }
+    {!sold && <p class="mt-auto pt-5 text-xl font-extrabold text-ink-900">{formatPrice(listing)}</p>}
   </div>
 </article>

@@ -1,11 +1,13 @@
 // Čtení inzerátů při sestavení stránek. Tvar odpovídá tabulkám listings a listing_photos v D1.
 //
-// Dočasně: zdrojem jsou ručně vložené zkušební inzeráty v src/data/zkusebni-inzeraty.json
-// (stejná data se do D1 nahrají příkazem `npm run seed:local` / `seed:remote`).
+// Dočasně jsou zdrojem dva soubory (stejná data se do D1 nahrají přes `npm run seed:local` / `seed:remote`):
+// - src/data/prodane-nemovitosti.json – skutečné prodané nemovitosti převzaté z původního webu,
+// - src/data/zkusebni-inzeraty.json – zkušební inzeráty pro ladění nabídky.
 // Až poběží import (krok 6), bude se tady číst z D1 a tenhle soubor zůstane jediným místem,
 // odkud stránky inzeráty berou.
 import type { ImageMetadata } from 'astro';
-import raw from '../data/zkusebni-inzeraty.json';
+import soldRows from '../data/prodane-nemovitosti.json';
+import testRows from '../data/zkusebni-inzeraty.json';
 
 export type ListingStatus = 'active' | 'reserved' | 'sold' | 'hidden';
 export type DealType = 'prodej' | 'pronajem';
@@ -41,18 +43,44 @@ export interface Listing {
   isTest: boolean;
 }
 
-const testPhotos = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/photos/zkusebni/*.jpg',
-  { eager: true },
-);
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/prodano/*.jpg', {
+  eager: true,
+});
 
 function photo(file: string): ImageMetadata {
-  const found = testPhotos[`../assets/photos/zkusebni/${file}`];
+  const found = photoFiles[`../assets/photos/${file}`];
   if (!found) throw new Error(`Chybí fotka inzerátu: ${file}`);
   return found.default;
 }
 
-const all: Listing[] = raw.map((row) => ({
+interface Row {
+  id: number;
+  source: string;
+  source_id: string;
+  slug: string;
+  status: string;
+  deal_type: string;
+  property_type: string;
+  layout: string | null;
+  title: string;
+  description_source: string | null;
+  description_own: string | null;
+  price: number | null;
+  price_note: string | null;
+  area_m2: number | null;
+  land_m2: number | null;
+  city: string | null;
+  district: string | null;
+  energy_class: string | null;
+  params: object;
+  first_seen_at: string;
+  sold_at: string | null;
+  photos: { file: string; alt: string }[];
+}
+
+const rows: Row[] = [...soldRows, ...testRows];
+
+const all: Listing[] = rows.map((row) => ({
   id: row.id,
   source: row.source,
   slug: row.slug,
@@ -69,7 +97,7 @@ const all: Listing[] = raw.map((row) => ({
   city: row.city,
   district: row.district,
   energy_class: row.energy_class,
-  params: { ...row.params } as unknown as Record<string, string>,
+  params: { ...row.params } as Record<string, string>,
   first_seen_at: row.first_seen_at,
   sold_at: row.sold_at,
   photos: row.photos.map((p) => ({ src: photo(p.file), alt: p.alt })),
@@ -83,11 +111,11 @@ export function getOfferListings(): Listing[] {
   return all.filter((l) => l.status === 'active' || l.status === 'reserved').sort(newestFirst);
 }
 
-/** Prodané a pronajaté, naposledy uzavřené první. */
+/** Prodané a pronajaté. Kde je známé datum, jdou naposledy uzavřené první, jinak podle pořadí v datech. */
 export function getSoldListings(): Listing[] {
   return all
     .filter((l) => l.status === 'sold')
-    .sort((a, b) => (b.sold_at ?? '').localeCompare(a.sold_at ?? ''));
+    .sort((a, b) => (b.sold_at ?? '').localeCompare(a.sold_at ?? '') || a.id - b.id);
 }
 
 /** Inzeráty, které mají vlastní stránku (všechny kromě skrytých). */

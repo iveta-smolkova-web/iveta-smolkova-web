@@ -35,15 +35,15 @@
     "sold_at": null,
     "photos": [
       {
-        "file": "inzerat-1-1.jpg",
+        "file": "prodano/pronajem-3kk-edvarda-benese-olomouc.jpg",
         "alt": "Ukázková fotka 1 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
       },
       {
-        "file": "inzerat-1-2.jpg",
+        "file": "prodano/byt-2kk-podnasepni-brno.jpg",
         "alt": "Ukázková fotka 2 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
       },
       {
-        "file": "inzerat-1-3.jpg",
+        "file": "prodano/byt-2kk-charkovska-olomouc-2.jpg",
         "alt": "Ukázková fotka 3 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
       }
     ]
@@ -84,15 +84,15 @@
     "sold_at": null,
     "photos": [
       {
-        "file": "inzerat-2-1.jpg",
+        "file": "prodano/byt-31-rucilova-olomouc-3.jpg",
         "alt": "Ukázková fotka 1 – Byt 3+1 s lodžií, Olomouc – Lazce"
       },
       {
-        "file": "inzerat-2-2.jpg",
+        "file": "prodano/byt-31-rucilova-olomouc-2.jpg",
         "alt": "Ukázková fotka 2 – Byt 3+1 s lodžií, Olomouc – Lazce"
       },
       {
-        "file": "inzerat-2-3.jpg",
+        "file": "prodano/byt-21-pekarska-brno-2.jpg",
         "alt": "Ukázková fotka 3 – Byt 3+1 s lodžií, Olomouc – Lazce"
       }
     ]
@@ -132,15 +132,15 @@
     "sold_at": null,
     "photos": [
       {
-        "file": "inzerat-3-1.jpg",
+        "file": "prodano/rd-reaganova-olomouc-2.jpg",
         "alt": "Ukázková fotka 1 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
       },
       {
-        "file": "inzerat-3-2.jpg",
+        "file": "prodano/rd-reaganova-olomouc.jpg",
         "alt": "Ukázková fotka 2 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
       },
       {
-        "file": "inzerat-3-3.jpg",
+        "file": "prodano/rd-reaganova-olomouc-3.jpg",
         "alt": "Ukázková fotka 3 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
       }
     ]
@@ -179,15 +179,15 @@
     "sold_at": null,
     "photos": [
       {
-        "file": "inzerat-4-1.jpg",
+        "file": "prodano/byt-1kk-bludovska-sumperk-2.jpg",
         "alt": "Ukázková fotka 1 – Pronájem bytu 1+kk, Olomouc – centrum"
       },
       {
-        "file": "inzerat-4-2.jpg",
+        "file": "prodano/byt-1kk-bludovska-sumperk.jpg",
         "alt": "Ukázková fotka 2 – Pronájem bytu 1+kk, Olomouc – centrum"
       },
       {
-        "file": "inzerat-4-3.jpg",
+        "file": "prodano/byt-11-u-cukrovaru-olomouc.jpg",
         "alt": "Ukázková fotka 3 – Pronájem bytu 1+kk, Olomouc – centrum"
       }
     ]
@@ -196,28 +196,28 @@
     "id": 9005,
     "source": "manual",
     "source_id": "test-5",
-    "slug": "ukazkovy-stavebni-pozemek-litovel",
+    "slug": "ukazkovy-rodinny-dum-litovel",
     "status": "reserved",
     "deal_type": "prodej",
-    "property_type": "pozemek",
-    "layout": null,
-    "title": "Stavební pozemek 820 m², Litovel",
+    "property_type": "dum",
+    "layout": "3+1",
+    "title": "Rodinný dům 3+1, Litovel",
     "description_source": null,
-    "description_own": "Rovinatý pozemek na okraji zástavby určený územním plánem k bydlení. Elektřina, voda a kanalizace jsou na hranici pozemku. Příjezd po obecní asfaltové cestě.",
-    "price": 2790000,
+    "description_own": "Přízemní dům po rekonstrukci střechy a fasády, s dvorem a zahradou. Klidná ulice, do centra Litovle deset minut pěšky.",
+    "price": 5490000,
     "price_note": "včetně provize a právního servisu",
-    "area_m2": null,
-    "land_m2": 820,
+    "area_m2": 96,
+    "land_m2": 420,
     "city": "Litovel",
     "district": null,
     "street": null,
     "lat": null,
     "lng": null,
-    "energy_class": null,
+    "energy_class": "E",
     "params": {
-      "Sítě": "na hranici pozemku",
-      "Příjezd": "asfaltová cesta",
-      "Územní plán": "bydlení"
+      "Podlaží": "1",
+      "Dvůr": "ano",
+      "Vytápění": "plynový kotel"
     },
     "source_url": null,
     "first_seen_at": "2026-10-15T09:00:00Z",
@@ -225,106 +225,8 @@
     "sold_at": null,
     "photos": [
       {
-        "file": "inzerat-5-1.jpg",
-        "alt": "Ukázková fotka 1 – Stavební pozemek 820 m², Litovel"
-      },
-      {
-        "file": "inzerat-5-2.jpg",
-        "alt": "Ukázková fotka 2 – Stavební pozemek 820 m², Litovel"
-      },
-      {
-        "file": "inzerat-5-3.jpg",
-        "alt": "Ukázková fotka 3 – Stavební pozemek 820 m², Litovel"
-      }
-    ]
-  },
-  {
-    "id": 9006,
-    "source": "manual",
-    "source_id": "test-6",
-    "slug": "ukazkovy-byt-2-plus-1-litovel",
-    "status": "sold",
-    "deal_type": "prodej",
-    "property_type": "byt",
-    "layout": "2+1",
-    "title": "Byt 2+1, Litovel",
-    "description_source": null,
-    "description_own": "Byt po částečné rekonstrukci v klidné části města.",
-    "price": 3150000,
-    "price_note": null,
-    "area_m2": 56,
-    "land_m2": null,
-    "city": "Litovel",
-    "district": null,
-    "street": null,
-    "lat": null,
-    "lng": null,
-    "energy_class": "D",
-    "params": {
-      "Patro": "1. z 4",
-      "Sklep": "ano"
-    },
-    "source_url": null,
-    "first_seen_at": "2026-08-10T09:00:00Z",
-    "updated_at": "2026-08-10T09:00:00Z",
-    "sold_at": "2026-09-22T09:00:00Z",
-    "photos": [
-      {
-        "file": "inzerat-6-1.jpg",
-        "alt": "Ukázková fotka 1 – Byt 2+1, Litovel"
-      },
-      {
-        "file": "inzerat-6-2.jpg",
-        "alt": "Ukázková fotka 2 – Byt 2+1, Litovel"
-      },
-      {
-        "file": "inzerat-6-3.jpg",
-        "alt": "Ukázková fotka 3 – Byt 2+1, Litovel"
-      }
-    ]
-  },
-  {
-    "id": 9007,
-    "source": "manual",
-    "source_id": "test-7",
-    "slug": "ukazkovy-rodinny-dum-olomouc-chomoutov",
-    "status": "sold",
-    "deal_type": "prodej",
-    "property_type": "dum",
-    "layout": "4+1",
-    "title": "Rodinný dům 4+1, Olomouc – Chomoutov",
-    "description_source": null,
-    "description_own": "Starší rodinný dům se zahradou a garáží.",
-    "price": 7400000,
-    "price_note": null,
-    "area_m2": 120,
-    "land_m2": 480,
-    "city": "Olomouc",
-    "district": "Chomoutov",
-    "street": null,
-    "lat": null,
-    "lng": null,
-    "energy_class": "E",
-    "params": {
-      "Podlaží": "2",
-      "Garáž": "ano"
-    },
-    "source_url": null,
-    "first_seen_at": "2026-06-05T09:00:00Z",
-    "updated_at": "2026-06-05T09:00:00Z",
-    "sold_at": "2026-08-18T09:00:00Z",
-    "photos": [
-      {
-        "file": "inzerat-7-1.jpg",
-        "alt": "Ukázková fotka 1 – Rodinný dům 4+1, Olomouc – Chomoutov"
-      },
-      {
-        "file": "inzerat-7-2.jpg",
-        "alt": "Ukázková fotka 2 – Rodinný dům 4+1, Olomouc – Chomoutov"
-      },
-      {
-        "file": "inzerat-7-3.jpg",
-        "alt": "Ukázková fotka 3 – Rodinný dům 4+1, Olomouc – Chomoutov"
+        "file": "prodano/rd-detkovice-okr.-prostejov-2.jpg",
+        "alt": "Ukázková fotka 1 – Rodinný dům 3+1, Litovel"
       }
     ]
   }

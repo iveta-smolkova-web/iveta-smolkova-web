@@ -1,11 +1,10 @@
-// Vypíše SQL, které nahraje zkušební inzeráty ze src/data/zkusebni-inzeraty.json do D1.
+// Vypíše SQL, které nahraje inzeráty ze src/data/*.json (prodané i zkušební) do D1.
 // Použití: npm run seed:local  nebo  npm run seed:remote
 // Opakované spuštění je bezpečné: řádky se stejným id se přepíšou, nic dalšího se nemaže.
 import { readFileSync } from 'node:fs';
 
-const rows = JSON.parse(
-  readFileSync(new URL('../src/data/zkusebni-inzeraty.json', import.meta.url), 'utf8'),
-);
+const read = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
+const rows = [...read('prodane-nemovitosti.json'), ...read('zkusebni-inzeraty.json')];
 
 const q = (v) => {
   if (v === null || v === undefined) return 'NULL';

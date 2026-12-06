@@ -113,10 +113,16 @@ const highlights = [
           }
         </ul>
 
+        {
+          listing.description && (
+            <>
         <h2 class="mt-10 text-2xl font-extrabold tracking-tight text-ink-900">O nemovitosti</h2>
         <div class="mt-4 space-y-4 text-lg leading-relaxed text-slate-700">
-          {listing.description.split(/\n{2,}/).map((paragraph) => <p>{paragraph}</p>)}
+          {listing.description.split(/\n{2,}/).map((paragraph: string) => <p>{paragraph}</p>)}
         </div>
+            </>
+          )
+        }
 
         <h2 class="mt-12 text-2xl font-extrabold tracking-tight text-ink-900">Parametry</h2>
         <dl class="mt-4 divide-y divide-slate-100 border-y border-slate-100">
