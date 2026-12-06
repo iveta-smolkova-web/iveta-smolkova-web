@@ -1,6 +1,6 @@
 ---
 // Vlastní kreslené piktogramy služeb. Podrobnější než ikony z Icon.astro, s motivem nemovitostí.
-// Hlavní linka má barvu textu, zvýrazněný detail bere barvu z proměnné --pik (výchozí zlatá).
+// Jednobarevné, v barvě textu. Jiná barva detailu jde nastavit proměnnou --pik, běžně se nepoužívá.
 // Kreslí se do mřížky 64 × 64, linka 2, kulaté konce.
 const pictograms = {
   servis: `
@@ -84,6 +84,6 @@ const { name, class: className = 'h-20 w-20' } = Astro.props;
 
 <style is:global>
   .pictogram .a {
-    stroke: var(--pik, var(--color-brand-400));
+    stroke: var(--pik, currentColor);
   }
 </style>
