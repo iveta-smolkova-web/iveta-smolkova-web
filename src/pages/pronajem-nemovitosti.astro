@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import { rentSteps } from '../lib/content';
+import { serviceJsonLd } from '../lib/seo';
+import { getOfferListings } from '../lib/db';
+import Icon from '../components/Icon.astro';
+import ListingCard from '../components/ListingCard.astro';
+import TestNotice from '../components/TestNotice.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const title = `Pronájem bytu v Olomouci a okolí | ${site.name}`;
+const description =
+  'Pronájem bytu nebo domu pro majitele. Poradím s výší nájemného, připravím nabídku, provedu zájemce a zajistím nájemní smlouvu. Na stránce jsou i byty, které právě pronajímám.';
+
+const rentals = getOfferListings().filter((l) => l.deal_type === 'pronajem');
+const serviceLd = serviceJsonLd(Astro.site!.toString(), { name: 'Pronájem nemovitosti', description, path: '/pronajem-nemovitosti' });
+---
+
+<Base title={title} description={description}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(serviceLd)}
+  />
+
+  <section class="container-page pb-14 pt-10 md:pb-20 md:pt-16">
+    <div class="max-w-3xl">
+      <p class="eyebrow">Pronájem nemovitosti</p>
+      <h1 class="text-4xl leading-[1.05] tracking-tight text-petrol-900 md:text-6xl">
+        Pronajmu váš byt a vy u toho nemusíte být
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed text-slate-700 md:text-xl">
+        Pronajímáte byt nebo dům v Olomouci a okolí, v Brně nebo ve Zlíně? Najdu vám nájemníka
+        a postarám se o všechno mezi tím. Od inzerátu po předání klíčů.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a href="/kontakt" class="btn-primary w-full sm:w-auto">Chci pronajmout byt <Icon name="arrow-right" class="h-5 w-5" /></a>
+        <a href={site.phoneHref} class="link-arrow whitespace-nowrap"><Icon name="phone" class="h-4 w-4 text-petrol-500" />{site.phone}</a>
+        {rentals.length > 0 && <a href="#k-pronajmu" class="link-arrow">Hledám pronájem <Icon name="arrow-right" class="h-4 w-4" /></a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper-dark py-16 md:py-24">
+    <div class="container-page">
+      <p class="eyebrow">Pro majitele</p>
+      <h2 class="section-title">Jak pronájem probíhá</h2>
+      <ol class="mt-10 border-b border-line md:mt-14">
+        {rentSteps.map((s, i) => (
+          <li class="grid gap-x-10 gap-y-2 border-t border-line py-7 md:grid-cols-12 md:py-9">
+            <span class="text-3xl font-extrabold leading-none tracking-tight text-brand-500 md:col-span-1 md:text-4xl" aria-hidden="true">{i + 1}</span>
+            <h3 class="font-sans text-2xl font-extrabold tracking-tight text-petrol-900 md:col-span-4 md:text-3xl">{s.title}</h3>
+            <p class="text-lg leading-relaxed text-slate-700 md:col-span-7">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {
+    rentals.length > 0 && (
+      <section id="k-pronajmu" class="scroll-mt-24 py-16 md:py-24">
+        <div class="container-page">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="eyebrow">Pro zájemce o bydlení</p>
+              <h2 class="section-title">Co právě pronajímám</h2>
+            </div>
+            <a href="/nabidka" class="link-arrow">Celá nabídka <Icon name="arrow-right" class="h-4 w-4" /></a>
+          </div>
+          {rentals.some((l) => l.isTest) && <div class="mt-8"><TestNotice /></div>}
+          <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {rentals.map((listing) => <ListingCard listing={listing} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand title="Máte byt k pronájmu? Zavolejte mi." text="Řeknete mi, o jaký byt jde a odkdy je volný. Já vám řeknu, jak bych postupovala." />
+</Base>

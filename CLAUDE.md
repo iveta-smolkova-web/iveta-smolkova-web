@@ -37,7 +37,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `src/` – stránky, layouty a komponenty Astro. Sestaví se do `dist/`.
 - `worker/` – Worker. Obsluhuje jen `/api/*` a cron, zbytek jde ze statických souborů.
 - `migrations/` – schéma D1.
-- `redirects/` – přesměrování starých adres z WordPressu.
+- `redirects/_redirects` – přesměrování starých adres z WordPressu. `npm run build` ho kopíruje do `dist/`. Blog, rubriky, štítky a e-book jdou zatím dočasně (302) na úvod, dokud nový web nemá články a e-book.
 - `public/brand/` – logo, portrét, favicon. Na webu se používá `iveta-logo.png` (oříznuté na obsah), `iveta-logo-full.png` s okraji zůstává pro strukturovaná data.
 - Na telefonu stojí Iveta v úvodu hned vedle textu (malý výřez na lince nad tlačítkem), velký výřez je až od šířky `md`.
 - Karty inzerátů mají fotku v poměru 4 : 3 (`ratio="classic"`), stejně jako zdrojové fotky, ať se neořízne vodoznak vizualizace.
@@ -158,6 +158,13 @@ Texty z něj lze převzít, kód ne.
 - Na úvodní stránce je prvních šest častých dotazů, všechny jsou na `/caste-dotazy`. Strukturovaná data na každé z obou stránek obsahují jen otázky, které na ní jsou vidět.
 - Odlišení od konkurence je sekce „V čem je to u mě jinak“ na úvodu, body jsou v `differences` v `src/lib/content.ts`. Každý bod je konkrétní závazek, který jde ověřit, ne přídavné jméno. O jiných makléřích nic netvrdit. Než web půjde ven, musí každý bod potvrdit Iveta.
 - Služby, postup, reference a časté dotazy jsou v `src/lib/content.ts`. Do strukturovaných dat ani do llms.txt nedávat nic, co není i na webu.
+
+## Stránky služeb
+
+- `/prodej-nemovitosti`, `/pronajem-nemovitosti`, `/o-mne` a `/reference`. Texty kroků jsou v `saleSteps` a `rentSteps`, celé reference v `refsFull` v `src/lib/content.ts`.
+- Kroky pronájmu (`rentSteps`) a stránku O mně musí před spuštěním potvrdit Iveta. O mně obsahuje jen doložená fakta, vlastní příběh se doplní, až ho dodá.
+- Závěrečná výzva na podstránkách je `src/components/CtaBand.astro` (bez postavy).
+- Hodnocení (Review) do strukturovaných dat nedávat, vlastní reference na vlastním webu vyhledávače neberou.
 
 ## Adresa
 
