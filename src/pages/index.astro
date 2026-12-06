@@ -23,12 +23,12 @@ const pains = [
   {
     icon: 'calendar-clock',
     title: 'Nechci kupu prohlídek po práci',
-    text: 'Zorganizuji prohlídky tak, aby zabraly minimum vašeho času. V mnoha případech prodám i bez nich.',
+    text: 'Zorganizuji prohlídky tak, aby zabraly minimum vašeho času. Termíny domlouvám a vedu já, vy u nich být nemusíte.',
   },
   {
     icon: 'badge-percent',
     title: 'Bojím se, že prodejem ztratím tisíce',
-    text: 'Nastavím tržně ověřenou cenu, na které neproděláte. Vyjednávám za vás, ne za kupce.',
+    text: 'Cenu stavím na tom, co se v okolí skutečně prodalo. Vyjednávám za vás, ne za kupce.',
   },
   {
     icon: 'handshake',
@@ -45,27 +45,30 @@ const promises = [
 ];
 
 const offer = getOfferListings().slice(0, 3);
+// Na úvodu jen nejčastější otázky, všechny jsou na /caste-dotazy.
+const homeFaqs = faqs.slice(0, 6);
 ---
 
 <Base title={title} description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(homeFaqs))} />
 
   <!-- Úvod -->
   <section>
-    <div class="container-page grid gap-x-14 gap-y-10 pt-10 md:grid-cols-12 md:pt-16">
+    <div class="container-page grid gap-x-14 gap-y-8 pt-8 md:grid-cols-12 md:pt-16">
       <div class="md:col-span-7 md:self-center md:pb-20">
         <p class="eyebrow">Realitní makléřka · Olomouc</p>
         <h1 class="text-[2.75rem] leading-[1.02] text-ink-900 sm:text-6xl lg:text-7xl">
           Pomáhám lidem <em class="text-brand-700">s&nbsp;bydlením</em>
         </h1>
-        <p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">
-          Prodám vaši nemovitost na&nbsp;Olomoucku bez starostí a&nbsp;bez prohlídek na úkor vašich
-          víkendů. Jsem {site.name} a&nbsp;celý prodej vedu osobně.
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-700 md:mt-7 md:text-xl">
+          Jsem {site.name} a&nbsp;prodám vaši nemovitost na&nbsp;Olomoucku.{' '}
+          <span class="hidden sm:inline">Bez starostí a&nbsp;bez prohlídek na úkor vašich víkendů.{' '}</span>
+          Celý prodej vedu osobně.
         </p>
-        <div class="mt-9 flex flex-col gap-x-8 gap-y-5 whitespace-nowrap sm:flex-row sm:flex-wrap sm:items-center">
-          <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
-          <a href={site.phoneHref} class="link-arrow self-start sm:self-auto"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
-          <a href={whatsappLink('Dobrý den, píšu z vašeho webu.')} target="_blank" rel="noopener" class="link-arrow self-start sm:self-auto"><Icon name="message-circle" class="h-4 w-4 text-brand-700" />WhatsApp</a>
+        <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 whitespace-nowrap md:mt-9">
+          <a href={mainCta.href} class="btn-primary w-full sm:w-auto">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
+          <a href={site.phoneHref} class="link-arrow"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
+          <a href="#nabidka" class="link-arrow">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-brand-700" /></a>
         </div>
       </div>
       <div class="md:col-span-5 md:self-end">
@@ -75,7 +78,7 @@ const offer = getOfferListings().slice(0, 3);
           width={500}
           tone="petrol"
           priority
-          class="mx-auto max-w-xs sm:max-w-sm md:max-w-none"
+          class="mx-auto max-w-[17rem] sm:max-w-sm md:max-w-none"
         />
       </div>
     </div>
@@ -95,6 +98,36 @@ const offer = getOfferListings().slice(0, 3);
     </div>
   </section>
 
+  <!-- Ocenění nemovitosti -->
+  <section id="oceneni" class="bg-brand-500">
+    <div class="container-page grid gap-10 py-12 md:py-20 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">Zdarma a nezávazně</p>
+        <h2 class="mt-4 text-4xl leading-[1.02] text-ink-900 md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-900 md:text-xl">
+          Přijedu se podívat, porovnám ji s tím, co se v okolí skutečně prodalo, a řeknu vám cenu,
+          za kterou má smysl ji nabídnout. Nic tím nepodepisujete.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a href={mainCta.href} class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-ink-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-900 sm:w-auto">
+            {mainCta.label} <Icon name="arrow-right" class="h-5 w-5" />
+          </a>
+          <a href={site.phoneHref} class="inline-flex items-center gap-2 border-b border-ink-900 pb-1 font-semibold text-ink-900">
+            <Icon name="phone" class="h-4 w-4" />{site.phone}
+          </a>
+        </div>
+      </div>
+      <figure class="border-t border-ink-900/25 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        <blockquote class="font-display text-xl leading-snug text-ink-900 md:text-2xl">
+          „Byt byl prodán asi za měsíc za cenu, která dokonce předčila moje očekávání.“
+        </blockquote>
+        <figcaption class="mt-4 text-sm text-ink-900">
+          <span class="font-semibold">{refs[2].name}</span> · {refs[2].location}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- Z nabídky -->
   {
     offer.length > 0 && (
@@ -108,8 +141,9 @@ const offer = getOfferListings().slice(0, 3);
             <a href="/nabidka" class="link-arrow">Celá nabídka <Icon name="arrow-right" class="h-4 w-4" /></a>
           </div>
           {offer.some((l) => l.isTest) && <div class="mt-8"><TestNotice /></div>}
-          <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {offer.map((listing) => <ListingCard listing={listing} />)}
+          {/* Na telefonu se dlaždicemi listuje do strany, ať nabídka nezabere tři obrazovky. */}
+          <div class="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+            {offer.map((listing) => <div class="flex w-[82%] shrink-0 snap-start sm:w-auto"><ListingCard listing={listing} /></div>)}
           </div>
         </div>
       </section>
@@ -119,9 +153,7 @@ const offer = getOfferListings().slice(0, 3);
   <!-- Pro kupující -->
   <section id="hledam-bydleni" class="pt-16 md:pt-24">
     <div class="container-page">
-      <div class="relative isolate overflow-hidden bg-petrol-900 px-7 py-12 text-white md:px-14 md:py-16">
-        <span class="absolute -right-16 -top-24 -z-10 h-80 w-80 rotate-[-12deg] border border-brand-500/60" aria-hidden="true"></span>
-        <span class="absolute -right-6 -top-10 -z-10 h-80 w-80 rotate-[8deg] bg-petrol-700/60" aria-hidden="true"></span>
+      <div class="bg-petrol-900 px-7 py-12 text-white md:px-14 md:py-16">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-7">
             <p class="eyebrow !text-brand-300">Pro kupující a nájemníky</p>
@@ -153,7 +185,7 @@ const offer = getOfferListings().slice(0, 3);
   <section class="py-16 md:py-24">
     <figure class="container-page max-w-4xl text-center">
       <blockquote class="font-display text-2xl italic leading-snug text-ink-900 md:text-4xl md:leading-snug">
-        „Vše je o&nbsp;komunikaci. Garantuji vám, že společně najdeme nejlepší možné řešení.“
+        „Vše je o&nbsp;komunikaci. Společně najdeme řešení, které vám bude sedět.“
       </blockquote>
       <figcaption class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-800">{site.name}</figcaption>
     </figure>
@@ -180,59 +212,33 @@ const offer = getOfferListings().slice(0, 3);
     </div>
   </section>
 
-  <!-- Ocenění nemovitosti -->
-  <section id="oceneni" class="bg-brand-500">
-    <div class="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">Zdarma a nezávazně</p>
-        <h2 class="mt-4 text-4xl leading-[1.02] text-ink-900 md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-900 md:text-xl">
-          Přijedu se podívat, porovnám ji s tím, co se v okolí skutečně prodalo, a řeknu vám cenu,
-          za kterou má smysl ji nabídnout. Nic tím nepodepisujete.
-        </p>
-      </div>
-      <div class="flex flex-col gap-4 lg:col-span-4 lg:items-end">
-        <a href={mainCta.href} class="inline-flex items-center justify-center gap-2 rounded-sm bg-ink-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-900">
-          {mainCta.label} <Icon name="arrow-right" class="h-5 w-5" />
-        </a>
-        <a href={site.phoneHref} class="inline-flex items-center gap-2 self-start border-b border-ink-900 pb-1 font-semibold text-ink-900 lg:self-end">
-          <Icon name="phone" class="h-4 w-4" />{site.phone}
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Služby -->
-  <section id="sluzby" class="border-b border-line pt-16 md:pt-28">
-    <div class="container-page grid gap-x-16 gap-y-12 lg:grid-cols-12">
-      <div class="order-last lg:order-first lg:col-span-5 lg:self-end">
-        <Cutout
-          src={placeholders.vyrezSako.src}
-          alt={placeholders.vyrezSako.alt}
-          width={500}
-          tone="sand"
-          class="mx-auto max-w-xs sm:max-w-sm lg:max-w-none"
-        />
-      </div>
-      <div class="lg:col-span-7 lg:pb-28">
+  <section id="sluzby" class="py-16 md:py-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
         <p class="eyebrow">Služby</p>
         <h2 class="section-title">Co všechno za vás zařídím</h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-700">
+        <p class="mt-5 text-lg leading-relaxed text-slate-700">
           Od první schůzky u kuchyňského stolu po předání klíčů. Všechno vám vysvětlím lidsky
           a nic nepodepisujete, dokud tomu nerozumíte.
         </p>
-        <ol class="mt-10 grid gap-x-10 sm:grid-cols-2">
-          {services.map((s, i) => (
-            <li class="flex gap-5 border-t border-line py-6">
-              <span class="font-display text-lg text-brand-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 class="font-bold text-ink-900">{s.title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
+      {/* Na telefonu jsou vidět první čtyři služby, zbytek se rozbalí. */}
+      <input type="checkbox" id="sluzby-vse" class="peer sr-only" />
+      <ol class="mt-10 grid gap-x-10 border-b border-line sm:grid-cols-2 lg:grid-cols-4 max-sm:[&>li:nth-child(n+5)]:hidden max-sm:peer-checked:[&>li:nth-child(n+5)]:flex">
+        {services.map((s, i) => (
+          <li class="flex gap-4 border-t border-line py-6">
+            <span class="font-display text-lg text-brand-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="font-bold text-ink-900">{s.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <label for="sluzby-vse" class="link-arrow mt-6 cursor-pointer peer-checked:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand-600 sm:hidden">
+        Zobrazit všech {services.length} služeb <Icon name="arrow-down" class="h-4 w-4" />
+      </label>
     </div>
   </section>
 
@@ -337,10 +343,10 @@ const offer = getOfferListings().slice(0, 3);
     <div class="container-page grid gap-x-16 gap-y-12 md:grid-cols-12">
       <div class="order-last md:order-first md:col-span-5 md:self-end">
         <Cutout
-          src={placeholders.vyrezHalenkaCerna.src}
-          alt={placeholders.vyrezHalenkaCerna.alt}
+          src={placeholders.vyrezSako.src}
+          alt={placeholders.vyrezSako.alt}
           width={460}
-          tone="gold"
+          tone="sand"
           class="mx-auto max-w-xs sm:max-w-sm md:max-w-none"
         />
       </div>
@@ -368,7 +374,7 @@ const offer = getOfferListings().slice(0, 3);
         </ul>
         <div class="mt-9 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
           <a href={site.phoneHref} class="btn-primary"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
-          <a href={`mailto:${site.email}`} class="link-arrow self-start break-all sm:self-auto">{site.email}</a>
+          <a href={`mailto:${site.email}`} class="link-arrow self-start whitespace-nowrap sm:self-auto">{site.email}</a>
         </div>
       </div>
     </div>
@@ -381,12 +387,12 @@ const offer = getOfferListings().slice(0, 3);
         <p class="eyebrow">Časté dotazy</p>
         <h2 class="section-title">Na co se lidé ptají</h2>
         <p class="mt-5 text-lg leading-relaxed text-slate-700">
-          Nenašli jste odpověď? Napište mi na{' '}
-          <a href={`mailto:${site.email}`} class="break-all font-medium text-petrol-700 underline">{site.email}</a>.
+          Nenašli jste odpověď? Napište mi.
+          <a href={`mailto:${site.email}`} class="mt-1 block whitespace-nowrap font-medium text-petrol-700 underline">{site.email}</a>
         </p>
       </div>
       <div class="border-b border-line lg:col-span-8">
-        {faqs.map((f) => (
+        {homeFaqs.map((f) => (
           <details class="group border-t border-line">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
               <span>{f.q}</span>
@@ -395,6 +401,9 @@ const offer = getOfferListings().slice(0, 3);
             <p class="max-w-2xl pb-6 leading-relaxed text-slate-700">{f.a}</p>
           </details>
         ))}
+        <p class="border-t border-line py-5">
+          <a href="/caste-dotazy" class="link-arrow">Všech {faqs.length} otázek a odpovědí <Icon name="arrow-right" class="h-4 w-4" /></a>
+        </p>
       </div>
     </div>
   </section>

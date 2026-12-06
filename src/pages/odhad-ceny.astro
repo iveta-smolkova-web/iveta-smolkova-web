@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import { refs } from '../lib/content';
+import Icon from '../components/Icon.astro';
+import ValuationForm from '../components/ValuationForm.astro';
+
+const title = `Ocenění nemovitosti zdarma | ${site.name}`;
+const description =
+  'Zjistěte, kolik dnes stojí váš byt, dům nebo pozemek na Olomoucku. Mgr. Iveta Smolková se přijede podívat a řekne vám cenu podle skutečných prodejů v okolí. Zdarma a nezávazně.';
+
+const after = [
+  ['Do 24 hodin se ozvu', 'Zavolám nebo napíšu a domluvíme si termín, který se vám hodí.'],
+  ['Přijedu se podívat', 'Prohlídka zabere zhruba půl hodiny. Žádné dokumenty předem nepotřebujete.'],
+  ['Řeknu vám cenu', 'Porovnám nemovitost s tím, co se v okolí skutečně prodalo, a vysvětlím, jak jsem k ceně došla.'],
+];
+const ref = refs[2];
+---
+
+<Base title={title} description={description}>
+  <section class="container-page grid gap-x-16 gap-y-12 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">Ocenění zdarma a nezávazně</p>
+      <h1 class="text-4xl leading-[1.05] text-ink-900 md:text-6xl">
+        Kolik dnes stojí <em class="text-brand-700">vaše nemovitost?</em>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
+        Tři krátké otázky a kontakt. Zabere to minutu. Nic tím nepodepisujete.
+      </p>
+
+      <div class="mt-10 border-t border-line pt-8">
+        <ValuationForm />
+      </div>
+    </div>
+
+    <aside class="lg:col-span-5 lg:pt-16">
+      <div class="bg-paper-dark p-8 md:p-10">
+        <h2 class="text-2xl text-ink-900">Co bude potom</h2>
+        <ol class="mt-6">
+          {
+            after.map(([big, small], i) => (
+              <li class="flex gap-5 border-t border-line py-5 last:pb-0">
+                <span class="font-display text-lg text-brand-700" aria-hidden="true">{`0${i + 1}`}</span>
+                <div>
+                  <h3 class="font-bold text-ink-900">{big}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{small}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <figure class="mt-10 border-l-2 border-brand-500 pl-6">
+        <blockquote class="font-display text-xl leading-snug text-ink-900">„{ref.quote}“</blockquote>
+        <figcaption class="mt-4 text-sm text-slate-600">
+          <span class="font-semibold text-ink-900">{ref.name}</span> · {ref.location}
+        </figcaption>
+      </figure>
+
+      <p class="mt-10 text-slate-700">
+        Raději si zavoláte?
+        <a href={site.phoneHref} class="link-arrow ml-2 whitespace-nowrap"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
+      </p>
+    </aside>
+  </section>
+</Base>

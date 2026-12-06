@@ -28,7 +28,7 @@ const facts = [
 ---
 
 <article
-  class="listing-card group relative flex flex-col overflow-hidden rounded-md border border-line bg-white shadow-sm transition hover:shadow-lg"
+  class="listing-card group relative flex flex-col w-full overflow-hidden rounded-sm border border-line bg-white transition hover:border-ink-900/40"
   data-deal={listing.deal_type}
   data-type={listing.property_type}
   data-city={listing.city ?? ''}
@@ -56,7 +56,7 @@ const facts = [
         sold ? (
           <span class="rounded-sm bg-ink-900 px-3 py-1.5 text-white">{closedLabel(listing)}</span>
         ) : (
-          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-ink-900 shadow-sm">
+          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-ink-900">
             {dealLabels[listing.deal_type]}
           </span>
         )
@@ -68,7 +68,7 @@ const facts = [
       }
       {
         listing.isTest && (
-          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-slate-600 shadow-sm">Ukázka</span>
+          <span class="rounded-sm bg-white/95 px-3 py-1.5 text-slate-600">Ukázka</span>
         )
       }
     </div>

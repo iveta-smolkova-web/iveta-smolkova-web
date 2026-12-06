@@ -19,7 +19,8 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 
 - Schválený směr „Klid u kuchyňského stolu“: teplý papírový podklad (`paper`), nadpisy h1 a h2 patkovým písmem Fraunces, text Montserrat, tenké linky (`line`) místo karet, velké fotky, tmavé plochy petrolejové (`petrol-900`), zlatá jen na tlačítka, linky a zvýraznění.
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
-- Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Za ní je nakloněný čtverec z monogramu. Dělá to `src/components/Cutout.astro`.
+- Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Za ní je jeden plný nakloněný čtverec z monogramu, žádný obrys ani další ozdoby. Dělá to `src/components/Cutout.astro`.
+- Grafika má být čistá a nesmí působit jako z generátoru. Vyříznutá postava jen tam, kde nese sdělení (úvod, sekce o Ivetě, závěrečná výzva), ne na každé stránce. Plochy bez stínů, dlaždice jen s tenkou linkou.
 - Třída `.tilt-frame` zůstává pro obdélníkové fotky bez lidí.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
 - Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
@@ -59,6 +60,7 @@ Texty z něj lze převzít, kód ne.
 ## Leady a formuláře
 
 - Formulář je `src/components/LeadForm.astro`, zpracování `worker/api/lead.ts`, cíl `POST /api/lead`.
+- Hlavní výzva webu (`mainCta`) vede na `/odhad-ceny`. Formulář ocenění `src/components/ValuationForm.astro` má tři kroky, kontakt až v posledním. Odpovědi z prvních kroků jdou v poli `payload` a shrnuté ve zprávě. Text o zpracování údajů má stejný jako `LeadForm`.
 - Databáze D1 `ivetasmolkova-web` je v evropské jurisdikci. Migrace: `npx wrangler d1 migrations apply ivetasmolkova-web --remote`.
 - Text o zpracování údajů u formuláře musí odpovídat konstantám ve `worker/api/lead.ts`; při změně zvýšit `CONSENT_TEXT_VERSION`.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
@@ -102,7 +104,6 @@ Texty z něj lze převzít, kód ne.
 
 ## Dočasná řešení
 
-- `mainCta` vede na `/kontakt`, dokud nevznikne `/odhad-ceny`.
 - Upozornění na nový lead e-mailem zatím není, nový lead je vidět v puls-crm.
 
 ## Pořadí prací
@@ -122,6 +123,7 @@ Texty z něj lze převzít, kód ne.
 - Web má být dobře čitelný i pro AI (ChatGPT, Claude, Perplexity, Gemini). Důležitá fakta psát jako prostý text ve stránce, ne jen v obrázku nebo skriptu.
 - `/llms.txt` (`src/pages/llms.txt.ts`) je shrnutí pro jazykové modely. Skládá se z `src/lib/content.ts` a `src/lib/site.ts`, texty se nepíšou dvakrát.
 - `/robots.txt` a `/sitemap.xml` se generují v `src/pages/`. Strukturovaná data jsou v `src/lib/seo.ts`.
+- Na úvodní stránce je prvních šest častých dotazů, všechny jsou na `/caste-dotazy`. Strukturovaná data na každé z obou stránek obsahují jen otázky, které na ní jsou vidět.
 - Služby, postup, reference a časté dotazy jsou v `src/lib/content.ts`. Do strukturovaných dat ani do llms.txt nedávat nic, co není i na webu.
 
 ## Adresa

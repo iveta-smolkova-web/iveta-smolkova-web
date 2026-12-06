@@ -94,6 +94,15 @@ const highlights = [
           </p>
         )
       }
+      {
+        /* Na telefonu je cena hned pod názvem, na počítači je v pravém sloupci. */
+        !sold && (
+          <p class="mt-4 text-2xl font-extrabold text-ink-900 lg:hidden">
+            {formatPrice(listing)}
+            {listing.price_note && <span class="block text-sm font-normal text-slate-500">{listing.price_note}</span>}
+          </p>
+        )
+      }
     </header>
 
     {listing.isTest && <div class="mt-6"><TestNotice /></div>}
@@ -145,8 +154,8 @@ const highlights = [
         </dl>
       </div>
 
-      <aside class="lg:col-span-2">
-        <div class="rounded-md border border-line bg-white p-7 shadow-sm md:p-9 lg:sticky lg:top-28">
+      <aside id="zajem" class="scroll-mt-24 lg:col-span-2">
+        <div class="rounded-sm border border-line bg-white p-7 md:p-9 lg:sticky lg:top-28">
           {
             sold ? (
               <>
@@ -160,8 +169,8 @@ const highlights = [
               </>
             ) : (
               <>
-                <p class="text-3xl font-extrabold text-ink-900">{formatPrice(listing)}</p>
-                {listing.price_note && <p class="mt-1 text-sm text-slate-500">{listing.price_note}</p>}
+                <p class="hidden text-3xl font-extrabold text-ink-900 lg:block">{formatPrice(listing)}</p>
+                {listing.price_note && <p class="mt-1 hidden text-sm text-slate-500 lg:block">{listing.price_note}</p>}
                 {
                   listing.status === 'reserved' && (
                     <p class="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-900">
@@ -170,7 +179,7 @@ const highlights = [
                     </p>
                   )
                 }
-                <h2 class="mt-7 font-sans text-lg font-bold text-ink-900">
+                <h2 class="font-sans text-lg font-bold text-ink-900 lg:mt-7">
                   {listing.status === 'reserved' ? 'Dejte mi vědět o zájmu' : 'Domluvte si prohlídku'}
                 </h2>
                 <p class="mb-6 mt-1 text-sm text-slate-600">
@@ -190,4 +199,14 @@ const highlights = [
       </aside>
     </div>
   </article>
+
+  {
+    /* Pevná lišta na telefonu: zavolat, nebo skočit na formulář. */
+    !sold && (
+      <div class="sticky bottom-0 z-30 grid grid-cols-2 gap-3 border-t border-line bg-paper/95 p-3 backdrop-blur lg:hidden print:hidden">
+        <a href={site.phoneHref} class="btn-secondary !px-3 !py-3"><Icon name="phone" class="h-4 w-4" />Zavolat</a>
+        <a href="#zajem" class="btn-primary !px-3 !py-3">Mám zájem</a>
+      </div>
+    )
+  }
 </Base>

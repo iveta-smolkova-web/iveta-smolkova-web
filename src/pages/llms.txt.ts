@@ -44,8 +44,10 @@ export const GET: APIRoute = ({ site: base }) => {
     '## Stránky webu',
     '',
     `- [Úvod](${u('/')}): kdo je Iveta, služby, postup, reference, časté dotazy`,
+    `- [Ocenění nemovitosti](${u('/odhad-ceny')}): formulář pro ocenění zdarma a nezávazně`,
     `- [Nabídka nemovitostí](${u('/nabidka')}): aktuální nemovitosti k prodeji a pronájmu`,
     `- [Prodáno](${u('/prodano')}): nemovitosti, které už prodala nebo pronajala`,
+    `- [Časté dotazy](${u('/caste-dotazy')}): odpovědi k provizi, ceně, délce prodeje a smlouvám`,
     `- [Kontakt](${u('/kontakt')}): telefon, WhatsApp, e-mail a formulář`,
     '',
     ...(offer.length

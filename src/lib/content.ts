@@ -16,7 +16,7 @@ export const services = [
 export const steps = [
   { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
   { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
-  { n: '03', icon: 'key-round', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
+  { n: '03', icon: 'key-round', title: 'Postarám se o prodej', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
 ] as const;
 
 // Skutečné reference převzaté ze stránky Reference na původním webu, krácené jen vypuštěním vět.

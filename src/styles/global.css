@@ -102,24 +102,16 @@
     @apply absolute -inset-3 -z-10 rotate-[-4deg] border border-brand-500 md:-inset-5;
   }
 
-  /* Vyříznutá postava: za ní plný nakloněný čtverec a zlatý obrys, dole ořez na lince. */
+  /* Vyříznutá postava: za ní jeden plný nakloněný čtverec, dole ořez na lince. Žádné další ozdoby. */
   .cutout {
     @apply relative isolate;
     clip-path: inset(-40% -40% 0 -40%);
   }
-  .cutout::before,
-  .cutout::after {
-    content: "";
-    @apply absolute -z-10;
-    inset: 20% 4% -8% 4%;
-  }
   .cutout::before {
-    @apply rotate-[-4deg];
+    content: "";
+    @apply absolute -z-10 rotate-[-3deg];
+    inset: 18% 3% -8% 3%;
     background: var(--cutout-fill);
-  }
-  .cutout::after {
-    @apply rotate-[3deg] border border-brand-500;
-    inset: 14% -1% -8% 9%;
   }
   .cutout-petrol {
     --cutout-fill: var(--color-petrol-900);
