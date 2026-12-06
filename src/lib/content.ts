@@ -3,14 +3,14 @@
 
 // Osm služeb z původního webu, texty zkrácené a bez slibů, které nejdou doložit.
 export const services = [
-  { icon: 'house', title: 'Kompletní realitní servis', text: 'Postarám se o celý prodej nebo pronájem. Vy do něj dáte minimum času.' },
-  { icon: 'messages-square', title: 'Konzultace vaší situace', text: 'Probereme, co potřebujete, a navrhnu postup, který vám bude sedět.' },
-  { icon: 'hand-coins', title: 'Finanční poradenství', text: 'Doporučím finanční poradce, se kterými mám dobrou zkušenost.' },
-  { icon: 'tag', title: 'Nastavení prodeje', text: 'Cenu a strategii stavím na datech z trhu, ne na odhadu od oka.' },
-  { icon: 'sofa', title: 'Homestaging', text: 'Připravím nemovitost tak, aby se kupcům líbila na první pohled.' },
-  { icon: 'camera', title: 'Profesionální fotografie', text: 'Fotky, které ukážou to nejlepší z každé místnosti.' },
-  { icon: 'video', title: 'Videoprezentace', text: 'Video, díky kterému si zájemce byt projde ještě před prohlídkou.' },
-  { icon: 'scale', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
+  { icon: 'house', pik: 'servis', title: 'Kompletní realitní servis', text: 'Postarám se o celý prodej nebo pronájem. Vy do něj dáte minimum času.' },
+  { icon: 'messages-square', pik: 'konzultace', title: 'Konzultace vaší situace', text: 'Probereme, co potřebujete, a navrhnu postup, který vám bude sedět.' },
+  { icon: 'hand-coins', pik: 'finance', title: 'Finanční poradenství', text: 'Doporučím finanční poradce, se kterými mám dobrou zkušenost.' },
+  { icon: 'tag', pik: 'prodej', title: 'Nastavení prodeje', text: 'Cenu a strategii stavím na datech z trhu, ne na odhadu od oka.' },
+  { icon: 'sofa', pik: 'homestaging', title: 'Homestaging', text: 'Připravím nemovitost tak, aby se kupcům líbila na první pohled.' },
+  { icon: 'camera', pik: 'foto', title: 'Profesionální fotografie', text: 'Fotky, které ukážou to nejlepší z každé místnosti.' },
+  { icon: 'video', pik: 'video', title: 'Videoprezentace', text: 'Video, díky kterému si zájemce byt projde ještě před prohlídkou.' },
+  { icon: 'scale', pik: 'pravo', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
 ] as const;
 
 // Čím se Iveta liší. Každý bod je konkrétní závazek, který jde ověřit, žádná přídavná jména.
