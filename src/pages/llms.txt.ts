@@ -2,6 +2,7 @@
 // Skládá se ze stejných textů jako web (src/lib/content.ts, src/lib/site.ts), nic se tu nepíše dvakrát.
 import type { APIRoute } from 'astro';
 import { site } from '../lib/site';
+import { articles } from '../lib/clanky';
 import { differences, faqs, refs, services, steps } from '../lib/content';
 import { formatPrice, getOfferListings, getSoldListings, locationOf } from '../lib/db';
 
@@ -53,6 +54,7 @@ export const GET: APIRoute = ({ site: base }) => {
     `- [Pronájem nemovitosti](${u('/pronajem-nemovitosti')}): pronájem pro majitele i aktuální byty k pronájmu`,
     `- [Reference](${u('/reference')}): celé znění referencí klientů`,
     `- [O mně](${u('/o-mne')}): kdo je Iveta a jak pracuje`,
+    `- [Články](${u('/blog')}): ${articles.map((a) => a.title).join(' / ')}`,
     `- [Nabídka nemovitostí](${u('/nabidka')}): aktuální nemovitosti k prodeji a pronájmu`,
     `- [Prodáno](${u('/prodano')}): nemovitosti, které už prodala nebo pronajala`,
     `- [Časté dotazy](${u('/caste-dotazy')}): odpovědi k provizi, ceně, délce prodeje a smlouvám`,
