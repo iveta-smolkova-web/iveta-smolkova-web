@@ -15,6 +15,8 @@ interface Props {
   focus?: 'center' | 'top';
   /** Fotka nad ohybem stránky se načítá přednostně. */
   priority?: boolean;
+  /** Zaoblené rohy. Vypnout tam, kde fotku ořezává rodič (karta). */
+  rounded?: boolean;
   class?: string;
 }
 
@@ -25,6 +27,7 @@ const {
   width = 640,
   focus = 'center',
   priority = false,
+  rounded = true,
   class: className = '',
 } = Astro.props;
 
@@ -45,5 +48,5 @@ const height = Math.round(width / ratios[ratio]);
   quality={80}
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
-  class:list={['w-full rounded-3xl object-cover', className]}
+  class:list={['w-full object-cover', rounded && 'rounded-3xl', className]}
 />

@@ -1,0 +1,331 @@
+[
+  {
+    "id": 9001,
+    "source": "manual",
+    "source_id": "test-1",
+    "slug": "ukazkovy-byt-2kk-olomouc-nove-sady",
+    "status": "active",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+kk",
+    "title": "Byt 2+kk s balkonem, Olomouc – Nové Sady",
+    "description_source": null,
+    "description_own": "Světlý byt ve třetím patře cihlového domu s výtahem. Obývací pokoj s kuchyňským koutem je orientovaný na jihozápad a navazuje na balkon s výhledem do zeleně.\n\nLožnice je obrácená do klidného vnitrobloku. K bytu patří sklep. Na zastávku tramvaje je to pět minut pěšky.",
+    "price": 4290000,
+    "price_note": "včetně provize a právního servisu",
+    "area_m2": 54,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": "Nové Sady",
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "C",
+    "params": {
+      "Patro": "3. z 5",
+      "Výtah": "ano",
+      "Balkon": "4 m²",
+      "Sklep": "ano",
+      "Vlastnictví": "osobní",
+      "Stav": "po rekonstrukci"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-11-20T09:00:00Z",
+    "updated_at": "2026-11-20T09:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "inzerat-1-1.jpg",
+        "alt": "Ukázková fotka 1 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
+      },
+      {
+        "file": "inzerat-1-2.jpg",
+        "alt": "Ukázková fotka 2 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
+      },
+      {
+        "file": "inzerat-1-3.jpg",
+        "alt": "Ukázková fotka 3 – Byt 2+kk s balkonem, Olomouc – Nové Sady"
+      }
+    ]
+  },
+  {
+    "id": 9002,
+    "source": "manual",
+    "source_id": "test-2",
+    "slug": "ukazkovy-byt-3-plus-1-olomouc-lazce",
+    "status": "active",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "3+1",
+    "title": "Byt 3+1 s lodžií, Olomouc – Lazce",
+    "description_source": null,
+    "description_own": "Prostorný byt pro rodinu v zatepleném domě. Tři neprůchozí pokoje, samostatná kuchyň s jídelním koutem a lodžie, na kterou se vejde stůl se židlemi.\n\nV okolí je školka, škola i park. Byt je v původním, udržovaném stavu a čeká na nového majitele, který si ho upraví podle sebe.",
+    "price": 5150000,
+    "price_note": "včetně provize a právního servisu",
+    "area_m2": 74,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": "Lazce",
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "D",
+    "params": {
+      "Patro": "2. z 8",
+      "Výtah": "ano",
+      "Lodžie": "5 m²",
+      "Sklep": "ano",
+      "Vlastnictví": "osobní",
+      "Stav": "udržovaný"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-11-25T09:00:00Z",
+    "updated_at": "2026-11-25T09:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "inzerat-2-1.jpg",
+        "alt": "Ukázková fotka 1 – Byt 3+1 s lodžií, Olomouc – Lazce"
+      },
+      {
+        "file": "inzerat-2-2.jpg",
+        "alt": "Ukázková fotka 2 – Byt 3+1 s lodžií, Olomouc – Lazce"
+      },
+      {
+        "file": "inzerat-2-3.jpg",
+        "alt": "Ukázková fotka 3 – Byt 3+1 s lodžií, Olomouc – Lazce"
+      }
+    ]
+  },
+  {
+    "id": 9003,
+    "source": "manual",
+    "source_id": "test-3",
+    "slug": "ukazkovy-rodinny-dum-horka-nad-moravou",
+    "status": "active",
+    "deal_type": "prodej",
+    "property_type": "dum",
+    "layout": "5+kk",
+    "title": "Rodinný dům 5+kk se zahradou, Horka nad Moravou",
+    "description_source": null,
+    "description_own": "Dům pro rodinu, která chce bydlet v klidu a přitom být za čtvrt hodiny v Olomouci. V přízemí je velký obývací pokoj s kuchyní a vstupem na terasu, v patře čtyři ložnice.\n\nZahrada je rovinatá, se vzrostlými stromy a zahradním domkem. Na pozemku zaparkují dvě auta.",
+    "price": 9850000,
+    "price_note": "včetně provize a právního servisu",
+    "area_m2": 148,
+    "land_m2": 612,
+    "city": "Horka nad Moravou",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "B",
+    "params": {
+      "Podlaží": "2",
+      "Garáž": "ne, stání pro 2 auta",
+      "Terasa": "18 m²",
+      "Vytápění": "tepelné čerpadlo",
+      "Rok kolaudace": "2014"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-11-28T09:00:00Z",
+    "updated_at": "2026-11-28T09:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "inzerat-3-1.jpg",
+        "alt": "Ukázková fotka 1 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
+      },
+      {
+        "file": "inzerat-3-2.jpg",
+        "alt": "Ukázková fotka 2 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
+      },
+      {
+        "file": "inzerat-3-3.jpg",
+        "alt": "Ukázková fotka 3 – Rodinný dům 5+kk se zahradou, Horka nad Moravou"
+      }
+    ]
+  },
+  {
+    "id": 9004,
+    "source": "manual",
+    "source_id": "test-4",
+    "slug": "ukazkovy-pronajem-bytu-1kk-olomouc-centrum",
+    "status": "active",
+    "deal_type": "pronajem",
+    "property_type": "byt",
+    "layout": "1+kk",
+    "title": "Pronájem bytu 1+kk, Olomouc – centrum",
+    "description_source": null,
+    "description_own": "Zařízený byt v klidné ulici pár minut od Horního náměstí. Hodí se pro jednoho člověka nebo pár. Kuchyňská linka má všechny spotřebiče včetně myčky.\n\nVolné od ledna. Vratná kauce ve výši jednoho nájmu.",
+    "price": 13500,
+    "price_note": "měsíčně + energie",
+    "area_m2": 32,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": "centrum",
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "C",
+    "params": {
+      "Patro": "1. z 3",
+      "Vybavení": "zařízený",
+      "Kauce": "13 500 Kč",
+      "Volné od": "leden 2027"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "inzerat-4-1.jpg",
+        "alt": "Ukázková fotka 1 – Pronájem bytu 1+kk, Olomouc – centrum"
+      },
+      {
+        "file": "inzerat-4-2.jpg",
+        "alt": "Ukázková fotka 2 – Pronájem bytu 1+kk, Olomouc – centrum"
+      },
+      {
+        "file": "inzerat-4-3.jpg",
+        "alt": "Ukázková fotka 3 – Pronájem bytu 1+kk, Olomouc – centrum"
+      }
+    ]
+  },
+  {
+    "id": 9005,
+    "source": "manual",
+    "source_id": "test-5",
+    "slug": "ukazkovy-stavebni-pozemek-litovel",
+    "status": "reserved",
+    "deal_type": "prodej",
+    "property_type": "pozemek",
+    "layout": null,
+    "title": "Stavební pozemek 820 m², Litovel",
+    "description_source": null,
+    "description_own": "Rovinatý pozemek na okraji zástavby určený územním plánem k bydlení. Elektřina, voda a kanalizace jsou na hranici pozemku. Příjezd po obecní asfaltové cestě.",
+    "price": 2790000,
+    "price_note": "včetně provize a právního servisu",
+    "area_m2": null,
+    "land_m2": 820,
+    "city": "Litovel",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {
+      "Sítě": "na hranici pozemku",
+      "Příjezd": "asfaltová cesta",
+      "Územní plán": "bydlení"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-10-15T09:00:00Z",
+    "updated_at": "2026-10-15T09:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "inzerat-5-1.jpg",
+        "alt": "Ukázková fotka 1 – Stavební pozemek 820 m², Litovel"
+      },
+      {
+        "file": "inzerat-5-2.jpg",
+        "alt": "Ukázková fotka 2 – Stavební pozemek 820 m², Litovel"
+      },
+      {
+        "file": "inzerat-5-3.jpg",
+        "alt": "Ukázková fotka 3 – Stavební pozemek 820 m², Litovel"
+      }
+    ]
+  },
+  {
+    "id": 9006,
+    "source": "manual",
+    "source_id": "test-6",
+    "slug": "ukazkovy-byt-2-plus-1-litovel",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+1",
+    "title": "Byt 2+1, Litovel",
+    "description_source": null,
+    "description_own": "Byt po částečné rekonstrukci v klidné části města.",
+    "price": 3150000,
+    "price_note": null,
+    "area_m2": 56,
+    "land_m2": null,
+    "city": "Litovel",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "D",
+    "params": {
+      "Patro": "1. z 4",
+      "Sklep": "ano"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-08-10T09:00:00Z",
+    "updated_at": "2026-08-10T09:00:00Z",
+    "sold_at": "2026-09-22T09:00:00Z",
+    "photos": [
+      {
+        "file": "inzerat-6-1.jpg",
+        "alt": "Ukázková fotka 1 – Byt 2+1, Litovel"
+      },
+      {
+        "file": "inzerat-6-2.jpg",
+        "alt": "Ukázková fotka 2 – Byt 2+1, Litovel"
+      },
+      {
+        "file": "inzerat-6-3.jpg",
+        "alt": "Ukázková fotka 3 – Byt 2+1, Litovel"
+      }
+    ]
+  },
+  {
+    "id": 9007,
+    "source": "manual",
+    "source_id": "test-7",
+    "slug": "ukazkovy-rodinny-dum-olomouc-chomoutov",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "dum",
+    "layout": "4+1",
+    "title": "Rodinný dům 4+1, Olomouc – Chomoutov",
+    "description_source": null,
+    "description_own": "Starší rodinný dům se zahradou a garáží.",
+    "price": 7400000,
+    "price_note": null,
+    "area_m2": 120,
+    "land_m2": 480,
+    "city": "Olomouc",
+    "district": "Chomoutov",
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": "E",
+    "params": {
+      "Podlaží": "2",
+      "Garáž": "ano"
+    },
+    "source_url": null,
+    "first_seen_at": "2026-06-05T09:00:00Z",
+    "updated_at": "2026-06-05T09:00:00Z",
+    "sold_at": "2026-08-18T09:00:00Z",
+    "photos": [
+      {
+        "file": "inzerat-7-1.jpg",
+        "alt": "Ukázková fotka 1 – Rodinný dům 4+1, Olomouc – Chomoutov"
+      },
+      {
+        "file": "inzerat-7-2.jpg",
+        "alt": "Ukázková fotka 2 – Rodinný dům 4+1, Olomouc – Chomoutov"
+      },
+      {
+        "file": "inzerat-7-3.jpg",
+        "alt": "Ukázková fotka 3 – Rodinný dům 4+1, Olomouc – Chomoutov"
+      }
+    ]
+  }
+]

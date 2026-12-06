@@ -38,6 +38,7 @@ Texty z něj lze převzít, kód ne.
 
 ## Odchylky od původní kostry
 
+- `ListingGallery` a `ListingFilter` nejsou ostrůvky `.tsx`, ale komponenty `.astro` se skriptem. Web tak nepotřebuje React.
 - Tailwind 4 nemá `tailwind.config.mjs`. Barvy a písma značky jsou v `src/styles/global.css` v bloku `@theme`.
 - Adaptér `@astrojs/cloudflare` se nepoužívá. Stránky jsou čistě statické a API má vlastní Worker ve `worker/`.
 
@@ -49,9 +50,18 @@ Texty z něj lze převzít, kód ne.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
 - Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
 
+## Nabídka
+
+- Stránky berou inzeráty jen přes `src/lib/db.ts`. Tvar odpovídá tabulkám `listings` a `listing_photos`.
+- Zatím jsou zdrojem zkušební inzeráty v `src/data/zkusebni-inzeraty.json` (id od 9001, `source_id` začíná `test-`). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
+- Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Fotky k nim jsou jen barevné plochy.
+- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese.
+- U inzerátu bytu a domu musí být energetická třída (zákon o hospodaření energií). Import ji musí plnit.
+
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Odstranit zkušební inzeráty (JSON i řádky v D1) a jejich fotky v `src/assets/photos/zkusebni/`.
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 

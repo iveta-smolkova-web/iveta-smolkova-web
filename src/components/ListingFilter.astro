@@ -1,0 +1,108 @@
+---
+// Filtr nad výpisem nabídky. Karty jsou na stránce všechny, filtr je jen skrývá,
+// takže výpis funguje i bez JavaScriptu. Volba se drží v adrese (dá se poslat odkazem),
+// do prohlížeče se nic neukládá.
+import Icon from './Icon.astro';
+import { type Listing, dealLabels, propertyLabels } from '../lib/db';
+
+interface Props {
+  listings: Listing[];
+}
+
+const { listings } = Astro.props;
+const deals = [...new Set(listings.map((l) => l.deal_type))];
+const types = [...new Set(listings.map((l) => l.property_type))];
+const cities = [...new Set(listings.map((l) => l.city).filter((c): c is string => !!c))].sort(
+  (a, b) => a.localeCompare(b, 'cs'),
+);
+
+const select =
+  'mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-ink-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200';
+---
+
+<form class="listing-filter hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-sm" aria-label="Filtr nabídky">
+  <div class="grid gap-5 sm:grid-cols-3">
+    <label class="text-sm font-semibold text-ink-900">
+      Co hledáte
+      <select name="obchod" class={select}>
+        <option value="">Prodej i pronájem</option>
+        {deals.map((d) => <option value={d}>{dealLabels[d]}</option>)}
+      </select>
+    </label>
+    <label class="text-sm font-semibold text-ink-900">
+      Typ nemovitosti
+      <select name="typ" class={select}>
+        <option value="">Všechny typy</option>
+        {types.map((t) => <option value={t}>{propertyLabels[t]}</option>)}
+      </select>
+    </label>
+    <label class="text-sm font-semibold text-ink-900">
+      Kde
+      <select name="mesto" class={select}>
+        <option value="">Všechna města</option>
+        {cities.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </label>
+  </div>
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+    <p class="listing-count text-slate-600" aria-live="polite"></p>
+    <button type="reset" class="listing-reset hidden font-semibold text-brand-700 underline">Zrušit filtr</button>
+  </div>
+</form>
+
+<div class="listing-empty mt-10 hidden rounded-3xl bg-slate-50 p-10 text-center">
+  <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand-700">
+    <Icon name="search-x" />
+  </div>
+  <p class="text-lg font-bold text-ink-900">Tomuhle výběru teď nic neodpovídá</p>
+  <p class="mx-auto mt-2 max-w-md text-slate-600">
+    Zkuste filtr povolit. Nebo mi napište, co hledáte. O řadě nemovitostí vím dřív, než se objeví v inzerci.
+  </p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.listing-filter');
+  if (form) {
+    const cards = [...document.querySelectorAll<HTMLElement>('.listing-card')];
+    const count = form.querySelector<HTMLElement>('.listing-count')!;
+    const reset = form.querySelector<HTMLElement>('.listing-reset')!;
+    const empty = document.querySelector<HTMLElement>('.listing-empty')!;
+    const fields = { obchod: 'deal', typ: 'type', mesto: 'city' } as const;
+    type Field = keyof typeof fields;
+    const names = Object.keys(fields) as Field[];
+    const control = (name: Field) => form.elements.namedItem(name) as HTMLSelectElement;
+
+    const plural = (n: number) =>
+      n === 1 ? '1 nemovitost' : n >= 2 && n <= 4 ? `${n} nemovitosti` : `${n} nemovitostí`;
+
+    const apply = () => {
+      let shown = 0;
+      for (const card of cards) {
+        const ok = names.every((n) => !control(n).value || card.dataset[fields[n]] === control(n).value);
+        card.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      }
+      const active = names.some((n) => control(n).value);
+      count.textContent = active ? `Vybráno: ${plural(shown)}` : `V nabídce: ${plural(shown)}`;
+      reset.classList.toggle('hidden', !active);
+      empty.classList.toggle('hidden', shown > 0);
+
+      const params = new URLSearchParams(location.search);
+      names.forEach((n) => (control(n).value ? params.set(n, control(n).value) : params.delete(n)));
+      const query = params.toString();
+      history.replaceState(null, '', query ? `?${query}` : location.pathname);
+    };
+
+    // Výchozí stav podle adresy; neznámou hodnotu ignorujeme.
+    const initial = new URLSearchParams(location.search);
+    names.forEach((n) => {
+      const value = initial.get(n);
+      if (value && [...control(n).options].some((o) => o.value === value)) control(n).value = value;
+    });
+
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => setTimeout(apply));
+    form.classList.remove('hidden');
+    apply();
+  }
+</script>

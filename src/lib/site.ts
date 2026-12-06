@@ -37,10 +37,11 @@ export const mainCta = {
 } as const;
 
 export const nav = [
-  { href: '/#pro-koho', label: 'Pro koho' },
+  { href: '/nabidka', label: 'Nabídka' },
   { href: '/#sluzby', label: 'Služby' },
   { href: '/#jak-to-funguje', label: 'Jak to funguje' },
   { href: '/#reference', label: 'Reference' },
+  { href: '/prodano', label: 'Prodáno' },
   { href: '/#caste-dotazy', label: 'Časté dotazy' },
   { href: '/kontakt', label: 'Kontakt' },
 ] as const;
