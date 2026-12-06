@@ -26,8 +26,8 @@ export const differences = [
 
 export const steps = [
   { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
-  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
-  { n: '03', icon: 'key-round', title: 'Postarám se o prodej', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
+  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Přijedu se podívat a řeknu vám, za kolik a jak nemovitost prodat. Zdarma a nezávazně.' },
+  { n: '03', icon: 'key-round', title: 'Postarám se o prodej', text: 'Inzerce, prohlídky, smlouvy i katastr. Vy přijdete podepsat a převzít peníze.' },
 ] as const;
 
 // Skutečné reference převzaté ze stránky Reference na původním webu, krácené jen vypuštěním vět.
@@ -55,7 +55,7 @@ export const refs = [
 export const faqs = [
   {
     q: 'Kolik stojí vaše služby a jaká je provize?',
-    a: 'Provize je standardní v oboru a vždy se domlouvá předem písemně, bez skrytých poplatků. Cílem je, aby výsledek po mé práci byl pro vás jednoznačně lepší, než kdybyste prodávali sami.',
+    a: 'Přesnou částku vám řeknu na první schůzce, ještě než cokoli podepíšete, a bude napsaná ve smlouvě. Je v ní všechno, co k prodeji patří. Ocenění, příprava nemovitosti, fotky a video, inzerce, prohlídky i právní servis. Nic dalšího nedoplácíte.',
   },
   {
     q: 'Kdo platí provizi, prodávající, nebo kupující?',

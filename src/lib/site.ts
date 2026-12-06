@@ -40,7 +40,7 @@ export const indexable = false;
 // Hlavní výzva webu vede na formulář ocenění.
 export const mainCta = {
   href: '/odhad-ceny',
-  label: 'Chci ocenit nemovitost',
+  label: 'Zjistit cenu nemovitosti',
 } as const;
 
 export const nav = [

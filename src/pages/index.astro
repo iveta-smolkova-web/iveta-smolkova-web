@@ -15,9 +15,9 @@ import { differences, faqs, refs, services, steps } from '../lib/content';
 const sold = getSoldListings().filter((l) => l.photos.length > 0);
 const mosaic = sold.slice(0, 5);
 
-const title = `Pomáhám lidem s bydlením | ${site.name}`;
+const title = `Prodej nemovitostí na Olomoucku | ${site.name}`;
 const description =
-  'Mgr. Iveta Smolková, realitní makléřka pro Olomoucko, Brno a Zlín. Osobní přístup, 12 let zkušeností, ocenění nemovitosti zdarma a nezávazně.';
+  'Mgr. Iveta Smolková, realitní makléřka pro Olomoucko, Brno a Zlín. Dvanáct let prodává byty a domy a každý prodej vede sama. Ocenění nemovitosti zdarma a nezávazně.';
 
 const offer = getOfferListings().slice(0, 3);
 // Na úvodu jen nejčastější otázky, všechny jsou na /caste-dotazy.
@@ -40,18 +40,19 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
       <div class="md:col-span-7 md:self-center md:pb-20">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-300">Realitní makléřka · Olomouc</p>
         <h1 class="mt-5 text-[2.75rem] leading-[1] sm:text-6xl lg:text-[5rem]">
-          Pomáhám lidem <em class="text-brand-300">s&nbsp;bydlením</em>
+          Prodám váš domov, <em class="block text-brand-300">jako by byl můj</em>
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:mt-8 md:text-xl">
-          Jsem {site.name} a&nbsp;prodám vaši nemovitost na&nbsp;Olomoucku.{' '}
-          <span class="hidden sm:inline">Bez starostí a&nbsp;bez prohlídek na úkor vašich víkendů.{' '}</span>
-          Celý prodej vedu osobně.
+          Jsem {site.name}. Dvanáct let prodávám byty a&nbsp;domy na&nbsp;Olomoucku
+          a&nbsp;každý prodej vedu sama.{' '}
+          <span class="hidden sm:inline">Vy nemusíte řešit inzerci, prohlídky ani papíry.</span>
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 whitespace-nowrap md:mt-10">
           <a href={mainCta.href} class="btn-primary w-full sm:w-auto">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
           <a href={site.phoneHref} class="link-arrow"><Icon name="phone" class="h-4 w-4 text-brand-300" />{site.phone}</a>
           <a href="#nabidka" class="link-arrow">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-brand-300" /></a>
         </div>
+        <p class="mt-5 text-sm text-petrol-100">Ozvu se do 24 hodin. Nic tím nepodepisujete.</p>
       </div>
       <div class="md:col-span-5 md:self-end">
         <Cutout
@@ -87,8 +88,8 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
         <p class="eyebrow">Zdarma a nezávazně</p>
         <h2 class="text-4xl leading-[1.02] text-petrol-900 md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700 md:text-xl">
-          Přijedu se podívat, porovnám ji s tím, co se v okolí skutečně prodalo, a řeknu vám cenu,
-          za kterou má smysl ji nabídnout. Nic tím nepodepisujete.
+          Přijedu se podívat a porovnám ji s tím, co se v okolí skutečně prodalo. Řeknu vám cenu,
+          za kterou má smysl ji nabídnout, i když to nebude číslo, které chcete slyšet.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
           <a href={mainCta.href} class="btn-primary w-full sm:w-auto">
@@ -143,7 +144,7 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
             </h2>
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
               Napište mi, kde chcete bydlet, jak velké to má být a s jakou částkou počítáte.
-              Když budu mít nemovitost, která tomu odpovídá, ozvu se vám.
+              O některých nemovitostech vím dřív, než se objeví v inzerci. Když bude něco pro vás, zavolám.
             </p>
           </div>
           <div class="flex flex-col gap-4 lg:col-span-5 lg:items-end">
@@ -242,9 +243,9 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
           <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p class="eyebrow">Prodáno</p>
-              <h2 class="section-title">Co už má nové majitele</h2>
+              <h2 class="section-title">Tyhle už mají nové majitele</h2>
               <p class="mt-4 max-w-xl text-lg text-slate-700">
-                Byty i domy v Olomouci, Brně a okolí. Každý měl majitele, který chtěl prodat dobře a v klidu.
+                Byty i domy v Olomouci, Brně a okolí. U každého jsem byla od prvního ocenění po předání klíčů.
               </p>
             </div>
             <a href="/prodano" class="link-arrow">Všechny prodané <Icon name="arrow-right" class="h-4 w-4" /></a>
@@ -284,7 +285,7 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
   <section id="reference" class="bg-paper-dark py-16 md:py-24">
     <div class="container-page">
       <p class="eyebrow">Reference</p>
-      <h2 class="section-title">Co o mně říkají klienti</h2>
+      <h2 class="section-title">Nevěřte mně. Věřte jim.</h2>
       <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         <figure class="rounded-3xl bg-white p-8 md:p-12 lg:col-span-7">
           <blockquote class="text-2xl font-semibold leading-snug tracking-tight text-ink-900 md:text-[1.75rem] md:leading-[1.35]">
@@ -332,8 +333,8 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
           od&nbsp;první schůzky po&nbsp;předání klíčů.
         </p>
         <p class="mt-4 text-lg leading-relaxed text-slate-700">
-          Každý člověk je jiný, stejně jako jeho potřeby. Přesně tak pracuji. Společně se podíváme na
-          to, co pro vás bude nejvýhodnější.
+          Nejdřív poslouchám. Chci vědět, proč prodáváte a co potřebujete potom. Podle toho
+          nastavím cenu, termíny i celý postup.
         </p>
         <figure class="mt-8 border-l-2 border-brand-500 pl-6">
           <blockquote class="text-xl font-medium leading-snug tracking-tight text-ink-900">
@@ -355,7 +356,7 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
         <p class="eyebrow">Časté dotazy</p>
         <h2 class="section-title">Na co se lidé ptají</h2>
         <p class="mt-5 text-lg leading-relaxed text-slate-700">
-          Nenašli jste odpověď? Napište mi.
+          Chybí tu vaše otázka? Napište mi ji.
           <a href={`mailto:${site.email}`} class="mt-1 block whitespace-nowrap font-medium text-petrol-700 underline">{site.email}</a>
         </p>
       </div>
@@ -380,9 +381,9 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
   <section class="on-dark hero-dark text-white">
     <div class="container-page grid gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-12">
       <div class="lg:col-span-7 lg:self-center lg:pb-24">
-        <h2 class="text-4xl leading-[1.05] md:text-6xl">Připraveni na první krok?</h2>
+        <h2 class="text-4xl leading-[1.05] md:text-6xl">Zavolejte mi. Zeptat se nic nestojí.</h2>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:text-xl">
-          Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
+          Řeknete mi, co řešíte, a já vám řeknu, jak bych postupovala. Když nezvednu, do 24 hodin volám zpátky.
         </p>
         <div class="mt-10 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
           <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
