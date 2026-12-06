@@ -8,7 +8,7 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   /** Poměr stran ořezu. */
-  ratio?: 'portrait' | 'square' | 'landscape';
+  ratio?: 'portrait' | 'square' | 'landscape' | 'classic';
   /** Největší šířka v px, ve které se fotka na webu zobrazí. */
   width?: number;
   /** Kam se ořez přichytí, když se fotka nevejde celá. */
@@ -31,7 +31,7 @@ const {
   class: className = '',
 } = Astro.props;
 
-const ratios = { portrait: 4 / 5, square: 1, landscape: 3 / 2 };
+const ratios = { portrait: 4 / 5, square: 1, landscape: 3 / 2, classic: 4 / 3 };
 const height = Math.round(width / ratios[ratio]);
 ---
 

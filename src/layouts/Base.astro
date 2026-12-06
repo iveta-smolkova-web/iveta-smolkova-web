@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import ChatWidget from '../components/ChatWidget.astro';
+import MobileBar from '../components/MobileBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { agentJsonLd } from '../lib/seo';
 import { indexable } from '../lib/site';
@@ -57,7 +58,29 @@ const imageUrl = new URL(image, Astro.site).toString();
     </main>
     <Footer />
     <WhatsAppButton />
+    <MobileBar />
     <ChatWidget />
     <CookieBanner />
+    <script>
+      // Jemný nástup sekcí při rolování. Týká se jen sekcí pod první obrazovkou,
+      // při omezeném pohybu se nespouští. Bez JavaScriptu je obsah vidět rovnou.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('reveal-in');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll<HTMLElement>('main > section > *').forEach((block) => {
+          if (block.getBoundingClientRect().top < innerHeight) return;
+          block.classList.add('reveal');
+          observer.observe(block);
+        });
+      }
+    </script>
   </body>
 </html>

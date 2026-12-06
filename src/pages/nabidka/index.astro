@@ -8,6 +8,8 @@ import TestNotice from '../../components/TestNotice.astro';
 import Icon from '../../components/Icon.astro';
 
 const listings = getOfferListings();
+// Filtr má smysl až u delšího výpisu. Pár inzerátů člověk přehlédne jedním pohledem.
+const showFilter = listings.length >= 8;
 const title = `Nabídka nemovitostí | ${site.name}`;
 const description =
   'Byty, domy a pozemky, které právě prodávám nebo pronajímám na Olomoucku a v okolí. U každé nemovitosti si můžete rovnou domluvit prohlídku.';
@@ -32,8 +34,8 @@ const description =
       {
         listings.length > 0 ? (
           <>
-            <ListingFilter listings={listings} />
-            <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {showFilter && <ListingFilter listings={listings} />}
+            <div class:list={['gap-8 sm:grid-cols-2 lg:grid-cols-3', showFilter && 'mt-10']}>
               {listings.map((listing, i) => <ListingCard listing={listing} priority={i < 3} />)}
             </div>
           </>

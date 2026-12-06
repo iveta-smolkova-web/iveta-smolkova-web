@@ -33,20 +33,20 @@ const facts = [
   data-type={listing.property_type}
   data-city={listing.city ?? ''}
 >
-  <div class="relative">
+  <div class="relative overflow-hidden">
     {
       cover ? (
         <Photo
           src={cover.src}
           alt={cover.alt}
-          ratio="landscape"
+          ratio="classic"
           width={600}
           priority={priority}
           rounded={false}
           class={sold ? 'opacity-80 grayscale-[35%]' : ''}
         />
       ) : (
-        <div class="flex aspect-[3/2] items-center justify-center bg-brand-50 text-petrol-500">
+        <div class="flex aspect-[4/3] items-center justify-center bg-brand-50 text-petrol-500">
           <Icon name="house" class="h-12 w-12" />
         </div>
       )

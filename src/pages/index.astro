@@ -24,13 +24,10 @@ const offer = getOfferListings().slice(0, 3);
 // Na úvodu jen nejčastější otázky, všechny jsou na /caste-dotazy.
 const homeFaqs = faqs.slice(0, 6);
 
-// Barevné dlaždice služeb. Pořadí se po čtyřech posouvá, ať pod sebou nejsou dvě stejné.
-// Každá dlaždice má vlastní barvu plochy. Piktogram je jednobarevný v barvě textu dlaždice.
-const tileA = { box: 'bg-linear-to-br from-petrol-500 to-petrol-700 text-white', pik: '' };
-const tileB = { box: 'bg-linear-to-br from-brand-300 to-brand-500 text-ink-900', pik: '' };
-const tileC = { box: 'bg-white text-petrol-900', pik: '' };
-const tileD = { box: 'bg-white/10 text-white ring-1 ring-inset ring-white/20', pik: '' };
-const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
+// Dlaždice služeb mají jeden systém: tmavé sklo se zlatým piktogramem. Zlatou plochu má jen první,
+// která shrnuje celek. Na telefonu jsou z nich řádky s popisem, ať se názvy nelámou.
+const tileLead = 'bg-linear-to-br from-brand-300 to-brand-500 text-ink-900';
+const tilePlain = 'bg-white/[0.06] text-white ring-1 ring-inset ring-white/15';
 ---
 
 <Base title={title} description={description}>
@@ -45,26 +42,39 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
         <h1 class="mt-5 text-[2.75rem] leading-[1.02] sm:text-6xl sm:leading-[1.1] lg:text-[5rem]">
           Prodám váš domov, <em class="block text-brand-300">jako by byl můj</em>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:mt-8 md:text-xl">
-          Jsem {site.name}. Dvanáct let prodávám byty a&nbsp;domy na&nbsp;Olomoucku
-          a&nbsp;každý prodej vedu sama.{' '}
-          <span class="hidden sm:inline">Vy nemusíte řešit inzerci, prohlídky ani papíry.</span>
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 whitespace-nowrap md:mt-10">
+        {/* Na telefonu stojí Iveta hned vedle úvodního textu, ať je tvář v první obrazovce. Sedí na lince nad tlačítkem. */}
+        <div class="mt-5 flex items-end gap-3 border-b border-white/15 md:mt-8 md:block md:border-0">
+          <p class="flex-1 pb-5 text-base leading-relaxed text-petrol-100 md:max-w-xl md:pb-0 md:text-xl">
+            Jsem {site.name}. Dvanáct let prodávám byty a&nbsp;domy na&nbsp;Olomoucku
+            a&nbsp;každý prodej vedu sama.{' '}
+            <span class="hidden sm:inline">Vy nemusíte řešit inzerci, prohlídky ani papíry.</span>
+          </p>
+          <div class="-mr-4 h-52 w-[44%] shrink-0 overflow-hidden md:hidden">
+            <Cutout
+              src={placeholders.vyrezHalenkaBila.src}
+              alt={placeholders.vyrezHalenkaBila.alt}
+              width={300}
+              tone="none"
+              priority
+              class="w-[125%] max-w-none"
+            />
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5 whitespace-nowrap md:mt-10">
           <a href={mainCta.href} class="btn-primary w-full sm:w-auto">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
           <a href={site.phoneHref} class="link-arrow"><Icon name="phone" class="h-4 w-4 text-brand-300" />{site.phone}</a>
-          <a href="#nabidka" class="link-arrow">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-brand-300" /></a>
+          <a href="#nabidka" class="link-arrow max-sm:hidden">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-brand-300" /></a>
         </div>
         <p class="mt-5 text-sm text-petrol-100">Ozvu se do 24 hodin. Nic tím nepodepisujete.</p>
       </div>
-      <div class="md:col-span-5 md:self-end">
+      <div class="hidden md:col-span-5 md:block md:self-end">
         <Cutout
           src={placeholders.vyrezHalenkaBila.src}
           alt={placeholders.vyrezHalenkaBila.alt}
           width={620}
           tone="none"
           priority
-          class="mx-auto max-w-[17rem] sm:max-w-sm md:max-w-none lg:-ml-24 lg:w-[calc(100%+6rem)]"
+          class="lg:-ml-24 lg:w-[calc(100%+6rem)]"
         />
       </div>
     </div>
@@ -245,13 +255,13 @@ const tiles = [tileA, tileB, tileC, tileD, tileC, tileD, tileA, tileB];
           a nic nepodepisujete, dokud tomu nerozumíte.
         </p>
       </div>
-      <ul class="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:gap-5 lg:grid-cols-4">
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 md:mt-16 md:gap-5 lg:grid-cols-4">
         {services.map((s, i) => (
-          <li class:list={['flex aspect-square flex-col justify-between p-5 md:p-7', tiles[i % tiles.length].box]}>
-            <Pictogram name={s.pik} class:list={['h-16 w-16 md:h-24 md:w-24', tiles[i % tiles.length].pik]} />
-            <div>
-              <h3 class="font-sans text-[0.95rem] font-extrabold leading-tight tracking-tight hyphens-auto sm:text-lg sm:hyphens-none md:text-xl">{s.title}</h3>
-              <p class="mt-2 hidden text-sm leading-relaxed opacity-85 md:block">{s.text}</p>
+          <li class:list={['flex items-center gap-5 rounded-md p-5 sm:block sm:p-7', i === 0 ? tileLead : tilePlain]}>
+            <Pictogram name={s.pik} class:list={['h-14 w-14 shrink-0 sm:h-20 sm:w-20', i !== 0 && 'text-brand-300']} />
+            <div class="sm:mt-6">
+              <h3 class="font-sans text-lg font-extrabold leading-tight tracking-tight md:text-xl">{s.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed opacity-85 sm:mt-2">{s.text}</p>
             </div>
           </li>
         ))}

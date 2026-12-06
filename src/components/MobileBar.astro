@@ -1,0 +1,45 @@
+---
+// Pevná lišta dole na telefonu: zavolat, WhatsApp a hlavní výzva. Objeví se po odrolování úvodu,
+// kde tatáž tlačítka už jsou. Na stránce ocenění a na poděkování hlavní výzvu nemá, tam by vedla v kruhu.
+import Icon from './Icon.astro';
+import { site, mainCta, whatsappLink } from '../lib/site';
+
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+const showCta = !['/odhad-ceny', '/dekujeme'].includes(path);
+const round = 'flex h-12 items-center justify-center gap-2 rounded-full text-sm font-bold';
+---
+
+<div
+  id="mobile-bar"
+  data-away
+  class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition duration-200 data-[away]:pointer-events-none data-[away]:translate-y-full md:hidden print:hidden"
+>
+  <a href={site.phoneHref} aria-label={`Zavolat ${site.phone}`} class:list={[round, 'border-2 border-ink-900/20 text-ink-900', showCta ? 'w-12 shrink-0' : 'flex-1']}>
+    <Icon name="phone" class="h-5 w-5" />
+    {!showCta && 'Zavolat'}
+  </a>
+  <a
+    href={whatsappLink('Dobrý den, píšu z vašeho webu.')}
+    target="_blank"
+    rel="noopener"
+    aria-label="Napsat na WhatsApp"
+    class:list={[round, 'bg-whatsapp text-ink-900', showCta ? 'w-12 shrink-0' : 'flex-1']}
+  >
+    <Icon name="message-circle" class="h-5 w-5" />
+    {!showCta && 'WhatsApp'}
+  </a>
+  {showCta && (
+    <a href={mainCta.href} class:list={[round, 'flex-1 bg-petrol-900 px-4 text-white']}>
+      {mainCta.label} <Icon name="arrow-right" class="h-4 w-4" />
+    </a>
+  )}
+</div>
+
+<script>
+  const bar = document.getElementById('mobile-bar');
+  if (bar) {
+    const update = () => bar.toggleAttribute('data-away', window.scrollY < 500);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

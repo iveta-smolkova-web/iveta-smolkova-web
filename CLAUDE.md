@@ -17,13 +17,14 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 
 Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
 
-- Směr „sebevědomě a barevně“ (prosinec 2026, na přání zadavatele, vzor dataclub.cz, nahrazuje „čistě a moderně“): tučné nadpisy (Montserrat 800), velké a těsně prostrkané. Úvod, služby a závěr na tmavé petrolejové ploše s měkkým světlem (`hero-dark`), mezi nimi bílé a světlé sekce. Tlačítka plně zaoblená. Karty a fotky s velkým zaoblením. Služby jako barevné dlaždice. Velké číslice u kroků a rozdílů. Bez patek a bez kurzívy.
+- Směr „sebevědomě a barevně“ (prosinec 2026, na přání zadavatele, vzor dataclub.cz, nahrazuje „čistě a moderně“): tučné nadpisy (Montserrat 800), velké a těsně prostrkané. Úvod, služby a závěr na tmavé petrolejové ploše s měkkým světlem (`hero-dark`), mezi nimi bílé a světlé sekce. Tlačítka plně zaoblená. Karty a fotky s velkým zaoblením. Služby jako dlaždice v jednom systému: tmavé sklo se zlatým piktogramem, zlatou plochu má jen první (celek). Na telefonu jsou z nich řádky s popisem. Velké číslice u kroků a rozdílů. Bez patek a bez kurzívy.
 - Pořadí sekcí, texty i grafika vycházejí z `docs/analyza-oboru.md` (data o tom, jak lidé vybírají makléře). Změna má jít obhájit bodem z analýzy, jinak ji označit jako předpoklad k ověření. Na úvodní stránce jdou reference hned za ocenění, nabídka pro kupující až za služby.
 - Hlavní tlačítko je na světlé ploše petrolejové, na tmavé zlaté (rodič má třídu `on-dark`). Zlatá jinak jen v logu a drobných akcentech, žádné velké zlaté plochy.
 - Žádné linky před nadtitulky, nakloněné tvary ani stíny.
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
 - Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Na světlé ploše je za ní jeden plný rovný obdélník, na tmavé ploše stojí bez něj (`tone="none"`). Dělá to `src/components/Cutout.astro`.
 - Grafika má být čistá a nesmí působit jako z generátoru. Vyříznutá postava jen tam, kde nese sdělení (úvod, sekce o Ivetě, závěrečná výzva), ne na každé stránce. Plochy bez stínů, dlaždice jen s tenkou linkou.
+- Pohyb je jen jemný: bloky sekcí pod první obrazovkou nastoupí při rolování (třída `.reveal`, skript v `Base.astro`), fotka v kartě inzerátu se při najetí lehce přiblíží a stránky se při přechodu prolnou. Při omezeném pohybu v systému se nic z toho nespouští.
 - Třída `.tilt-frame` zůstává pro obdélníkové fotky bez lidí.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
 - Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
@@ -37,7 +38,9 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `worker/` – Worker. Obsluhuje jen `/api/*` a cron, zbytek jde ze statických souborů.
 - `migrations/` – schéma D1.
 - `redirects/` – přesměrování starých adres z WordPressu.
-- `public/brand/` – logo, portrét, favicon.
+- `public/brand/` – logo, portrét, favicon. Na webu se používá `iveta-logo.png` (oříznuté na obsah), `iveta-logo-full.png` s okraji zůstává pro strukturovaná data.
+- Na telefonu stojí Iveta v úvodu hned vedle textu (malý výřez na lince nad tlačítkem), velký výřez je až od šířky `md`.
+- Karty inzerátů mají fotku v poměru 4 : 3 (`ratio="classic"`), stejně jako zdrojové fotky, ať se neořízne vodoznak vizualizace.
 - `src/lib/site.ts` – telefon, e-mail, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
 - Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), vyříznuté postavy přes `src/components/Cutout.astro`. Originály do `src/assets/photos/`.
 - Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
@@ -110,7 +113,7 @@ Texty z něj lze převzít, kód ne.
 - Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
 - U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
 - Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.
-- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese.
+- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese. Filtr se ukáže až od osmi inzerátů.
 - U inzerátu bytu a domu musí být energetická třída (zákon o hospodaření energií). Import ji musí plnit.
 
 ## Zástupné obrázky
@@ -164,4 +167,5 @@ Texty z něj lze převzít, kód ne.
 
 - Tlačítka na WhatsApp mají jeho zelenou (`bg-whatsapp`) s tmavým textem, bílý text by na ní nebyl čitelný.
 - Odkaz na WhatsApp jde vždy přes `site.whatsappHref` nebo `whatsappLink(text)` v `src/lib/site.ts` (stejné číslo jako telefon).
-- Plovoucí tlačítko je v `src/components/WhatsAppButton.astro` a vkládá ho `Base.astro` na každou stránku.
+- Plovoucí tlačítko je v `src/components/WhatsAppButton.astro` a vkládá ho `Base.astro` na každou stránku. Ukazuje se jen od šířky `md`.
+- Na telefonu je místo něj pevná lišta dole `src/components/MobileBar.astro` (zavolat, WhatsApp, hlavní výzva), objeví se po odrolování úvodu. Na `/odhad-ceny` a `/dekujeme` hlavní výzvu nemá. Tlačítko asistentky sedí nad ní.
