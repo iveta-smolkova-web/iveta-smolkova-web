@@ -13,10 +13,21 @@ export const services = [
   { icon: 'scale', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
 ] as const;
 
+// Čím se Iveta liší. Každý bod je konkrétní závazek, který jde ověřit, žádná přídavná jména.
+// Vychází z toho, co už na webu bylo (služby, časté dotazy). Před spuštěním musí každý bod potvrdit Iveta.
+export const differences = [
+  { title: 'Jednáte jen se mnou', text: 'Od ocenění po předání klíčů. Žádný koordinátor ani call centrum, máte moje přímé číslo.' },
+  { title: 'Cenu vám doložím', text: 'Ukážu vám, za kolik se podobné nemovitosti v okolí skutečně prodaly. Cenu nestavím na tom, co chcete slyšet.' },
+  { title: 'Nemovitost nejdřív připravím', text: 'Homestaging, profesionální fotky a video. Do inzerce jde až ve chvíli, kdy vypadá nejlíp, jak může.' },
+  { title: 'Prohlídky vedu já', text: 'Termíny domlouvám a zájemce provázím sama. Vy u toho být nemusíte.' },
+  { title: 'Víte, co se děje', text: 'Pravidelně vám píšu, kolik lidí se ozvalo a co říkali na prohlídkách.' },
+  { title: 'Ze smlouvy můžete odejít', text: 'Provizi znáte písemně předem. A když nemovitost v dohodnutém čase neprodám, odstoupíte bez sankcí.' },
+] as const;
+
 export const steps = [
   { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
-  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
-  { n: '03', icon: 'key-round', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
+  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Přijedu se podívat a řeknu vám, za kolik a jak nemovitost prodat. Zdarma a nezávazně.' },
+  { n: '03', icon: 'key-round', title: 'Postarám se o prodej', text: 'Inzerce, prohlídky, smlouvy i katastr. Vy přijdete podepsat a převzít peníze.' },
 ] as const;
 
 // Skutečné reference převzaté ze stránky Reference na původním webu, krácené jen vypuštěním vět.
@@ -44,7 +55,7 @@ export const refs = [
 export const faqs = [
   {
     q: 'Kolik stojí vaše služby a jaká je provize?',
-    a: 'Provize je standardní v oboru a vždy se domlouvá předem písemně, bez skrytých poplatků. Cílem je, aby výsledek po mé práci byl pro vás jednoznačně lepší, než kdybyste prodávali sami.',
+    a: 'Přesnou částku vám řeknu na první schůzce, ještě než cokoli podepíšete, a bude napsaná ve smlouvě. Je v ní všechno, co k prodeji patří. Ocenění, příprava nemovitosti, fotky a video, inzerce, prohlídky i právní servis. Nic dalšího nedoplácíte.',
   },
   {
     q: 'Kdo platí provizi, prodávající, nebo kupující?',

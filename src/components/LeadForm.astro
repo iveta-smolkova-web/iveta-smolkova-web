@@ -19,7 +19,7 @@ const {
 } = Astro.props;
 
 const field =
-  'mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-ink-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200';
+  'mt-2 block w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-ink-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200';
 ---
 
 <form class="lead-form space-y-5" method="post" action="/api/lead" novalidate>
@@ -61,7 +61,7 @@ const field =
 
   <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-language="cs"></div>
 
-  <p class="lead-error hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
+  <p class="lead-error hidden rounded-md bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
 
   <button type="submit" class="btn-primary w-full sm:w-auto">{submitLabel}</button>
 

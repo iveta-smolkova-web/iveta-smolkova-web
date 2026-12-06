@@ -11,7 +11,7 @@ export const site = {
   phoneHref: 'tel:+420777879317',
   // WhatsApp na stejném čísle jako telefon.
   whatsappHref: 'https://wa.me/420777879317',
-  email: 'Iveta.Smolkova@email.cz',
+  email: 'iveta.smolkova@email.cz',
   regions: ['Olomouc', 'Brno', 'Zlín'],
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/ivetasmolkova.cz/' },
@@ -37,10 +37,10 @@ export const turnstileSiteKey = '0x4AAAAAAGh0ZkmpAek_8joy';
 // Při přepnutí na ostrou doménu změnit na true: zmizí noindex a robots.txt pustí vyhledávače i roboty AI.
 export const indexable = false;
 
-// Hlavní výzva webu. Až vznikne stránka /odhad-ceny, stačí změnit href.
+// Hlavní výzva webu vede na formulář ocenění.
 export const mainCta = {
-  href: '/kontakt',
-  label: 'Chci ocenit nemovitost',
+  href: '/odhad-ceny',
+  label: 'Zjistit cenu nemovitosti',
 } as const;
 
 export const nav = [

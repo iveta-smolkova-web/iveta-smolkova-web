@@ -1,0 +1,268 @@
+---
+// Formulář ocenění ve třech krocích. První dva kroky jsou o nemovitosti, kontakt až na konci.
+// Odesílá na /api/lead jako typ „odhad“, odpovědi z prvních kroků jdou v poli payload.
+// Text informace o zpracování údajů musí odpovídat konstantám ve worker/api/lead.ts.
+// Bez JavaScriptu jsou vidět všechny kroky pod sebou.
+import { site, turnstileSiteKey } from '../lib/site';
+import Icon from './Icon.astro';
+
+const field =
+  'mt-2 block w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-ink-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-200';
+const choice =
+  'flex cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-3.5 text-center font-semibold text-ink-900 transition hover:border-ink-900 has-checked:border-ink-900 has-checked:bg-ink-900 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-brand-300';
+
+const types = ['Byt', 'Dům', 'Pozemek', 'Něco jiného'];
+const conditions = ['Novostavba', 'Po rekonstrukci', 'Udržovaný', 'Před rekonstrukcí'];
+const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
+---
+
+<form class="valuation-form" method="post" action="/api/lead" novalidate>
+  <input type="hidden" name="type" value="odhad" />
+  <div class="hidden" aria-hidden="true">
+    <label>Web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <p class="vf-progress hidden text-sm font-semibold text-petrol-500" aria-live="polite">
+    Krok <span class="vf-current">1</span> ze 3
+  </p>
+  <div class="vf-bar mt-3 hidden h-1 bg-paper-dark" aria-hidden="true">
+    <div class="vf-bar-fill h-1 w-1/3 bg-brand-500 transition-all duration-300 motion-reduce:transition-none"></div>
+  </div>
+
+  <fieldset class="vf-step mt-7" data-step="1">
+    <legend class="font-display text-2xl text-ink-900" tabindex="-1">Co chcete ocenit?</legend>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      {
+        types.map((t) => (
+          <label class={choice}>
+            <input type="radio" name="property_type" value={t} class="sr-only" />
+            {t}
+          </label>
+        ))
+      }
+    </div>
+    <div class="mt-6">
+      <label class="text-sm font-semibold text-ink-900" for="vf-locality">Kde nemovitost je?</label>
+      <input class={field} id="vf-locality" name="locality" type="text" maxlength="120" placeholder="Obec nebo část Olomouce" autocomplete="address-level2" />
+    </div>
+  </fieldset>
+
+  <fieldset class="vf-step mt-10" data-step="2">
+    <legend class="font-display text-2xl text-ink-900" tabindex="-1">V jakém je stavu?</legend>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      {
+        conditions.map((t) => (
+          <label class={choice}>
+            <input type="radio" name="condition" value={t} class="sr-only" />
+            {t}
+          </label>
+        ))
+      }
+    </div>
+    <div class="mt-6">
+      <label class="text-sm font-semibold text-ink-900" for="vf-size">
+        Velikost <span class="font-normal text-slate-500">(nepovinné)</span>
+      </label>
+      <input class={field} id="vf-size" name="size" type="text" maxlength="120" placeholder="Třeba 3+1, 74 m²" />
+    </div>
+    <p class="mt-6 text-sm font-semibold text-ink-900">Kdy chcete prodávat?</p>
+    <div class="mt-2 grid gap-3 sm:grid-cols-3">
+      {
+        timings.map((t) => (
+          <label class:list={[choice, 'text-sm']}>
+            <input type="radio" name="timing" value={t} class="sr-only" />
+            {t}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="vf-step mt-10" data-step="3">
+    <legend class="font-display text-2xl text-ink-900" tabindex="-1">Kam se vám mám ozvat?</legend>
+    <div class="mt-5 space-y-5">
+      <div>
+        <label class="text-sm font-semibold text-ink-900" for="vf-name">Jméno a příjmení</label>
+        <input class={field} id="vf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="text-sm font-semibold text-ink-900" for="vf-phone">Telefon</label>
+          <input class={field} id="vf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" />
+        </div>
+        <div>
+          <label class="text-sm font-semibold text-ink-900" for="vf-email">E-mail</label>
+          <input class={field} id="vf-email" name="email" type="email" autocomplete="email" maxlength="200" />
+        </div>
+      </div>
+      <p class="!mt-2 text-sm text-slate-500">Stačí telefon, nebo e-mail. Podle toho se vám ozvu.</p>
+      <label class="flex items-start gap-3 text-sm text-slate-600">
+        <input type="checkbox" name="consent_marketing" class="mt-1 h-4 w-4 rounded border-slate-300 accent-brand-600" />
+        <span>Souhlasím se zasíláním novinek a tipů k nemovitostem e-mailem. Souhlas mohu kdykoli odvolat.</span>
+      </label>
+      <div class="vf-turnstile"></div>
+    </div>
+  </fieldset>
+
+  <p class="vf-error mt-6 hidden rounded-md bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <button type="button" class="vf-next btn-primary hidden w-full sm:w-auto">
+      Pokračovat <Icon name="arrow-right" class="h-5 w-5" />
+    </button>
+    <button type="submit" class="vf-submit btn-primary w-full sm:w-auto">Chci znát cenu</button>
+    <button type="button" class="vf-back link-arrow hidden">Zpět</button>
+  </div>
+
+  <p class="vf-after mt-5 text-sm leading-relaxed text-slate-600">
+    Ozvu se vám do 24 hodin a domluvíme si krátkou prohlídku. Ocenění je zdarma a k ničemu vás nezavazuje.
+  </p>
+  <p class="vf-legal mt-4 text-xs leading-relaxed text-slate-500">
+    Odesláním formuláře berete na vědomí zpracování osobních údajů za účelem vyřízení dotazu podle{' '}
+    <a href="/zasady-ochrany-osobnich-udaju" class="underline">Zásad ochrany osobních údajů</a>.
+    Formulář chrání před roboty služba Cloudflare Turnstile. Kdyby odeslání nešlo, zavolejte na{' '}
+    <a href={site.phoneHref} class="whitespace-nowrap underline">{site.phone}</a>.
+  </p>
+</form>
+
+<script is:inline define:vars={{ turnstileSiteKey }}>
+  window.__vfSiteKey = turnstileSiteKey;
+</script>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+<script>
+  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const form = document.querySelector<HTMLFormElement>('form.valuation-form');
+
+  if (form) {
+    const steps = [...form.querySelectorAll<HTMLElement>('.vf-step')];
+    const next = form.querySelector<HTMLButtonElement>('.vf-next')!;
+    const back = form.querySelector<HTMLButtonElement>('.vf-back')!;
+    const submit = form.querySelector<HTMLButtonElement>('.vf-submit')!;
+    const errorBox = form.querySelector<HTMLElement>('.vf-error')!;
+    const current = form.querySelector<HTMLElement>('.vf-current')!;
+    const fill = form.querySelector<HTMLElement>('.vf-bar-fill')!;
+    const lastOnly = [...form.querySelectorAll<HTMLElement>('.vf-after, .vf-legal')];
+    const submitLabel = submit.textContent;
+    let step = 0;
+    let widget: string | undefined;
+
+    form.querySelector('.vf-progress')!.classList.remove('hidden');
+    form.querySelector('.vf-bar')!.classList.remove('hidden');
+
+    const showError = (message: string) => {
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+    };
+
+    // Ověření proti robotům se načte až u posledního kroku, kdy je vidět.
+    const renderTurnstile = () => {
+      const ts = (window as any).turnstile;
+      if (widget !== undefined || !ts) return;
+      widget = ts.render(form.querySelector('.vf-turnstile'), {
+        sitekey: (window as any).__vfSiteKey,
+        theme: 'light',
+        language: 'cs',
+      });
+    };
+
+    const show = (index: number, focus = true) => {
+      step = index;
+      const last = step === steps.length - 1;
+      steps.forEach((el, i) => {
+        el.hidden = i !== step;
+        el.classList.toggle('mt-10', false);
+      });
+      next.classList.toggle('hidden', last);
+      submit.classList.toggle('hidden', !last);
+      back.classList.toggle('hidden', step === 0);
+      lastOnly.forEach((el) => el.classList.toggle('hidden', !last));
+      current.textContent = String(step + 1);
+      fill.style.width = `${((step + 1) / steps.length) * 100}%`;
+      errorBox.classList.add('hidden');
+      if (last) renderTurnstile();
+      if (focus) steps[step].querySelector<HTMLElement>('legend')?.focus();
+    };
+
+    const value = (name: string) => String(new FormData(form).get(name) ?? '').trim();
+
+    next.addEventListener('click', () => {
+      if (step === 0 && !value('property_type')) return showError('Vyberte prosím, co chcete ocenit.');
+      if (step === 0 && !value('locality')) return showError('Napište prosím, kde nemovitost je.');
+      show(step + 1);
+    });
+    back.addEventListener('click', () => show(step - 1));
+    // Enter v textovém poli prvních kroků posune dál, místo aby formulář odeslal.
+    form.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && step < steps.length - 1 && (event.target as HTMLElement).tagName === 'INPUT') {
+        event.preventDefault();
+        next.click();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.classList.add('hidden');
+      if (!value('name')) return showError('Napište prosím své jméno.');
+      if (!value('phone') && !value('email')) {
+        return showError('Nechte mi prosím telefon nebo e-mail, ať se vám můžu ozvat.');
+      }
+
+      const fd = new FormData(form);
+      const payload = {
+        property_type: value('property_type'),
+        locality: value('locality'),
+        condition: value('condition'),
+        size: value('size'),
+        timing: value('timing'),
+      };
+      const message = [
+        `Ocenění: ${payload.property_type || 'neuvedeno'}, ${payload.locality || 'lokalita neuvedena'}`,
+        payload.size && `Velikost: ${payload.size}`,
+        payload.condition && `Stav: ${payload.condition}`,
+        payload.timing && `Prodej: ${payload.timing}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const data: Record<string, unknown> = {
+        type: 'odhad',
+        name: value('name'),
+        phone: value('phone'),
+        email: value('email'),
+        message,
+        payload,
+        consent_marketing: fd.get('consent_marketing') ? 'on' : '',
+        'cf-turnstile-response': fd.get('cf-turnstile-response') ?? '',
+        referrer: document.referrer,
+        landing_page: location.pathname,
+      };
+      // Údaje o zdroji návštěvy bereme jen z aktuální adresy, nic se neukládá do prohlížeče.
+      const params = new URLSearchParams(location.search);
+      UTM.forEach((key) => params.get(key) && (data[key] = params.get(key)));
+
+      submit.disabled = true;
+      submit.textContent = 'Odesílám…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          location.href = '/dekujeme';
+          return;
+        }
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        showError(body?.error ?? 'Odeslání se nepovedlo. Zkuste to prosím znovu.');
+      } catch {
+        showError('Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to znovu.');
+      }
+      submit.disabled = false;
+      submit.textContent = submitLabel;
+      if (widget !== undefined) (window as any).turnstile?.reset(widget);
+    });
+
+    show(0, false);
+  }
+</script>

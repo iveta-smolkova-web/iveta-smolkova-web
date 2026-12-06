@@ -11,7 +11,7 @@ Všude proto musí být stejné údaje. Tenhle soubor je jejich jediný zdroj; n
 | Co dělá | realitní makléřka |
 | Kde působí | Olomouc a okolí, Brno, Zlín |
 | Telefon a WhatsApp | +420 777 879 317 |
-| E-mail | Iveta.Smolkova@email.cz (viz otevřené body) |
+| E-mail | iveta.smolkova@email.cz (viz otevřené body) |
 | Web | https://ivetasmolkova.cz |
 | Partner | REALITY PRORADOST s.r.o. |
 | Adresa | neuvádět ulici, jen „Olomouc a okolí“ |
@@ -58,5 +58,5 @@ Na web dávat jen skutečné recenze se souhlasem klienta.
 
 ## Otevřené body
 
-- Který e-mail je hlavní: Iveta.Smolkova@email.cz (web), nebo smolkova@reality-proradost.cz (Sreality)? Všude má být jeden.
+- Který e-mail je hlavní: iveta.smolkova@email.cz (web), nebo smolkova@reality-proradost.cz (Sreality)? Všude má být jeden.
 - Sreality a Proradost uvádějí pobočku Trnkova. Jestli se má skrýt i tam, musí to změnit Proradost.

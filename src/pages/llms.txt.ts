@@ -2,7 +2,7 @@
 // Skládá se ze stejných textů jako web (src/lib/content.ts, src/lib/site.ts), nic se tu nepíše dvakrát.
 import type { APIRoute } from 'astro';
 import { site } from '../lib/site';
-import { faqs, refs, services, steps } from '../lib/content';
+import { differences, faqs, refs, services, steps } from '../lib/content';
 import { formatPrice, getOfferListings, getSoldListings, locationOf } from '../lib/db';
 
 export const GET: APIRoute = ({ site: base }) => {
@@ -37,6 +37,10 @@ export const GET: APIRoute = ({ site: base }) => {
     '',
     ...services.map((s) => `- ${s.title}: ${s.text}`),
     '',
+    '## Čím se liší od jiných makléřů',
+    '',
+    ...differences.map((d) => `- ${d.title}. ${d.text}`),
+    '',
     '## Jak spolupráce probíhá',
     '',
     ...steps.map((s, i) => `${i + 1}. ${s.title}. ${s.text}`),
@@ -44,8 +48,10 @@ export const GET: APIRoute = ({ site: base }) => {
     '## Stránky webu',
     '',
     `- [Úvod](${u('/')}): kdo je Iveta, služby, postup, reference, časté dotazy`,
+    `- [Ocenění nemovitosti](${u('/odhad-ceny')}): formulář pro ocenění zdarma a nezávazně`,
     `- [Nabídka nemovitostí](${u('/nabidka')}): aktuální nemovitosti k prodeji a pronájmu`,
     `- [Prodáno](${u('/prodano')}): nemovitosti, které už prodala nebo pronajala`,
+    `- [Časté dotazy](${u('/caste-dotazy')}): odpovědi k provizi, ceně, délce prodeje a smlouvám`,
     `- [Kontakt](${u('/kontakt')}): telefon, WhatsApp, e-mail a formulář`,
     '',
     ...(offer.length

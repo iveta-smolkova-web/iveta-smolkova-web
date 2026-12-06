@@ -1,15 +1,28 @@
 ---
 // Plovoucí tlačítko na WhatsApp, vpravo dole na všech stránkách.
+// Na telefonu je to jen ikona a objeví se až po odrolování první obrazovky, ať nepřekrývá úvod.
 import Icon from './Icon.astro';
 import { whatsappLink } from '../lib/site';
 ---
 
 <a
+  id="wa-float"
+  data-away
   href={whatsappLink('Dobrý den, píšu z vašeho webu.')}
   target="_blank"
   rel="noopener"
-  class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3.5 text-sm font-semibold text-ink-900 shadow-lg shadow-ink-900/25 ring-1 ring-white/40 transition hover:brightness-95 md:bottom-6 md:right-6 print:hidden"
+  aria-label="Napsat na WhatsApp"
+  class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-whatsapp p-3.5 text-sm font-semibold text-ink-900 shadow-lg shadow-ink-900/20 transition hover:brightness-95 max-md:data-[away]:pointer-events-none max-md:data-[away]:opacity-0 md:bottom-6 md:right-6 md:px-5 print:hidden"
 >
-  <Icon name="message-circle" class="h-5 w-5" />
-  <span>WhatsApp</span>
+  <Icon name="message-circle" class="h-6 w-6 md:h-5 md:w-5" />
+  <span class="hidden md:inline">WhatsApp</span>
 </a>
+
+<script>
+  const button = document.getElementById('wa-float');
+  if (button) {
+    const update = () => button.toggleAttribute('data-away', window.scrollY < 500);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

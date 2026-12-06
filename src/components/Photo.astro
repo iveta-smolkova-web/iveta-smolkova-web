@@ -49,5 +49,5 @@ const height = Math.round(width / ratios[ratio]);
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   style={`aspect-ratio: ${width} / ${height}`}
-  class:list={['w-full object-cover', rounded && 'rounded-sm', className]}
+  class:list={['w-full object-cover', rounded && 'rounded-2xl', className]}
 />
