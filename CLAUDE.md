@@ -105,3 +105,8 @@ Texty z něj lze převzít, kód ne.
 7. Chatbot s odhadem jako ostrůvek, logika do Workeru.
 8. Měření, cookie lišta, noční stahování čísel.
 9. Přesměrování starých adres a přepnutí domény.
+
+## WhatsApp
+
+- Odkaz na WhatsApp jde vždy přes `site.whatsappHref` nebo `whatsappLink(text)` v `src/lib/site.ts` (stejné číslo jako telefon).
+- Plovoucí tlačítko je v `src/components/WhatsAppButton.astro` a vkládá ho `Base.astro` na každou stránku.
