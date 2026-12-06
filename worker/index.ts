@@ -1,3 +1,4 @@
+import { handleChat } from './api/chat';
 import { handleLead } from './api/lead';
 
 export interface Env {
@@ -14,6 +15,10 @@ export interface Env {
   /** Secrets: kam a odkud jde upozornění na nový lead. Viz worker/notify.ts. */
   NOTIFY_TO?: string;
   NOTIFY_FROM?: string;
+  /** Secret: klíč ke Claude API pro asistentku. Bez něj se asistentka na webu neukáže. */
+  ANTHROPIC_API_KEY?: string;
+  /** Model asistentky (vars ve wrangler.jsonc). */
+  CHAT_MODEL?: string;
 }
 
 export default {
@@ -21,6 +26,7 @@ export default {
     const { pathname } = new URL(request.url);
 
     if (pathname === '/api/lead') return handleLead(request, env, ctx);
+    if (pathname === '/api/chat') return handleChat(request, env);
 
     if (pathname.startsWith('/api/')) {
       return Response.json({ error: 'not_found' }, { status: 404 });
