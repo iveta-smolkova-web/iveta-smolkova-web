@@ -16,6 +16,12 @@ export const site = {
     zip: '779 00',
   },
   regions: ['Olomouc', 'Brno', 'Zlín'],
+  social: [
+    { label: 'Facebook', href: 'https://www.facebook.com/ivetasmolkova.cz/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/iveta.smolkova/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/channel/UCxUh6EISdRrd9ZESKqE8X4A' },
+  ],
+  amlUrl: '/dokumenty/aml-smernice.pdf',
   srealityUrl:
     'https://www.sreality.cz/adresar/iveta-smolkova-reality-proradost-olomouc-nove-sady/38508',
 } as const;
@@ -28,6 +34,7 @@ export const mainCta = {
 
 export const nav = [
   { href: '/#pro-koho', label: 'Pro koho' },
+  { href: '/#sluzby', label: 'Služby' },
   { href: '/#jak-to-funguje', label: 'Jak to funguje' },
   { href: '/#reference', label: 'Reference' },
   { href: '/#caste-dotazy', label: 'Časté dotazy' },

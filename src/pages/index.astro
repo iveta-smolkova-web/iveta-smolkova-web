@@ -28,6 +28,18 @@ const pains = [
   },
 ] as const;
 
+// Osm služeb z původního webu, texty zkrácené a bez slibů, které nejdou doložit.
+const services = [
+  { icon: 'house', title: 'Kompletní realitní servis', text: 'Postarám se o celý prodej nebo pronájem. Vy do něj dáte minimum času.' },
+  { icon: 'messages-square', title: 'Konzultace vaší situace', text: 'Probereme, co potřebujete, a navrhnu postup, který vám bude sedět.' },
+  { icon: 'hand-coins', title: 'Finanční poradenství', text: 'Doporučím finanční poradce, se kterými mám dobrou zkušenost.' },
+  { icon: 'tag', title: 'Nastavení prodeje', text: 'Cenu a strategii stavím na datech z trhu, ne na odhadu od oka.' },
+  { icon: 'sofa', title: 'Homestaging', text: 'Připravím nemovitost tak, aby se kupcům líbila na první pohled.' },
+  { icon: 'camera', title: 'Profesionální fotografie', text: 'Fotky, které ukážou to nejlepší z každé místnosti.' },
+  { icon: 'video', title: 'Videoprezentace', text: 'Video, díky kterému si zájemce byt projde ještě před prohlídkou.' },
+  { icon: 'scale', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
+] as const;
+
 const steps = [
   { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
   { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
@@ -180,6 +192,27 @@ const faqs = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Služby -->
+  <section id="sluzby" class="pb-16 md:pb-24">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Služby</p>
+        <h2 class="section-title">Co všechno za vás zařídím</h2>
+      </div>
+      <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => (
+          <li>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+              <Icon name={s.icon} />
+            </div>
+            <h3 class="mb-2 text-lg font-bold text-ink-900">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-slate-600">{s.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
