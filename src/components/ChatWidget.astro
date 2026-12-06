@@ -162,7 +162,7 @@ const field =
 </style>
 
 <script>
-  interface Turn { role: 'user' | 'assistant'; text: string }
+  interface Turn { role: 'user' | 'assistant'; text: string; shown?: { form?: boolean; cards?: number[] } }
   interface Card { id: number; title: string; price: string; place: string; url: string }
   interface ContactForm { reason: string; summary: string; listingId: number | null }
   interface Answer { reply: string; cards: Card[]; form: ContactForm | null; error?: string }
@@ -236,8 +236,17 @@ const field =
       });
 
     const showContact = async (contact: ContactForm) => {
-      log.querySelectorAll('form.chat-contact').forEach((old) => old.remove());
+      // Když asistentka formulář zobrazí znovu (s novým shrnutím), rozepsané údaje se přenesou.
+      const typed: Record<string, string> = {};
+      log.querySelectorAll<HTMLFormElement>('form.chat-contact').forEach((old) => {
+        new FormData(old).forEach((value, key) => typeof value === 'string' && value && (typed[key] = value));
+        old.remove();
+      });
       const node = (template.content.cloneNode(true) as DocumentFragment).querySelector('form')!;
+      for (const key of ['name', 'phone', 'email']) {
+        const el = node.querySelector<HTMLInputElement>(`input[name="${key}"]`);
+        if (el && typed[key]) el.value = typed[key];
+      }
       const errorBox = node.querySelector<HTMLElement>('.chat-error')!;
       const button = node.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       log.append(node);
@@ -342,7 +351,11 @@ const field =
         bubble('assistant', answer?.error ?? 'Odpověď se nepodařilo načíst.').classList.add('!border-red-200', '!bg-red-50');
         input.value = text;
       } else {
-        turns.push({ role: 'assistant', text: answer.reply });
+        turns.push({
+          role: 'assistant',
+          text: answer.reply,
+          shown: { form: Boolean(answer.form), cards: (answer.cards ?? []).map((card) => card.id) },
+        });
         bubble('assistant', answer.reply);
         showCards(answer.cards ?? []);
         if (answer.form) void showContact(answer.form);
