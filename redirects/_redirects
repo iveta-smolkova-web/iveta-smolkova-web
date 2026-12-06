@@ -1,0 +1,28 @@
+# Přesměrování adres původního webu na WordPressu. Soubor se při sestavení kopíruje do dist/_redirects.
+# Adresy /reference/, /kontakt/ a /zasady-ochrany-osobnich-udaju/ sedí s novým webem, lomítko na konci řeší Cloudflare sám.
+
+/about /o-mne 301
+/about/ /o-mne 301
+/nabidka-nemovitosti /nabidka 301
+/nabidka-nemovitosti/ /nabidka 301
+/prodane-nemovitosti /prodano 301
+/prodane-nemovitosti/ /prodano 301
+/nemovitosti-k-prodeji/* /prodano 301
+/category/nemovitosti-k-prodeji /prodano 301
+/category/nemovitosti-k-prodeji/ /prodano 301
+/dekuji-vam /dekujeme 301
+/dekuji-vam/ /dekujeme 301
+/sample-page / 301
+/sample-page/ / 301
+
+# Dočasně (302), dokud nový web nemá e-book a články. Až budou, nahradit trvalým přesměrováním na konkrétní stránky.
+/ebook / 302
+/ebook/ / 302
+/blog / 302
+/blog/* / 302
+/finance/* / 302
+/interierovy-design/* / 302
+/recepty/* / 302
+/uncategorized/* / 302
+/category/* / 302
+/tag/* / 302

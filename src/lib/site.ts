@@ -58,11 +58,11 @@ export const mainCta = {
 } as const;
 
 export const nav = [
+  { href: '/prodej-nemovitosti', label: 'Prodej' },
+  { href: '/pronajem-nemovitosti', label: 'Pronájem' },
   { href: '/nabidka', label: 'Nabídka' },
-  { href: '/#sluzby', label: 'Služby' },
-  { href: '/#jak-to-funguje', label: 'Jak to funguje' },
-  { href: '/#reference', label: 'Reference' },
   { href: '/prodano', label: 'Prodáno' },
-  { href: '/#caste-dotazy', label: 'Časté dotazy' },
+  { href: '/reference', label: 'Reference' },
+  { href: '/o-mne', label: 'O mně' },
   { href: '/kontakt', label: 'Kontakt' },
 ] as const;
