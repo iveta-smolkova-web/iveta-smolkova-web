@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { site, mainCta } from '../lib/site';
 import { faqJsonLd } from '../lib/seo';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import portret from '../assets/photos/iveta-portret.jpg';
 
 const title = `Pomáhám lidem s bydlením | ${site.name}`;
 const description =
@@ -9,24 +12,27 @@ const description =
 
 const pains = [
   {
+    icon: 'calendar-clock',
     title: 'Nechci kupu prohlídek po práci',
     text: 'Zorganizuji prohlídky tak, aby zabraly minimum vašeho času. V mnoha případech prodám i bez nich.',
   },
   {
+    icon: 'badge-percent',
     title: 'Bojím se, že prodejem ztratím tisíce',
     text: 'Nastavím tržně ověřenou cenu, na které neproděláte. Vyjednávám za vás, ne za kupce.',
   },
   {
+    icon: 'handshake',
     title: 'Realitka už mě jednou zklamala',
     text: 'Žádné šablonovité nabízení. Pravidelně vás informuji, jste u všeho. Smlouva s jasnými výstupy.',
   },
-];
+] as const;
 
 const steps = [
-  { n: '01', title: 'Ozvete se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
-  { n: '02', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
-  { n: '03', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
-];
+  { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
+  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
+  { n: '03', icon: 'key-round', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
+] as const;
 
 const refs = [
   {
@@ -122,22 +128,23 @@ const faqs = [
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row">
           <a href={mainCta.href} class="btn-primary">{mainCta.label} <span aria-hidden="true">→</span></a>
-          <a href={site.phoneHref} class="btn-secondary">{site.phone}</a>
+          <a href={site.phoneHref} class="btn-secondary"><Icon name="phone" class="h-5 w-5 text-brand-700" />{site.phone}</a>
         </div>
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
           {['Nezávazně', 'Ocenění zdarma', 'Odpověď do 24 hodin'].map((t) => (
-            <li class="flex items-center gap-2"><span class="font-bold text-brand-700" aria-hidden="true">✓</span>{t}</li>
+            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 shrink-0 text-brand-700" />{t}</li>
           ))}
         </ul>
       </div>
       <div>
-        <img
-          src="/brand/iveta-portrait.jpg"
+        <Photo
+          src={portret}
           alt={site.name}
-          class="mx-auto aspect-[4/5] w-full max-w-md rounded-3xl object-cover shadow-2xl shadow-ink-700/20"
-          width="728"
-          height="1024"
-          fetchpriority="high"
+          ratio="portrait"
+          width={448}
+          focus="top"
+          priority
+          class="mx-auto max-w-md shadow-2xl shadow-ink-700/20"
         />
       </div>
     </div>
@@ -160,7 +167,10 @@ const faqs = [
       </div>
       <div class="mt-10 grid gap-6 md:grid-cols-3">
         {pains.map((p) => (
-          <div class="rounded-2xl border border-slate-100 border-t-4 border-t-brand-500 bg-white p-8 shadow-sm">
+          <div class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+              <Icon name={p.icon} />
+            </div>
             <h3 class="mb-3 text-xl font-bold text-ink-900">„{p.title}“</h3>
             <p class="leading-relaxed text-slate-600">{p.text}</p>
           </div>
@@ -180,7 +190,12 @@ const faqs = [
       <ol class="mt-10 grid gap-6 md:grid-cols-3">
         {steps.map((s) => (
           <li class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
-            <div class="mb-4 text-sm font-bold tracking-widest text-brand-700">{s.n}</div>
+            <div class="mb-5 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                <Icon name={s.icon} />
+              </div>
+              <div class="text-sm font-bold tracking-widest text-slate-300">{s.n}</div>
+            </div>
             <h3 class="mb-3 text-xl font-bold text-ink-900">{s.title}</h3>
             <p class="leading-relaxed text-slate-600">{s.text}</p>
           </li>
@@ -217,13 +232,13 @@ const faqs = [
   <section id="iveta" class="bg-slate-50 py-16 md:py-24">
     <div class="container-page grid items-center gap-12 md:grid-cols-5">
       <div class="md:col-span-2">
-        <img
-          src="/brand/iveta-portrait.jpg"
+        <Photo
+          src={portret}
           alt={site.name}
-          class="mx-auto aspect-square w-full max-w-sm rounded-3xl object-cover object-top shadow-xl shadow-ink-700/15"
-          width="728"
-          height="1024"
-          loading="lazy"
+          ratio="square"
+          width={384}
+          focus="top"
+          class="mx-auto max-w-sm shadow-xl shadow-ink-700/15"
         />
       </div>
       <div class="md:col-span-3">
@@ -243,12 +258,12 @@ const faqs = [
         </p>
         <ul class="mt-6 space-y-3 text-slate-700">
           {promises.map((t) => (
-            <li class="flex gap-3"><span class="font-bold text-brand-700" aria-hidden="true">✓</span>{t}</li>
+            <li class="flex items-start gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-700" />{t}</li>
           ))}
         </ul>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-          <a href={site.phoneHref} class="btn-primary">{site.phone}</a>
-          <a href={`mailto:${site.email}`} class="btn-secondary">{site.email}</a>
+          <a href={site.phoneHref} class="btn-primary"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
+          <a href={`mailto:${site.email}`} class="btn-secondary"><Icon name="mail" class="h-5 w-5 text-brand-700" />{site.email}</a>
         </div>
       </div>
     </div>

@@ -20,6 +20,8 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 - `redirects/` – přesměrování starých adres z WordPressu.
 - `public/brand/` – logo, portrét, favicon.
 - `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
+- Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), originály do `src/assets/photos/`.
+- Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
 - Písma Montserrat jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
 
 Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.

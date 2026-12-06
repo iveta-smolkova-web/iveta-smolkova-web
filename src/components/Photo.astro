@@ -1,0 +1,49 @@
+---
+// Všechny fotky na webu jdou přes tuhle komponentu: jednotný ořez, zaoblení
+// a zmenšené moderní formáty. Originály patří do src/assets/photos/.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Poměr stran ořezu. */
+  ratio?: 'portrait' | 'square' | 'landscape';
+  /** Největší šířka v px, ve které se fotka na webu zobrazí. */
+  width?: number;
+  /** Kam se ořez přichytí, když se fotka nevejde celá. */
+  focus?: 'center' | 'top';
+  /** Fotka nad ohybem stránky se načítá přednostně. */
+  priority?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  ratio = 'portrait',
+  width = 640,
+  focus = 'center',
+  priority = false,
+  class: className = '',
+} = Astro.props;
+
+const ratios = { portrait: 4 / 5, square: 1, landscape: 3 / 2 };
+const height = Math.round(width / ratios[ratio]);
+---
+
+<Image
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  fit="cover"
+  position={focus}
+  widths={[Math.round(width / 2), width, Math.min(width * 2, src.width)]}
+  sizes={`(min-width: 768px) ${width}px, 100vw`}
+  format="webp"
+  quality={80}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  class:list={['w-full rounded-3xl object-cover', className]}
+/>
