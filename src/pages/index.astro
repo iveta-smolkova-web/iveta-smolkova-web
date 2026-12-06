@@ -5,6 +5,7 @@ import { faqJsonLd } from '../lib/seo';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import portret from '../assets/photos/iveta-portret.jpg';
+import { placeholders } from '../assets/placeholder';
 import { closedLabel, getSoldListings, locationOf } from '../lib/db';
 
 // Skutečné prodané nemovitosti: jedna do úvodu, pět do mozaiky.
@@ -161,8 +162,8 @@ const faqs = [
       <div class="relative mx-auto w-full max-w-md md:pb-10">
         <div class="absolute -right-4 -top-4 hidden h-40 w-40 rounded-full bg-brand-200/60 blur-2xl md:block" aria-hidden="true"></div>
         <Photo
-          src={portret}
-          alt={site.name}
+          src={placeholders.heroVyskaHalenka.src}
+          alt={placeholders.heroVyskaHalenka.alt}
           ratio="portrait"
           width={448}
           focus="top"
@@ -223,11 +224,24 @@ const faqs = [
   <!-- Služby -->
   <section id="sluzby" class="pb-16 md:pb-24">
     <div class="container-page">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Služby</p>
-        <h2 class="section-title">Co všechno za vás zařídím</h2>
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="eyebrow">Služby</p>
+          <h2 class="section-title">Co všechno za vás zařídím</h2>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
+            Od první schůzky u kuchyňského stolu po předání klíčů. Všechno vám vysvětlím lidsky
+            a nic nepodepisujete, dokud tomu nerozumíte.
+          </p>
+        </div>
+        <Photo
+          src={placeholders.jednaniKuchyn.src}
+          alt={placeholders.jednaniKuchyn.alt}
+          ratio="landscape"
+          width={560}
+          class="shadow-xl shadow-ink-700/10"
+        />
       </div>
-      <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((s) => (
           <li>
             <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
@@ -404,16 +418,24 @@ const faqs = [
 
   <!-- Závěrečná výzva -->
   <section class="bg-ink-900 py-16 text-white md:py-24">
-    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">Připraveni na první krok?</h2>
-      <p class="mt-6 text-lg leading-relaxed text-slate-300 md:text-xl">
-        Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
-      </p>
-      <a href={mainCta.href} class="btn-primary mt-10 text-lg">{mainCta.label} <span aria-hidden="true">→</span></a>
-      <p class="mt-6 text-sm text-slate-400">
-        nebo zavolejte přímo na{' '}
-        <a href={site.phoneHref} class="font-semibold text-white underline">{site.phone}</a>
-      </p>
+    <div class="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">Připraveni na první krok?</h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 md:text-xl">
+          Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
+        </p>
+        <a href={mainCta.href} class="btn-primary mt-10 text-lg">{mainCta.label} <span aria-hidden="true">→</span></a>
+        <p class="mt-6 text-sm text-slate-400">
+          nebo zavolejte přímo na{' '}
+          <a href={site.phoneHref} class="font-semibold text-white underline">{site.phone}</a>
+        </p>
+      </div>
+      <Photo
+        src={placeholders.detailKliceRuka.src}
+        alt={placeholders.detailKliceRuka.alt}
+        ratio="landscape"
+        width={560}
+      />
     </div>
   </section>
 </Base>

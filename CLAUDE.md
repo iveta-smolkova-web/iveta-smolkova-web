@@ -56,13 +56,21 @@ Texty z něj lze převzít, kód ne.
 - Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `zkusebni-inzeraty.json` (zkušební nabídka, id od 9001, `source_id` začíná `test-`). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
 - Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
 - U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
-- Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky ani obrázky z generátorů.
+- Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.
 - Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese.
 - U inzerátu bytu a domu musí být energetická třída (zákon o hospodaření energií). Import ji musí plnit.
+
+## Zástupné obrázky
+
+- `src/assets/placeholder/` – obrázky vygenerované v Higgsfieldu z modelu Ivetiny podoby, s jejím souhlasem. Jen pro návrhy a testovací adresu.
+- Stránky je berou jen přes `src/assets/placeholder/index.ts` (soubor, popis `alt`, případná vada) a zobrazují přes `Photo.astro`.
+- Obrázky s polem `defect` (vložený nesmyslný text) se na webu nepoužívají.
+- Odkazy na úložiště Higgsfieldu na web nikdy nevkládat, vždy stáhnout do repozitáře.
 
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
 - Odstranit zkušební inzeráty (`zkusebni-inzeraty.json` i řádky v D1 s id od 9001).
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
