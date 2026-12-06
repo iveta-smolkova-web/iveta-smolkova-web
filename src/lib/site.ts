@@ -18,6 +18,7 @@ export const site = {
     { label: 'Instagram', href: 'https://www.instagram.com/iveta.smolkova/' },
     { label: 'YouTube', href: 'https://www.youtube.com/channel/UCxUh6EISdRrd9ZESKqE8X4A' },
   ],
+  proradostUrl: 'https://www.reality-proradost.cz/reality/vse/?uzivatel=98',
   amlUrl: '/dokumenty/aml-smernice.pdf',
   srealityUrl:
     'https://www.sreality.cz/adresar/iveta-smolkova-reality-proradost-olomouc-nove-sady/38508',

@@ -65,6 +65,7 @@ export const GET: APIRoute = ({ site: base }) => {
     '## Profily jinde',
     '',
     `- Sreality: ${site.srealityUrl}`,
+    `- Reality Proradost: ${site.proradostUrl}`,
     ...site.social.map((x) => `- ${x.label}: ${x.href}`),
     '',
   ];

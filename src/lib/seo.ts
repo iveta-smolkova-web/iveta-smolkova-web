@@ -1,7 +1,7 @@
 import { site } from './site';
 import { services } from './content';
 
-const profiles = [site.srealityUrl, ...site.social.map((x) => x.href)];
+const profiles = [site.srealityUrl, site.proradostUrl, ...site.social.map((x) => x.href)];
 const about =
   'Mgr. Iveta Smolková je realitní makléřka z Olomouce. Realitám se věnuje 12 let, prodává a pronajímá byty, domy a pozemky na Olomoucku, v Brně a ve Zlíně. Prodej vede osobně od ocenění po předání klíčů. Je smluvní partnerkou REALITY PRORADOST s.r.o.';
 
