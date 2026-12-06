@@ -83,7 +83,8 @@ Texty z něj lze převzít, kód ne.
 
 ## Před přepnutím na ostrou doménu
 
-- Odstranit `noindex` z `src/layouts/Base.astro`.
+- V `src/lib/site.ts` přepnout `indexable` na `true`: zmizí `noindex` a `robots.txt` pustí vyhledávače i roboty AI.
+- V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI.
 - Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
 - Odstranit zkušební inzeráty (`zkusebni-inzeraty.json` i řádky v D1 s id od 9001).
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
@@ -105,6 +106,13 @@ Texty z něj lze převzít, kód ne.
 7. Chatbot s odhadem jako ostrůvek, logika do Workeru.
 8. Měření, cookie lišta, noční stahování čísel.
 9. Přesměrování starých adres a přepnutí domény.
+
+## Vyhledávače a AI
+
+- Web má být dobře čitelný i pro AI (ChatGPT, Claude, Perplexity, Gemini). Důležitá fakta psát jako prostý text ve stránce, ne jen v obrázku nebo skriptu.
+- `/llms.txt` (`src/pages/llms.txt.ts`) je shrnutí pro jazykové modely. Skládá se z `src/lib/content.ts` a `src/lib/site.ts`, texty se nepíšou dvakrát.
+- `/robots.txt` a `/sitemap.xml` se generují v `src/pages/`. Strukturovaná data jsou v `src/lib/seo.ts`.
+- Služby, postup, reference a časté dotazy jsou v `src/lib/content.ts`. Do strukturovaných dat ani do llms.txt nedávat nic, co není i na webu.
 
 ## Adresa
 

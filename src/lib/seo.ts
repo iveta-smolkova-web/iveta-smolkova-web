@@ -1,4 +1,9 @@
 import { site } from './site';
+import { services } from './content';
+
+const profiles = [site.srealityUrl, ...site.social.map((x) => x.href)];
+const about =
+  'Mgr. Iveta Smolková je realitní makléřka z Olomouce. Realitám se věnuje 12 let, prodává a pronajímá byty, domy a pozemky na Olomoucku, v Brně a ve Zlíně. Prodej vede osobně od ocenění po předání klíčů. Je smluvní partnerkou REALITY PRORADOST s.r.o.';
 
 /** Strukturovaná data o Ivetě a její praxi, vkládají se na každou stránku. */
 export function agentJsonLd(siteUrl: string) {
@@ -10,14 +15,21 @@ export function agentJsonLd(siteUrl: string) {
         '@type': 'Person',
         '@id': `${url}/#iveta`,
         name: site.name,
+        honorificPrefix: 'Mgr.',
+        givenName: 'Iveta',
+        familyName: 'Smolková',
+        alternateName: 'Iveta Smolková',
+        description: about,
         jobTitle: site.role,
+        knowsLanguage: 'cs',
+        knowsAbout: ['prodej nemovitostí', 'pronájem nemovitostí', 'ocenění nemovitosti', 'homestaging', 'realitní trh na Olomoucku'],
         image: `${url}/brand/iveta-portrait.jpg`,
         url,
         telephone: site.phoneHref.replace('tel:', ''),
         email: site.email,
         worksFor: { '@id': `${url}/#agent` },
         areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
-        sameAs: [site.srealityUrl],
+        sameAs: profiles,
       },
       {
         '@type': ['RealEstateAgent', 'LocalBusiness'],
@@ -35,7 +47,18 @@ export function agentJsonLd(siteUrl: string) {
         },
         parentOrganization: { '@type': 'Organization', name: site.partner },
         employee: { '@id': `${url}/#iveta` },
-        sameAs: [site.srealityUrl],
+        founder: { '@id': `${url}/#iveta` },
+        description: about,
+        areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Realitní služby',
+          itemListElement: services.map((x) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: x.title, description: x.text },
+          })),
+        },
+        sameAs: profiles,
       },
     ],
   };

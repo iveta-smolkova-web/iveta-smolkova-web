@@ -32,6 +32,10 @@ export function whatsappLink(text: string): string {
 // a honza-keller.workers.dev). Tajný klíč je ve Workeru jako secret TURNSTILE_SECRET.
 export const turnstileSiteKey = '0x4AAAAAAGh0ZkmpAek_8joy';
 
+// Smí web do vyhledávačů a k robotům AI? Na testovací adrese ne.
+// Při přepnutí na ostrou doménu změnit na true: zmizí noindex a robots.txt pustí vyhledávače i roboty AI.
+export const indexable = false;
+
 // Hlavní výzva webu. Až vznikne stránka /odhad-ceny, stačí změnit href.
 export const mainCta = {
   href: '/kontakt',

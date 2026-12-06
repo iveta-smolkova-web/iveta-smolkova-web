@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { agentJsonLd } from '../lib/seo';
+import { indexable } from '../lib/site';
 
 interface Props {
   title: string;
@@ -26,8 +27,9 @@ const imageUrl = new URL(image, Astro.site).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
-    <!-- Dokud web běží na testovací adrese, nesmí se dostat do vyhledávačů. -->
-    <meta name="robots" content="noindex, nofollow" />
+    <!-- Dokud web běží na testovací adrese, nesmí se dostat do vyhledávačů. Přepíná `indexable` v site.ts. -->
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Shrnutí webu pro AI" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
