@@ -108,7 +108,7 @@ Texty z něj lze převzít, kód ne.
 
 ## Dočasná řešení
 
-- Upozornění na nový lead e-mailem zatím není, nový lead je vidět v puls-crm.
+- Upozornění na nový lead e-mailem je připravené ve `worker/notify.ts`, ale vypnuté. Zapne se vazbou `send_email` (`NOTIFY`) ve `wrangler.jsonc` a secrets `NOTIFY_TO` a `NOTIFY_FROM`. Potřebuje zapnutý Email Routing a ověřenou cílovou adresu v Cloudflare. Do té doby je nový lead vidět v puls-crm.
 
 ## Pořadí prací
 

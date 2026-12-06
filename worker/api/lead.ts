@@ -2,9 +2,11 @@
 // Přijme formulář z webu, ověří Turnstile a zapíše lead do D1.
 // Potom ho zapíše i do puls-crm (worker/crm.ts) a poznamená si čas do crm_synced_at.
 // Když zápis do puls-crm selže, lead zůstává v D1 s prázdným crm_synced_at a formulář i tak projde.
+// Nakonec pošle upozornění e-mailem (worker/notify.ts), na které odpověď formuláře nečeká.
 
 import type { Env } from '../index';
 import { syncLeadToCrm } from '../crm';
+import { notifyLead } from '../notify';
 
 const TYPES = ['odhad', 'poptavka', 'ebook', 'kontakt', 'chat'] as const;
 type LeadType = (typeof TYPES)[number];
@@ -140,15 +142,29 @@ async function insertLead(db: D1Database, lead: LeadInput): Promise<{ id: number
   return { id: result.meta.last_row_id, lead };
 }
 
-async function pushToCrm(request: Request, env: Env, id: number, lead: LeadInput): Promise<void> {
-  if (!env.CRM) return;
-  const listing =
-    lead.listingId !== null
-      ? await env.DB.prepare('SELECT title, deal_type, property_type, city FROM listings WHERE id = ?')
-          .bind(lead.listingId)
-          .first<{ title: string; deal_type: string; property_type: string; city: string | null }>()
-      : null;
+type ListingInfo = { title: string; deal_type: string; property_type: string; city: string | null };
+
+async function findListing(env: Env, lead: LeadInput): Promise<ListingInfo | null> {
+  if (lead.listingId === null) return null;
+  return env.DB.prepare('SELECT title, deal_type, property_type, city FROM listings WHERE id = ?')
+    .bind(lead.listingId)
+    .first<ListingInfo>();
+}
+
+// Všechno mimo ostrou doménu je zkouška a v CRM i v upozornění se tak označí.
+function isTest(request: Request): boolean {
   const host = new URL(request.url).hostname;
+  return host !== 'ivetasmolkova.cz' && host !== 'www.ivetasmolkova.cz';
+}
+
+async function pushToCrm(
+  env: Env,
+  id: number,
+  lead: LeadInput,
+  listing: ListingInfo | null,
+  test: boolean,
+): Promise<void> {
+  if (!env.CRM) return;
   await syncLeadToCrm(env.CRM, {
     id,
     type: lead.type,
@@ -162,13 +178,12 @@ async function pushToCrm(request: Request, env: Env, id: number, lead: LeadInput
     landingPage: lead.landingPage,
     consentMarketing: lead.consentMarketing,
     listing,
-    // Všechno mimo ostrou doménu je zkouška a v CRM se tak označí.
-    test: host !== 'ivetasmolkova.cz' && host !== 'www.ivetasmolkova.cz',
+    test,
   });
   await env.DB.prepare('UPDATE leads SET crm_synced_at = ? WHERE id = ?').bind(new Date().toISOString(), id).run();
 }
 
-export async function handleLead(request: Request, env: Env): Promise<Response> {
+export async function handleLead(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') {
     return Response.json({ error: 'Metoda není povolena.' }, { status: 405, headers: { Allow: 'POST' } });
   }
@@ -220,12 +235,32 @@ export async function handleLead(request: Request, env: Env): Promise<Response> 
     return fail('Zprávu se nepodařilo uložit. Zkuste to prosím znovu, nebo mi zavolejte.', 500);
   }
 
+  const test = isTest(request);
+  let listing: ListingInfo | null = null;
   try {
-    await pushToCrm(request, env, saved.id, saved.lead);
+    listing = await findListing(env, saved.lead);
+    await pushToCrm(env, saved.id, saved.lead, listing, test);
   } catch (err) {
     // Lead je bezpečně v D1, do CRM se dá doplnit později podle prázdného crm_synced_at.
     console.error(`Zápis leadu ${saved.id} do puls-crm selhal`, err);
   }
+
+  // Upozornění běží na pozadí, ať člověk nečeká na poštu. Chyba se jen zapíše do logu.
+  ctx.waitUntil(
+    notifyLead(env, {
+      id: saved.id,
+      type: saved.lead.type,
+      name: saved.lead.name,
+      email: saved.lead.email,
+      phone: saved.lead.phone,
+      message: saved.lead.message,
+      payload: saved.lead.payload,
+      listingTitle: listing?.title ?? null,
+      landingPage: saved.lead.landingPage,
+      utmSource: saved.lead.utm.source,
+      test,
+    }).catch((err) => console.error(`Upozornění na lead ${saved.id} se neodeslalo`, err)),
+  );
 
   return isJson ? Response.json({ ok: true }) : Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
 }
