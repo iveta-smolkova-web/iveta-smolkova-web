@@ -96,7 +96,8 @@ Texty z něj lze převzít, kód ne.
 ## Rozhodnutí zadavatele
 
 - Výši provize na webu neuvádět (6. 12. 2026).
-- Kroky pronájmu, stránka O mně a šest převzatých článků schváleny (6. 12. 2026).
+- Kroky pronájmu, stránka O mně, šest převzatých článků a body „V čem je to u mě jinak“ schváleny (6. 12. 2026).
+- Upozornění na nový lead e-mailem jde na adresu zadavatele (secret `NOTIFY_TO`), odesílá se z domény honzakeller.cz (`NOTIFY_FROM`). Doména ivetasmolkova.cz má poštu u WEDOS, Email Routing se na ní zapnout nesmí, přepsal by MX záznamy.
 - Zásady ochrany osobních údajů prošly právní kontrolou (6. 12. 2026). Po ní se měnil jen oddíl „Cookies a měření“ a přibyla stránka `/cookies`.
 
 ## puls-crm
@@ -157,7 +158,7 @@ Texty z něj lze převzít, kód ne.
 - `/llms.txt` (`src/pages/llms.txt.ts`) je shrnutí pro jazykové modely. Skládá se z `src/lib/content.ts` a `src/lib/site.ts`, texty se nepíšou dvakrát.
 - `/robots.txt` a `/sitemap.xml` se generují v `src/pages/`. Strukturovaná data jsou v `src/lib/seo.ts`.
 - Na úvodní stránce je prvních šest častých dotazů, všechny jsou na `/caste-dotazy`. Strukturovaná data na každé z obou stránek obsahují jen otázky, které na ní jsou vidět.
-- Odlišení od konkurence je sekce „V čem je to u mě jinak“ na úvodu, body jsou v `differences` v `src/lib/content.ts`. Každý bod je konkrétní závazek, který jde ověřit, ne přídavné jméno. O jiných makléřích nic netvrdit. Než web půjde ven, musí každý bod potvrdit Iveta.
+- Odlišení od konkurence je sekce „V čem je to u mě jinak“ na úvodu, body jsou v `differences` v `src/lib/content.ts`. Každý bod je konkrétní závazek, který jde ověřit, ne přídavné jméno. O jiných makléřích nic netvrdit. Body potvrdil zadavatel 6. 12. 2026.
 - Služby, postup, reference a časté dotazy jsou v `src/lib/content.ts`. Do strukturovaných dat ani do llms.txt nedávat nic, co není i na webu.
 
 ## Stránky služeb
