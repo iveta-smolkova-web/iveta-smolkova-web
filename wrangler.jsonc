@@ -13,6 +13,8 @@
   },
   // Náhledy větví a pull requestů (wrangler preview) tento blok vyžadují, i když je prázdný.
   "previews": {},
+  // Model asistentky (worker/api/chat.ts). Klíč je secret ANTHROPIC_API_KEY.
+  "vars": { "CHAT_MODEL": "claude-opus-5-5" },
   "d1_databases": [
     {
       "binding": "DB",

@@ -70,6 +70,17 @@ Texty z něj lze převzít, kód ne.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
 - Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
 
+## Asistentka
+
+- AI asistentka je `src/components/ChatWidget.astro` (vkládá ji `Base.astro`), logika ve `worker/api/chat.ts` a `worker/chat/` (zadání, nástroje, smyčka). Volá Claude API přes `@anthropic-ai/sdk`.
+- Klíč je secret `ANTHROPIC_API_KEY`. Bez něj `GET /api/chat` vrátí `enabled: false` a tlačítko se na webu neukáže. Model je ve `vars` jako `CHAT_MODEL`.
+- Zadání se skládá z `src/lib/content.ts` a `src/lib/site.ts`. Asistentka nesmí říkat cenu nemovitosti, výši provize, lhůty ani nic, co není na webu. Představuje se jako AI, ne jako Iveta.
+- Nabídku hledá nástrojem `vyhledej_nabidku`, zatím v `src/data/nabidka.json`. Po importu (krok 6) přepnout na D1.
+- Kontakt se do chatu nepíše. Nástroj `nabidni_kontakt` zobrazí formulář, který jde na `/api/lead` s typem `chat`, s Turnstile a stejným textem o údajích jako `LeadForm`.
+- Rozhovory se neukládají. Tabulka `chat_usage` v D1 počítá zprávy za den (strop na návštěvníka a celkem je ve `worker/api/chat.ts`), klíč je otisk IP adresy. Když počítadlo selže, asistentka neodpoví.
+- Rozhovor se drží v `sessionStorage` do zavření karty, ukládá se až po první zprávě. Je to nutné pro službu, o kterou si člověk sám řekl, ne měření.
+- Při změně toho, co asistentka zpracovává, upravit oddíl „AI asistentka“ v zásadách ochrany osobních údajů.
+
 ## puls-crm
 
 - Po uložení do D1 zapíše Worker lead i do databáze `puls-crm` (vazba `CRM`, kód `worker/crm.ts`) a vyplní `crm_synced_at`. Když to selže, formulář projde a lead zůstane v D1 s prázdným `crm_synced_at`.
@@ -118,7 +129,7 @@ Texty z něj lze převzít, kód ne.
 4. Zápis leadu do puls-crm. Nejdřív přečíst jeho schéma a navrhnout mapování.
 5. Stránky nabídky nad ručně vloženými zkušebními inzeráty.
 6. Import ze zdroje, až bude jasné, co dá Proradost.
-7. Chatbot s odhadem jako ostrůvek, logika do Workeru.
+7. Chatbot s odhadem jako ostrůvek, logika do Workeru. Hotovo jako komponenta Astro se skriptem, bez Reactu.
 8. Měření, cookie lišta, noční stahování čísel.
 9. Přesměrování starých adres a přepnutí domény.
 
