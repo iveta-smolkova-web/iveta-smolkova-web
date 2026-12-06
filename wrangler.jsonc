@@ -15,6 +15,9 @@
   "previews": {},
   // Model asistentky (worker/api/chat.ts). Klíč je secret ANTHROPIC_API_KEY.
   "vars": { "CHAT_MODEL": "claude-opus-5-5" },
+  // Noční stahování čísel (worker/analytics), každý den ve 3:17 UTC. Bez secretu GOOGLE_SERVICE_ACCOUNT
+  // a hodnot GA4_PROPERTY_ID a GSC_SITE_URL neudělá nic.
+  "triggers": { "crons": ["17 3 * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
@@ -33,5 +36,5 @@
   // Upozornění na lead e-mailem (worker/notify.ts). Odkomentovat, až bude v Cloudflare zapnutý
   // Email Routing a ověřená cílová adresa, jinak nasazení neprojde. Adresy jsou secrets NOTIFY_TO a NOTIFY_FROM.
   // "send_email": [{ "name": "NOTIFY" }],
-  // Vazba na R2 a cron přibudou v kroku 6.
+  // Vazba na R2 a hodinový import přibudou v kroku 6.
 }

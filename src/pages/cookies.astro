@@ -1,0 +1,104 @@
+---
+// Přehled toho, co web ukládá do prohlížeče. Seznam měřicích nástrojů se skládá z `tracking` v site.ts,
+// takže tu nikdy není uvedený nástroj, který se na webu nepoužívá.
+import Base from '../layouts/Base.astro';
+import { site, tracking } from '../lib/site';
+
+const title = `Cookies | ${site.name}`;
+const description = 'Co si web ukládá do vašeho prohlížeče, proč a jak to změnit.';
+const updated = '6. prosince 2026';
+
+const enabled = Object.values(tracking).some(Boolean);
+const hasSklik = Boolean(tracking.sklikRetargeting || tracking.sklikConversion);
+---
+
+<Base title={title} description={description}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+    <p class="eyebrow">Právní informace</p>
+    <h1 class="text-4xl tracking-tight text-ink-900 md:text-5xl">Cookies</h1>
+    <p class="mt-4 text-sm text-slate-500">Poslední úprava: {updated}</p>
+
+    <div class="legal mt-10">
+      <p>
+        Cookies a podobná úložiště jsou malé záznamy, které si web odkládá ve vašem prohlížeči. Tady
+        je poctivý přehled toho, co ukládám já a k čemu.
+      </p>
+
+      <h2>Co web potřebuje ke svému chodu</h2>
+      <p>K tomuhle souhlas nepotřebuji, protože bez toho by web nefungoval, jak má.</p>
+      <ul>
+        <li>
+          <strong>Ochrana formulářů.</strong> Služba Cloudflare Turnstile při odeslání formuláře ověří,
+          že ho vyplnil člověk. Může si k tomu uložit krátkodobý záznam.
+        </li>
+        <li>
+          <strong>Rozhovor s AI asistentkou.</strong> Když asistentce napíšete, rozhovor zůstane ve
+          vašem prohlížeči do zavření karty, aby nezmizel při přechodu na jinou stránku.
+        </li>
+        {enabled && (
+          <li>
+            <strong>Vaše volba cookies.</strong> Prohlížeč si pamatuje, co jste povolili, abych se
+            neptala na každé stránce znovu.
+          </li>
+        )}
+      </ul>
+
+      <h2>Měření a reklama</h2>
+      {enabled ? (
+        <>
+          <p>
+            Tyhle nástroje se načtou až ve chvíli, kdy k nim dáte souhlas. Když odmítnete, web funguje
+            úplně stejně.
+          </p>
+          <ul>
+            {tracking.ga4 && (
+              <li>
+                <strong>Google Analytics</strong> (statistika). Počítá návštěvy, odkud lidé přišli a
+                které stránky četli. Ukládá cookies s názvem začínajícím na _ga, nejdéle na 2 roky.
+                Provozuje Google Ireland Limited.
+              </li>
+            )}
+            {hasSklik && (
+              <li>
+                <strong>Sklik</strong> (reklama). Vyhodnocuje reklamu na Seznamu a umožňuje ji zobrazit
+                lidem, kteří web navštívili. Provozuje Seznam.cz, a.s.
+              </li>
+            )}
+            {tracking.metaPixel && (
+              <li>
+                <strong>Meta Pixel</strong> (reklama). Vyhodnocuje reklamu na Facebooku a Instagramu a
+                umožňuje ji zobrazit lidem, kteří web navštívili. Ukládá cookie _fbp na 3 měsíce.
+                Provozuje Meta Platforms Ireland Limited.
+              </li>
+            )}
+          </ul>
+          <p>
+            Souhlas je dobrovolný a můžete ho kdykoli změnit nebo odvolat. Po odvolání web cookies
+            měření smaže.
+          </p>
+          <p>
+            <button type="button" data-cookie-settings class="btn-primary">Změnit nastavení cookies</button>
+          </p>
+        </>
+      ) : (
+        <p>
+          Web teď nepoužívá žádné měřicí ani reklamní cookies. Až je začne používat, zeptá se vás předem
+          na souhlas a tady přibude jejich seznam.
+        </p>
+      )}
+
+      <h2>Jak cookies smazat v prohlížeči</h2>
+      <p>
+        Uložené záznamy můžete kdykoli smazat v nastavení svého prohlížeče, obvykle v části Soukromí
+        nebo Historie. Tam jde ukládání cookies také úplně vypnout.
+      </p>
+
+      <h2>Kde se dozvíte víc</h2>
+      <p>
+        Jak nakládám s osobními údaji a jaká máte práva, popisují{' '}
+        <a href="/zasady-ochrany-osobnich-udaju">Zásady ochrany osobních údajů</a>. Zeptat se můžete
+        i na <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </article>
+</Base>

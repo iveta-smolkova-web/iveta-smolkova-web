@@ -33,6 +33,20 @@ export function whatsappLink(text: string): string {
 // a honza-keller.workers.dev). Tajný klíč je ve Workeru jako secret TURNSTILE_SECRET.
 export const turnstileSiteKey = '0x4AAAAAAGh0ZkmpAek_8joy';
 
+// Měřicí kódy. Prázdná hodnota znamená, že se daný nástroj nenačte. Když jsou prázdné všechny,
+// cookie lišta se vůbec neukáže. Nic z toho není tajné, identifikátory jsou vidět i v prohlížeči.
+// Načítání a události řeší src/lib/tracking.ts, vždy až po souhlasu návštěvníka.
+export const tracking = {
+  /** Google Analytics 4, tvar G-XXXXXXXXXX. */
+  ga4: '',
+  /** Sklik retargeting, číslo z Nástroje > Retargeting. */
+  sklikRetargeting: '',
+  /** Sklik konverze, číslo konverzního kódu pro odeslaný formulář. */
+  sklikConversion: '',
+  /** Meta Pixel (Facebook a Instagram), číselné ID. */
+  metaPixel: '',
+};
+
 // Smí web do vyhledávačů a k robotům AI? Na testovací adrese ne.
 // Při přepnutí na ostrou doménu změnit na true: zmizí noindex a robots.txt pustí vyhledávače i roboty AI.
 export const indexable = false;

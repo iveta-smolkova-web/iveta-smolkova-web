@@ -19,3 +19,15 @@ import { site } from '../lib/site';
     </div>
   </section>
 </Base>
+
+<script>
+  // Konverze se měří tady, po úspěšném odeslání formuláře. Typ leadu jde v adrese,
+  // po změření z ní zmizí, aby se při obnovení stránky nepočítal podruhé.
+  import { trackLead } from '../lib/tracking';
+
+  const type = new URLSearchParams(location.search).get('typ');
+  if (type) {
+    trackLead(type);
+    history.replaceState(null, '', location.pathname);
+  }
+</script>

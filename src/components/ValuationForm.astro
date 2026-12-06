@@ -250,7 +250,7 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
           body: JSON.stringify(data),
         });
         if (res.ok) {
-          location.href = '/dekujeme';
+          location.href = '/dekujeme?typ=odhad';
           return;
         }
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
