@@ -44,7 +44,7 @@ Texty z něj lze převzít, kód ne.
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
-- Ověřit s Ivetou tvrzení „prodej do 30 dní“ na úvodu. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
+- Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 
 ## Dočasná řešení
 
