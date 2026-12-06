@@ -96,6 +96,13 @@ async function verifyTurnstile(token: string | null, request: Request, env: Env)
 }
 
 async function insertLead(db: D1Database, lead: LeadInput): Promise<number> {
+  // Inzerát mezitím mohl z databáze zmizet (stará stránka v mezipaměti). Poptávku kvůli tomu
+  // neztratíme: uloží se bez vazby na inzerát, odkud přišla, je vidět v landing_page.
+  if (lead.listingId !== null) {
+    const exists = await db.prepare('SELECT 1 FROM listings WHERE id = ?').bind(lead.listingId).first();
+    if (!exists) lead = { ...lead, listingId: null };
+  }
+
   const consentText = lead.consentMarketing
     ? `[${CONSENT_TEXT_VERSION}] ${CONSENT_INFO} ${CONSENT_MARKETING}`
     : `[${CONSENT_TEXT_VERSION}] ${CONSENT_INFO}`;

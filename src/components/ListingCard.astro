@@ -1,0 +1,97 @@
+---
+// Karta inzerátu ve výpisu nabídky a na stránce Prodáno.
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import {
+  type Listing,
+  closedLabel,
+  dealLabels,
+  formatArea,
+  formatPrice,
+  locationOf,
+} from '../lib/db';
+
+interface Props {
+  listing: Listing;
+  /** První karty ve výpisu se načítají přednostně. */
+  priority?: boolean;
+}
+
+const { listing, priority = false } = Astro.props;
+const sold = listing.status === 'sold';
+const cover = listing.photos[0];
+const facts = [
+  listing.layout,
+  listing.area_m2 != null ? formatArea(listing.area_m2) : null,
+  listing.land_m2 != null ? `pozemek ${formatArea(listing.land_m2)}` : null,
+].filter(Boolean);
+---
+
+<article
+  class="listing-card group relative flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:shadow-lg"
+  data-deal={listing.deal_type}
+  data-type={listing.property_type}
+  data-city={listing.city ?? ''}
+>
+  <div class="relative">
+    {
+      cover ? (
+        <Photo
+          src={cover.src}
+          alt={cover.alt}
+          ratio="landscape"
+          width={600}
+          priority={priority}
+          rounded={false}
+          class={sold ? 'opacity-80 grayscale-[35%]' : ''}
+        />
+      ) : (
+        <div class="flex aspect-[3/2] items-center justify-center bg-brand-50 text-brand-700">
+          <Icon name="house" class="h-12 w-12" />
+        </div>
+      )
+    }
+    <div class="absolute left-4 top-4 flex flex-wrap gap-2 text-xs font-semibold">
+      {
+        sold ? (
+          <span class="rounded-full bg-ink-900 px-3 py-1.5 text-white">{closedLabel(listing)}</span>
+        ) : (
+          <span class="rounded-full bg-white/95 px-3 py-1.5 text-ink-900 shadow-sm">
+            {dealLabels[listing.deal_type]}
+          </span>
+        )
+      }
+      {
+        listing.status === 'reserved' && (
+          <span class="rounded-full bg-brand-500 px-3 py-1.5 text-ink-900">Rezervováno</span>
+        )
+      }
+      {
+        listing.isTest && (
+          <span class="rounded-full bg-white/95 px-3 py-1.5 text-slate-600 shadow-sm">Ukázka</span>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-sans text-lg font-bold leading-snug text-ink-900">
+      <a href={`/nabidka/${listing.slug}`} class="after:absolute after:inset-0 group-hover:text-brand-700">
+        {listing.title}
+      </a>
+    </h3>
+    {
+      /* U prodaných je místo i dispozice už v názvu. */
+      !sold && (
+        <>
+    <p class="mt-2 flex items-center gap-1.5 text-sm text-slate-600">
+      <Icon name="map-pin" class="h-4 w-4 shrink-0 text-brand-700" />
+      {locationOf(listing)}
+    </p>
+    {facts.length > 0 && <p class="mt-1 text-sm text-slate-600">{facts.join(' · ')}</p>}
+        </>
+      )
+    }
+    {!sold && <p class="mt-auto pt-5 text-xl font-extrabold text-ink-900">{formatPrice(listing)}</p>}
+  </div>
+</article>

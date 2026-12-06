@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, mainCta } from '../../lib/site';
+import { getSoldListings } from '../../lib/db';
+import ListingCard from '../../components/ListingCard.astro';
+import TestNotice from '../../components/TestNotice.astro';
+import Icon from '../../components/Icon.astro';
+
+const listings = getSoldListings();
+const title = `Prodané nemovitosti | ${site.name}`;
+const description =
+  'Nemovitosti, které jsem pro své klienty prodala nebo pronajala. Podívejte se, s čím mám zkušenost, a nechte si ocenit tu svou.';
+---
+
+<Base title={title} description={description}>
+  <section class="bg-linear-to-b from-brand-50 to-white">
+    <div class="container-page pb-10 pt-12 md:pb-14 md:pt-20">
+      <p class="eyebrow">Prodáno</p>
+      <h1 class="text-4xl font-extrabold tracking-tight text-ink-900 md:text-5xl">Co už má nové majitele</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-700">
+        Za každou z těchhle nemovitostí je majitel, který chtěl prodat dobře a bez starostí.
+        Třeba mezi nimi najdete podobnou, jako je ta vaše.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-24">
+    <div class="container-page">
+      {listings.some((l) => l.isTest) && <div class="mb-10"><TestNotice /></div>}
+
+      {
+        listings.length > 0 ? (
+          <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {listings.map((listing, i) => <ListingCard listing={listing} priority={i < 3} />)}
+          </div>
+        ) : (
+          <p class="rounded-3xl bg-slate-50 p-10 text-center text-slate-600">
+            Přehled prodaných nemovitostí sem brzy doplním.
+          </p>
+        )
+      }
+
+      <div class="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl bg-ink-900 p-8 text-white md:flex-row md:items-center md:p-12">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">Kolik by dnes stála ta vaše?</h2>
+          <p class="mt-3 max-w-xl leading-relaxed text-slate-300">
+            Podívám se na ni a řeknu vám cenu podloženou skutečnými prodeji v okolí. Zdarma a nezávazně.
+          </p>
+        </div>
+        <a href={mainCta.href} class="btn-primary shrink-0">
+          {mainCta.label} <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

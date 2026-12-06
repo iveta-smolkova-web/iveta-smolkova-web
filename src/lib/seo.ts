@@ -54,3 +54,39 @@ export function faqJsonLd(faqs: readonly { q: string; a: string }[]) {
     })),
   };
 }
+
+/** Strukturovaná data inzerátu na jeho detailu. */
+export function listingJsonLd(
+  siteUrl: string,
+  listing: {
+    slug: string;
+    title: string;
+    description: string;
+    price: number | null;
+    status: string;
+    first_seen_at: string;
+  },
+  images: string[],
+) {
+  const url = siteUrl.replace(/\/$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateListing',
+    name: listing.title,
+    description: listing.description,
+    url: `${url}/nabidka/${listing.slug}`,
+    datePosted: listing.first_seen_at.slice(0, 10),
+    image: images,
+    ...(listing.price != null &&
+      listing.status !== 'sold' && {
+        offers: {
+          '@type': 'Offer',
+          price: listing.price,
+          priceCurrency: 'CZK',
+          availability:
+            listing.status === 'active' ? 'https://schema.org/InStock' : 'https://schema.org/LimitedAvailability',
+          seller: { '@id': `${url}/#agent` },
+        },
+      }),
+  };
+}

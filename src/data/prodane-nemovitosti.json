@@ -1,0 +1,374 @@
+[
+  {
+    "id": 101,
+    "source": "manual",
+    "source_id": "web-1",
+    "slug": "byt-2-plus-1-pekarska-brno",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+1",
+    "title": "Byt 2+1, Pekařská, Brno",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Brno",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-21-pekarska-brno-3.jpg",
+        "alt": "Byt 2+1, Pekařská, Brno – fotka 1"
+      },
+      {
+        "file": "prodano/byt-21-pekarska-brno-2.jpg",
+        "alt": "Byt 2+1, Pekařská, Brno – fotka 2"
+      },
+      {
+        "file": "prodano/byt-21-pekarska-brno.jpg",
+        "alt": "Byt 2+1, Pekařská, Brno – fotka 3"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "source": "manual",
+    "source_id": "web-2",
+    "slug": "rodinny-dum-reaganova-olomouc",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "dum",
+    "layout": null,
+    "title": "Rodinný dům, Reaganova, Olomouc",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/rd-reaganova-olomouc-2.jpg",
+        "alt": "Rodinný dům, Reaganova, Olomouc – fotka 1"
+      },
+      {
+        "file": "prodano/rd-reaganova-olomouc.jpg",
+        "alt": "Rodinný dům, Reaganova, Olomouc – fotka 2"
+      },
+      {
+        "file": "prodano/rd-reaganova-olomouc-3.jpg",
+        "alt": "Rodinný dům, Reaganova, Olomouc – fotka 3"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "source": "manual",
+    "source_id": "web-3",
+    "slug": "byt-1kk-bludovska-sumperk",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "1+kk",
+    "title": "Byt 1+kk, Bludovská, Šumperk",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Šumperk",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-1kk-bludovska-sumperk-2.jpg",
+        "alt": "Byt 1+kk, Bludovská, Šumperk – fotka 1"
+      },
+      {
+        "file": "prodano/byt-1kk-bludovska-sumperk.jpg",
+        "alt": "Byt 1+kk, Bludovská, Šumperk – fotka 2"
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "source": "manual",
+    "source_id": "web-4",
+    "slug": "pronajem-bytu-2kk-edvarda-benese-olomouc",
+    "status": "sold",
+    "deal_type": "pronajem",
+    "property_type": "byt",
+    "layout": "2+kk",
+    "title": "Byt 2+kk, Edvarda Beneše, Olomouc",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/pronajem-2kk-edvarda-benese-olomouc.jpg",
+        "alt": "Byt 2+kk, Edvarda Beneše, Olomouc – fotka 1"
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "source": "manual",
+    "source_id": "web-5",
+    "slug": "byt-3-plus-1-rucilova-olomouc",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "3+1",
+    "title": "Byt 3+1, Ručilova, Olomouc",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-31-rucilova-olomouc-3.jpg",
+        "alt": "Byt 3+1, Ručilova, Olomouc – fotka 1"
+      },
+      {
+        "file": "prodano/byt-31-rucilova-olomouc-2.jpg",
+        "alt": "Byt 3+1, Ručilova, Olomouc – fotka 2"
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "source": "manual",
+    "source_id": "web-6",
+    "slug": "byt-2kk-charkovska-olomouc",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+kk",
+    "title": "Byt 2+kk, Charkovská, Olomouc",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-2kk-charkovska-olomouc.jpg",
+        "alt": "Byt 2+kk, Charkovská, Olomouc – fotka 1"
+      },
+      {
+        "file": "prodano/byt-2kk-charkovska-olomouc-2.jpg",
+        "alt": "Byt 2+kk, Charkovská, Olomouc – fotka 2"
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "source": "manual",
+    "source_id": "web-7",
+    "slug": "byt-2kk-podnasepni-brno",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+kk",
+    "title": "Byt 2+kk, Podnásepní, Brno",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Brno",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-2kk-podnasepni-brno.jpg",
+        "alt": "Byt 2+kk, Podnásepní, Brno – fotka 1"
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "source": "manual",
+    "source_id": "web-8",
+    "slug": "byt-1-plus-1-u-cukrovaru-olomouc",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "1+1",
+    "title": "Byt 1+1, U Cukrovaru, Olomouc",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Olomouc",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/byt-11-u-cukrovaru-olomouc-2.jpg",
+        "alt": "Byt 1+1, U Cukrovaru, Olomouc – fotka 1"
+      },
+      {
+        "file": "prodano/byt-11-u-cukrovaru-olomouc.jpg",
+        "alt": "Byt 1+1, U Cukrovaru, Olomouc – fotka 2"
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "source": "manual",
+    "source_id": "web-9",
+    "slug": "rodinny-dum-detkovice",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "dum",
+    "layout": null,
+    "title": "Rodinný dům, Dětkovice, okres Prostějov",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Dětkovice",
+    "district": "okres Prostějov",
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/rd-detkovice-okr.-prostejov-2.jpg",
+        "alt": "Rodinný dům, Dětkovice, okres Prostějov – fotka 1"
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "source": "manual",
+    "source_id": "web-10",
+    "slug": "byt-2-plus-1-lipova-zlin",
+    "status": "sold",
+    "deal_type": "prodej",
+    "property_type": "byt",
+    "layout": "2+1",
+    "title": "Byt 2+1, Lipová, Zlín",
+    "description_source": null,
+    "description_own": null,
+    "price": null,
+    "price_note": null,
+    "area_m2": null,
+    "land_m2": null,
+    "city": "Zlín",
+    "district": null,
+    "street": null,
+    "lat": null,
+    "lng": null,
+    "energy_class": null,
+    "params": {},
+    "source_url": "https://ivetasmolkova.cz/prodane-nemovitosti/",
+    "first_seen_at": "2019-09-01T00:00:00Z",
+    "updated_at": "2019-09-01T00:00:00Z",
+    "sold_at": null,
+    "photos": [
+      {
+        "file": "prodano/prodano-byt-21-lipova-zlin.jpg",
+        "alt": "Byt 2+1, Lipová, Zlín – fotka 1"
+      }
+    ]
+  }
+]

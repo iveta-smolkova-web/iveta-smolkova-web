@@ -15,7 +15,7 @@ import { site, nav, mainCta } from '../lib/site';
         />
       </a>
 
-      <nav aria-label="Hlavní" class="hidden items-center gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <nav aria-label="Hlavní" class="hidden items-center gap-7 whitespace-nowrap text-sm font-medium text-slate-700 xl:flex">
         {nav.map((item) => (
           <a href={item.href} class="transition hover:text-brand-700">{item.label}</a>
         ))}
@@ -29,7 +29,7 @@ import { site, nav, mainCta } from '../lib/site';
           {mainCta.label}
         </a>
 
-        <details class="group relative lg:hidden">
+        <details class="group relative xl:hidden">
           <summary
             class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-slate-200 text-ink-900 [&::-webkit-details-marker]:hidden"
             aria-label="Menu"

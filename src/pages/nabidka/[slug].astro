@@ -1,0 +1,193 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site, mainCta } from '../../lib/site';
+import { listingJsonLd } from '../../lib/seo';
+import {
+  type Listing,
+  closedLabel,
+  dealLabels,
+  formatArea,
+  formatPrice,
+  getPublicListings,
+  locationOf,
+  propertyLabels,
+} from '../../lib/db';
+import ListingGallery from '../../components/ListingGallery.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import TestNotice from '../../components/TestNotice.astro';
+import Icon from '../../components/Icon.astro';
+
+export function getStaticPaths() {
+  return getPublicListings().map((listing) => ({ params: { slug: listing.slug }, props: { listing } }));
+}
+
+interface Props {
+  listing: Listing;
+}
+
+const { listing } = Astro.props;
+const sold = listing.status === 'sold';
+const rent = listing.deal_type === 'pronajem';
+const place = locationOf(listing);
+
+const title = `${listing.title} | ${site.name}`;
+const firstParagraph = listing.description.split('\n')[0] ?? '';
+const description =
+  firstParagraph.length > 155 ? `${firstParagraph.slice(0, 152).trimEnd()}…` : firstParagraph || listing.title;
+
+const shareImages = await Promise.all(
+  listing.photos.slice(0, 3).map((p) => getImage({ src: p.src, width: 1200, format: 'jpg' })),
+);
+const siteUrl = Astro.site!.toString();
+const imageUrls = shareImages.map((i) => new URL(i.src, Astro.site).toString());
+
+const params: [string, string][] = [
+  ['Typ', propertyLabels[listing.property_type]],
+  ...(listing.layout ? [['Dispozice', listing.layout] as [string, string]] : []),
+  ...(listing.area_m2 != null ? [['Užitná plocha', formatArea(listing.area_m2)] as [string, string]] : []),
+  ...(listing.land_m2 != null ? [['Plocha pozemku', formatArea(listing.land_m2)] as [string, string]] : []),
+  ...(place ? [['Lokalita', place] as [string, string]] : []),
+  ...Object.entries(listing.params),
+];
+
+const highlights = [
+  { icon: 'building-2', label: listing.layout ?? propertyLabels[listing.property_type] },
+  listing.area_m2 != null ? { icon: 'ruler', label: formatArea(listing.area_m2) } : null,
+  listing.land_m2 != null ? { icon: 'land-plot', label: `pozemek ${formatArea(listing.land_m2)}` } : null,
+  listing.energy_class ? { icon: 'zap', label: `energetická třída ${listing.energy_class}` } : null,
+].filter((h): h is { icon: 'building-2' | 'ruler' | 'land-plot' | 'zap'; label: string } => !!h);
+---
+
+<Base title={title} description={description} image={shareImages[0]?.src}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(listingJsonLd(siteUrl, listing, imageUrls))}
+  />
+
+  <article class="container-page pb-16 pt-8 md:pb-24 md:pt-12">
+    <nav aria-label="Drobečková navigace" class="text-sm text-slate-500">
+      <a href={sold ? '/prodano' : '/nabidka'} class="inline-flex items-center gap-1 font-medium hover:text-brand-700">
+        <Icon name="chevron-left" class="h-4 w-4" />
+        {sold ? 'Prodané nemovitosti' : 'Celá nabídka'}
+      </a>
+    </nav>
+
+    <header class="mt-5">
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-ink-900 px-3 py-1.5 text-white">
+          {sold ? closedLabel(listing) : dealLabels[listing.deal_type]}
+        </span>
+        {
+          listing.status === 'reserved' && (
+            <span class="rounded-full bg-brand-500 px-3 py-1.5 text-ink-900">Rezervováno</span>
+          )
+        }
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl">{listing.title}</h1>
+      {
+        place && (
+          <p class="mt-3 flex items-center gap-1.5 text-slate-600">
+            <Icon name="map-pin" class="h-5 w-5 text-brand-700" />
+            {place}
+          </p>
+        )
+      }
+    </header>
+
+    {listing.isTest && <div class="mt-6"><TestNotice /></div>}
+
+    {listing.photos.length > 0 && <div class="mt-8"><ListingGallery photos={listing.photos} /></div>}
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-5 lg:gap-14">
+      <div class="lg:col-span-3">
+        <ul class="flex flex-wrap gap-3">
+          {
+            highlights.map((h) => (
+              <li class="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-ink-900">
+                <Icon name={h.icon} class="h-4 w-4 text-brand-700" />
+                {h.label}
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          listing.description && (
+            <>
+        <h2 class="mt-10 text-2xl font-extrabold tracking-tight text-ink-900">O nemovitosti</h2>
+        <div class="mt-4 space-y-4 text-lg leading-relaxed text-slate-700">
+          {listing.description.split(/\n{2,}/).map((paragraph: string) => <p>{paragraph}</p>)}
+        </div>
+            </>
+          )
+        }
+
+        <h2 class="mt-12 text-2xl font-extrabold tracking-tight text-ink-900">Parametry</h2>
+        <dl class="mt-4 divide-y divide-slate-100 border-y border-slate-100">
+          {
+            params.map(([name, value]) => (
+              <div class="flex justify-between gap-6 py-3">
+                <dt class="text-slate-600">{name}</dt>
+                <dd class="text-right font-semibold text-ink-900">{value}</dd>
+              </div>
+            ))
+          }
+          {
+            listing.energy_class && (
+              <div class="flex justify-between gap-6 py-3">
+                <dt class="text-slate-600">Energetická náročnost budovy</dt>
+                <dd class="text-right font-semibold text-ink-900">třída {listing.energy_class}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <aside class="lg:col-span-2">
+        <div class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm md:p-9 lg:sticky lg:top-28">
+          {
+            sold ? (
+              <>
+                <p class="text-2xl font-extrabold text-ink-900">{closedLabel(listing)}</p>
+                <p class="mt-3 leading-relaxed text-slate-600">
+                  Tahle nemovitost už má {rent ? 'nájemce' : 'nového majitele'}. Máte podobnou a zvažujete,
+                  co s ní? Řeknu vám, kolik za ni dnes můžete dostat.
+                </p>
+                <a href={mainCta.href} class="btn-primary mt-6 w-full">{mainCta.label}</a>
+                <a href="/nabidka" class="btn-secondary mt-3 w-full">Aktuální nabídka</a>
+              </>
+            ) : (
+              <>
+                <p class="text-3xl font-extrabold text-ink-900">{formatPrice(listing)}</p>
+                {listing.price_note && <p class="mt-1 text-sm text-slate-500">{listing.price_note}</p>}
+                {
+                  listing.status === 'reserved' && (
+                    <p class="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-900">
+                      Nemovitost je teď rezervovaná. Nechte mi kontakt a ozvu se, kdyby se uvolnila,
+                      nebo vám najdu podobnou.
+                    </p>
+                  )
+                }
+                <h2 class="mt-7 font-sans text-lg font-bold text-ink-900">
+                  {listing.status === 'reserved' ? 'Dejte mi vědět o zájmu' : 'Domluvte si prohlídku'}
+                </h2>
+                <p class="mb-6 mt-1 text-sm text-slate-600">
+                  Nebo rovnou zavolejte:{' '}
+                  <a href={site.phoneHref} class="whitespace-nowrap font-semibold text-ink-900 underline">{site.phone}</a>
+                </p>
+                <LeadForm
+                  type="poptavka"
+                  listingId={listing.id}
+                  submitLabel="Mám zájem o prohlídku"
+                  messageLabel="Kdy se vám prohlídka hodí?"
+                />
+              </>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

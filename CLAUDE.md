@@ -13,6 +13,16 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 - Žádné tajné klíče v repozitáři, jen jako secrets ve Workeru.
 - Před odesláním čehokoli ven nebo smazáním dat se zeptat.
 
+## Design
+
+Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
+
+- Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
+- Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
+- Nic nevymýšlet: reference, čísla, loga ani ocenění bez podkladu.
+- Vzhled hodnotit jen podle snímku vykreslené stránky na počítači i mobilu, podle `docs/design/design-review-scorecard.md`.
+- Netvrdit, že je něco otestované nebo přístupné, pokud kontrola neproběhla.
+
 ## Jak je to poskládané
 
 - `src/` – stránky, layouty a komponenty Astro. Sestaví se do `dist/`.
@@ -38,6 +48,7 @@ Texty z něj lze převzít, kód ne.
 
 ## Odchylky od původní kostry
 
+- `ListingGallery` a `ListingFilter` nejsou ostrůvky `.tsx`, ale komponenty `.astro` se skriptem. Web tak nepotřebuje React.
 - Tailwind 4 nemá `tailwind.config.mjs`. Barvy a písma značky jsou v `src/styles/global.css` v bloku `@theme`.
 - Adaptér `@astrojs/cloudflare` se nepoužívá. Stránky jsou čistě statické a API má vlastní Worker ve `worker/`.
 
@@ -49,9 +60,28 @@ Texty z něj lze převzít, kód ne.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
 - Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
 
+## Nabídka
+
+- Stránky berou inzeráty jen přes `src/lib/db.ts`. Tvar odpovídá tabulkám `listings` a `listing_photos`.
+- Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `zkusebni-inzeraty.json` (zkušební nabídka, id od 9001, `source_id` začíná `test-`). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
+- Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
+- U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
+- Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.
+- Filtr a galerie jsou komponenty Astro s malým skriptem, bez Reactu. Volba filtru se drží v adrese.
+- U inzerátu bytu a domu musí být energetická třída (zákon o hospodaření energií). Import ji musí plnit.
+
+## Zástupné obrázky
+
+- `src/assets/placeholder/` – obrázky vygenerované v Higgsfieldu z modelu Ivetiny podoby, s jejím souhlasem. Jen pro návrhy a testovací adresu.
+- Stránky je berou jen přes `src/assets/placeholder/index.ts` (soubor, popis `alt`, případná vada) a zobrazují přes `Photo.astro`.
+- Obrázky s polem `defect` (vložený nesmyslný text) se na webu nepoužívají.
+- Odkazy na úložiště Higgsfieldu na web nikdy nevkládat, vždy stáhnout do repozitáře.
+
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
+- Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
+- Odstranit zkušební inzeráty (`zkusebni-inzeraty.json` i řádky v D1 s id od 9001).
 - Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 
