@@ -7,6 +7,18 @@ import { TOOLS, contactForm, searchOffers, type ContactForm, type OfferCard } fr
 export interface ChatTurn {
   role: 'user' | 'assistant';
   text: string;
+  /** U odpovědi asistentky: co se pod ní návštěvníkovi zobrazilo. */
+  shown?: { form?: boolean; cards?: number[] };
+}
+
+// Rozhovor chodí z prohlížeče jen jako text, volání nástrojů v něm nejsou. Aby asistentka věděla,
+// co už návštěvník pod jejími odpověďmi viděl, připíše se to k odpovědi jako poznámka.
+function withNote(turn: ChatTurn): string {
+  if (turn.role !== 'assistant' || !turn.shown) return turn.text;
+  const notes: string[] = [];
+  if (turn.shown.cards?.length) notes.push(`zobrazily se karty nabídek s id ${turn.shown.cards.join(', ')}`);
+  if (turn.shown.form) notes.push('zobrazil se kontaktní formulář, zatím neodeslaný');
+  return notes.length ? `${turn.text}\n\n[Poznámka systému, návštěvník ji nevidí: pod touto odpovědí ${notes.join(' a ')}.]` : turn.text;
 }
 
 export interface ChatAnswer {
@@ -23,7 +35,7 @@ const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 const supportsFallback = (model: string) => /^claude-(opus-5|sonnet-5-5|fable-5)/.test(model);
 
 export async function runChat(client: Anthropic, model: string, turns: ChatTurn[]): Promise<ChatAnswer> {
-  const messages: Anthropic.Beta.BetaMessageParam[] = turns.map((turn) => ({ role: turn.role, content: turn.text }));
+  const messages: Anthropic.Beta.BetaMessageParam[] = turns.map((turn) => ({ role: turn.role, content: withNote(turn) }));
   let cards: OfferCard[] = [];
   let form: ContactForm | null = null;
 

@@ -25,7 +25,13 @@ function parseTurns(data: unknown): ChatTurn[] | null {
     if ((role !== 'user' && role !== 'assistant') || typeof text !== 'string') return null;
     const trimmed = text.trim();
     if (!trimmed || trimmed.length > (role === 'user' ? MAX_CHARS : 6000)) return null;
-    turns.push({ role, text: trimmed });
+    const shown = (item as ChatTurn).shown;
+    const cards = Array.isArray(shown?.cards) ? shown.cards.filter((id) => Number.isInteger(id)).slice(0, 5) : [];
+    turns.push(
+      role === 'assistant' && (shown?.form === true || cards.length)
+        ? { role, text: trimmed, shown: { form: shown?.form === true, cards } }
+        : { role, text: trimmed },
+    );
   }
   if (turns[0].role !== 'user' || turns[turns.length - 1].role !== 'user') return null;
   return turns;
