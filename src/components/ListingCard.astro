@@ -46,7 +46,7 @@ const facts = [
           class={sold ? 'opacity-80 grayscale-[35%]' : ''}
         />
       ) : (
-        <div class="flex aspect-[3/2] items-center justify-center bg-brand-50 text-brand-700">
+        <div class="flex aspect-[3/2] items-center justify-center bg-brand-50 text-petrol-500">
           <Icon name="house" class="h-12 w-12" />
         </div>
       )
@@ -76,7 +76,7 @@ const facts = [
 
   <div class="flex flex-1 flex-col p-6">
     <h3 class="font-sans text-lg font-bold leading-snug text-ink-900">
-      <a href={`/nabidka/${listing.slug}`} class="after:absolute after:inset-0 group-hover:text-brand-700">
+      <a href={`/nabidka/${listing.slug}`} class="after:absolute after:inset-0 group-hover:text-petrol-500">
         {listing.title}
       </a>
     </h3>
@@ -85,7 +85,7 @@ const facts = [
       !sold && (
         <>
     <p class="mt-2 flex items-center gap-1.5 text-sm text-slate-600">
-      <Icon name="map-pin" class="h-4 w-4 shrink-0 text-brand-700" />
+      <Icon name="map-pin" class="h-4 w-4 shrink-0 text-petrol-500" />
       {locationOf(listing)}
     </p>
     {facts.length > 0 && <p class="mt-1 text-sm text-slate-600">{facts.join(' · ')}</p>}

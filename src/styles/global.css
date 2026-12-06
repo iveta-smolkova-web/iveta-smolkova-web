@@ -2,8 +2,6 @@
 
 /* Písma jsou součástí webu, nenačítají se z cizích serverů. */
 @import "@fontsource-variable/montserrat/wght.css";
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
 
 /* Barvy a písma značky. Tailwind 4 je bere odsud, ne z tailwind.config.mjs. */
 @theme {
@@ -28,10 +26,10 @@
   --color-petrol-700: #14505a;
   --color-petrol-900: #0c343c;
 
-  /* Teplý papírový podklad */
-  --color-paper: #faf7f0;
-  --color-paper-dark: #f2ecdf;
-  --color-line: #e2d9c6;
+  /* Čistý bílý podklad, světle šedá plocha na odlišení sekcí a tenká linka */
+  --color-paper: #ffffff;
+  --color-paper-dark: #f4f5f3;
+  --color-line: #e3e5e1;
 
   /* Doplňková tmavomodrá */
   --color-ink-50: #f4f6f9;
@@ -41,7 +39,8 @@
   --color-ink-900: #0f172a;
 
   --font-sans: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fraunces Variable", Fraunces, Georgia, "Times New Roman", serif;
+  /* Jedno písmo na celý web. Nadpisy se liší jen velikostí, řezem a prostrkáním. */
+  --font-display: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -55,12 +54,18 @@
     /* Nakloněný rámeček fotky nesmí na mobilu roztáhnout stránku do šířky. */
     overflow-x: clip;
   }
-  /* Nadpisy patkovým písmem, lehčí řez. Menší nadpisy (h3) zůstávají bezpatkové. */
+  /* Nadpisy stejným písmem jako text, těsně prostrkané. Žádná kurzíva ani patky. */
   h1, h2 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.035em;
     text-wrap: balance;
+  }
+  h1 em, h2 em {
+    font-style: normal;
+  }
+  .font-display {
+    letter-spacing: -0.02em;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -76,22 +81,25 @@
   .container-page {
     @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
   }
-  /* Tlačítka: rovné tvary s malým zaoblením. Zlatá s tmavým textem kvůli čitelnosti. */
+  /* Tlačítka: rovné tvary s malým zaoblením. Na světlé ploše petrolejová, na tmavé zlatá. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brand-500 px-7 py-4 font-semibold text-ink-900 transition hover:bg-brand-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-petrol-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-700;
+  }
+  .on-dark .btn-primary {
+    @apply bg-brand-400 text-ink-900 hover:bg-brand-300;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink-900/25 bg-transparent px-7 py-4 font-semibold text-ink-900 transition hover:border-ink-900;
   }
   /* Textový odkaz se šipkou, pro vedlejší výzvy. */
   .link-arrow {
-    @apply inline-flex items-center gap-2 border-b border-brand-500 pb-1 font-semibold text-ink-900 transition hover:border-ink-900;
+    @apply inline-flex items-center gap-2 border-b border-ink-900/30 pb-1 font-semibold text-ink-900 transition hover:border-ink-900;
   }
   .eyebrow {
-    @apply mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-800 before:h-px before:w-8 before:bg-brand-500;
+    @apply mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-petrol-500;
   }
   .section-title {
-    @apply text-3xl text-ink-900 md:text-[2.75rem] md:leading-[1.1];
+    @apply text-3xl leading-[1.1] text-ink-900 md:text-[2.75rem] md:leading-[1.08];
   }
   /* Rámeček z monogramu: nakloněný čtverec za fotkou. */
   .tilt-frame {
@@ -109,8 +117,8 @@
   }
   .cutout::before {
     content: "";
-    @apply absolute -z-10 rotate-[-3deg];
-    inset: 18% 3% -8% 3%;
+    @apply absolute -z-10;
+    inset: 22% 0 0 0;
     background: var(--cutout-fill);
   }
   .cutout-petrol {
@@ -120,7 +128,7 @@
     --cutout-fill: var(--color-paper-dark);
   }
   .cutout-gold {
-    --cutout-fill: var(--color-brand-100);
+    --cutout-fill: var(--color-paper-dark);
   }
   .cutout-deep {
     --cutout-fill: var(--color-petrol-700);

@@ -68,7 +68,7 @@ const highlights = [
 
   <article class="container-page pb-16 pt-8 md:pb-24 md:pt-12">
     <nav aria-label="Drobečková navigace" class="text-sm text-slate-500">
-      <a href={sold ? '/prodano' : '/nabidka'} class="inline-flex items-center gap-1 font-medium hover:text-brand-700">
+      <a href={sold ? '/prodano' : '/nabidka'} class="inline-flex items-center gap-1 font-medium hover:text-petrol-500">
         <Icon name="chevron-left" class="h-4 w-4" />
         {sold ? 'Prodané nemovitosti' : 'Celá nabídka'}
       </a>
@@ -89,7 +89,7 @@ const highlights = [
       {
         place && (
           <p class="mt-3 flex items-center gap-1.5 text-slate-600">
-            <Icon name="map-pin" class="h-5 w-5 text-brand-700" />
+            <Icon name="map-pin" class="h-5 w-5 text-petrol-500" />
             {place}
           </p>
         )
@@ -115,7 +115,7 @@ const highlights = [
           {
             highlights.map((h) => (
               <li class="inline-flex items-center gap-2 rounded-sm bg-paper-dark px-4 py-2 text-sm font-semibold text-ink-900">
-                <Icon name={h.icon} class="h-4 w-4 text-brand-700" />
+                <Icon name={h.icon} class="h-4 w-4 text-petrol-500" />
                 {h.label}
               </li>
             ))

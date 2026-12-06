@@ -22,7 +22,7 @@ const ref = refs[2];
     <div class="lg:col-span-7">
       <p class="eyebrow">Ocenění zdarma a nezávazně</p>
       <h1 class="text-4xl leading-[1.05] text-ink-900 md:text-6xl">
-        Kolik dnes stojí <em class="text-brand-700">vaše nemovitost?</em>
+        Kolik dnes stojí <em class="text-petrol-500">vaše nemovitost?</em>
       </h1>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
         Tři krátké otázky a kontakt. Zabere to minutu. Nic tím nepodepisujete.
@@ -40,7 +40,7 @@ const ref = refs[2];
           {
             after.map(([big, small], i) => (
               <li class="flex gap-5 border-t border-line py-5 last:pb-0">
-                <span class="font-display text-lg text-brand-700" aria-hidden="true">{`0${i + 1}`}</span>
+                <span class="font-display text-lg text-petrol-500" aria-hidden="true">{`0${i + 1}`}</span>
                 <div>
                   <h3 class="font-bold text-ink-900">{big}</h3>
                   <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{small}</p>
@@ -60,7 +60,7 @@ const ref = refs[2];
 
       <p class="mt-10 text-slate-700">
         Raději si zavoláte?
-        <a href={site.phoneHref} class="link-arrow ml-2 whitespace-nowrap"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
+        <a href={site.phoneHref} class="link-arrow ml-2 whitespace-nowrap"><Icon name="phone" class="h-4 w-4 text-petrol-500" />{site.phone}</a>
       </p>
     </aside>
   </section>

@@ -57,8 +57,8 @@ const homeFaqs = faqs.slice(0, 6);
     <div class="container-page grid gap-x-14 gap-y-8 pt-8 md:grid-cols-12 md:pt-16">
       <div class="md:col-span-7 md:self-center md:pb-20">
         <p class="eyebrow">Realitní makléřka · Olomouc</p>
-        <h1 class="text-[2.75rem] leading-[1.02] text-ink-900 sm:text-6xl lg:text-7xl">
-          Pomáhám lidem <em class="text-brand-700">s&nbsp;bydlením</em>
+        <h1 class="text-[2.6rem] leading-[1.02] text-ink-900 sm:text-6xl lg:text-[4.5rem]">
+          Pomáhám lidem <em class="text-petrol-500">s&nbsp;bydlením</em>
         </h1>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-700 md:mt-7 md:text-xl">
           Jsem {site.name} a&nbsp;prodám vaši nemovitost na&nbsp;Olomoucku.{' '}
@@ -67,8 +67,8 @@ const homeFaqs = faqs.slice(0, 6);
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 whitespace-nowrap md:mt-9">
           <a href={mainCta.href} class="btn-primary w-full sm:w-auto">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
-          <a href={site.phoneHref} class="link-arrow"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
-          <a href="#nabidka" class="link-arrow">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-brand-700" /></a>
+          <a href={site.phoneHref} class="link-arrow"><Icon name="phone" class="h-4 w-4 text-petrol-500" />{site.phone}</a>
+          <a href="#nabidka" class="link-arrow">Hledám bydlení <Icon name="arrow-down" class="h-4 w-4 text-petrol-500" /></a>
         </div>
       </div>
       <div class="md:col-span-5 md:self-end">
@@ -91,7 +91,7 @@ const homeFaqs = faqs.slice(0, 6);
         ].map(([big, small]) => (
           <div class="flex flex-col-reverse border-b border-line py-5 last:border-b-0 sm:border-b-0 sm:px-8 sm:first:pl-0">
             <dt class="text-sm text-slate-600">{small}</dt>
-            <dd class="font-display text-2xl text-ink-900">{big}</dd>
+            <dd class="text-xl font-semibold tracking-tight text-ink-900">{big}</dd>
           </div>
         ))}
       </dl>
@@ -99,29 +99,29 @@ const homeFaqs = faqs.slice(0, 6);
   </section>
 
   <!-- Ocenění nemovitosti -->
-  <section id="oceneni" class="bg-brand-500">
+  <section id="oceneni" class="on-dark bg-petrol-900 text-white">
     <div class="container-page grid gap-10 py-12 md:py-20 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">Zdarma a nezávazně</p>
-        <h2 class="mt-4 text-4xl leading-[1.02] text-ink-900 md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-900 md:text-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">Zdarma a nezávazně</p>
+        <h2 class="mt-4 text-4xl leading-[1.02] md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-petrol-100 md:text-xl">
           Přijedu se podívat, porovnám ji s tím, co se v okolí skutečně prodalo, a řeknu vám cenu,
           za kterou má smysl ji nabídnout. Nic tím nepodepisujete.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <a href={mainCta.href} class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-ink-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-900 sm:w-auto">
+          <a href={mainCta.href} class="btn-primary w-full sm:w-auto">
             {mainCta.label} <Icon name="arrow-right" class="h-5 w-5" />
           </a>
-          <a href={site.phoneHref} class="inline-flex items-center gap-2 border-b border-ink-900 pb-1 font-semibold text-ink-900">
+          <a href={site.phoneHref} class="inline-flex items-center gap-2 border-b border-white/40 pb-1 font-semibold text-white">
             <Icon name="phone" class="h-4 w-4" />{site.phone}
           </a>
         </div>
       </div>
-      <figure class="border-t border-ink-900/25 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-        <blockquote class="font-display text-xl leading-snug text-ink-900 md:text-2xl">
+      <figure class="border-t border-white/20 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        <blockquote class="text-xl font-medium leading-snug md:text-2xl">
           „Byt byl prodán asi za měsíc za cenu, která dokonce předčila moje očekávání.“
         </blockquote>
-        <figcaption class="mt-4 text-sm text-ink-900">
+        <figcaption class="mt-4 text-sm text-petrol-100">
           <span class="font-semibold">{refs[2].name}</span> · {refs[2].location}
         </figcaption>
       </figure>
@@ -153,14 +153,14 @@ const homeFaqs = faqs.slice(0, 6);
   <!-- Pro kupující -->
   <section id="hledam-bydleni" class="pt-16 md:pt-24">
     <div class="container-page">
-      <div class="bg-petrol-900 px-7 py-12 text-white md:px-14 md:py-16">
+      <div class="bg-paper-dark px-7 py-12 md:px-14 md:py-16">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-7">
-            <p class="eyebrow !text-brand-300">Pro kupující a nájemníky</p>
+            <p class="eyebrow">Pro kupující a nájemníky</p>
             <h2 class="text-4xl leading-[1.05] md:text-5xl">
-              Hledáte bydlení? <em class="text-brand-300">Řekněte mi, jaké.</em>
+              Hledáte bydlení? <em class="text-petrol-500">Řekněte mi, jaké.</em>
             </h2>
-            <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100">
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
               Napište mi, kde chcete bydlet, jak velké to má být a s jakou částkou počítáte.
               Když budu mít nemovitost, která tomu odpovídá, ozvu se vám.
             </p>
@@ -174,7 +174,7 @@ const homeFaqs = faqs.slice(0, 6);
             >
               <Icon name="message-circle" class="h-5 w-5" /> Napsat na WhatsApp
             </a>
-            <a href="/kontakt" class="link-arrow self-start !text-white lg:self-end">Raději přes formulář <Icon name="arrow-right" class="h-4 w-4" /></a>
+            <a href="/kontakt" class="link-arrow self-start lg:self-end">Raději přes formulář <Icon name="arrow-right" class="h-4 w-4" /></a>
           </div>
         </div>
       </div>
@@ -184,15 +184,15 @@ const homeFaqs = faqs.slice(0, 6);
   <!-- Motto -->
   <section class="py-16 md:py-24">
     <figure class="container-page max-w-4xl text-center">
-      <blockquote class="font-display text-2xl italic leading-snug text-ink-900 md:text-4xl md:leading-snug">
+      <blockquote class="font-display text-2xl font-medium leading-snug text-ink-900 md:text-4xl md:leading-[1.25]">
         „Vše je o&nbsp;komunikaci. Společně najdeme řešení, které vám bude sedět.“
       </blockquote>
-      <figcaption class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-800">{site.name}</figcaption>
+      <figcaption class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-petrol-500">{site.name}</figcaption>
     </figure>
   </section>
 
   <!-- Pro koho -->
-  <section id="pro-koho" class="bg-paper-dark py-16 md:py-24">
+  <section id="pro-koho" class="border-t border-line py-16 md:py-24">
     <div class="container-page grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <p class="eyebrow">Pro koho</p>
@@ -204,7 +204,7 @@ const homeFaqs = faqs.slice(0, 6);
       <ol class="lg:col-span-8">
         {pains.map((p) => (
           <li class="grid gap-3 border-t border-line py-8 last:border-b md:grid-cols-2 md:gap-10">
-            <h3 class="font-display text-2xl italic leading-snug text-ink-900">„{p.title}“</h3>
+            <h3 class="font-sans text-xl font-semibold leading-snug tracking-tight text-ink-900">„{p.title}“</h3>
             <p class="leading-relaxed text-slate-700">{p.text}</p>
           </li>
         ))}
@@ -213,7 +213,7 @@ const homeFaqs = faqs.slice(0, 6);
   </section>
 
   <!-- Služby -->
-  <section id="sluzby" class="py-16 md:py-24">
+  <section id="sluzby" class="border-t border-line py-16 md:py-24">
     <div class="container-page">
       <div class="max-w-2xl">
         <p class="eyebrow">Služby</p>
@@ -228,7 +228,7 @@ const homeFaqs = faqs.slice(0, 6);
       <ol class="mt-10 grid gap-x-10 border-b border-line sm:grid-cols-2 lg:grid-cols-4 max-sm:[&>li:nth-child(n+5)]:hidden max-sm:peer-checked:[&>li:nth-child(n+5)]:flex">
         {services.map((s, i) => (
           <li class="flex gap-4 border-t border-line py-6">
-            <span class="font-display text-lg text-brand-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="pt-0.5 text-sm font-semibold text-petrol-500" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3 class="font-bold text-ink-900">{s.title}</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
@@ -243,21 +243,21 @@ const homeFaqs = faqs.slice(0, 6);
   </section>
 
   <!-- Jak to funguje -->
-  <section id="jak-to-funguje" class="bg-petrol-900 py-16 text-white md:py-24">
+  <section id="jak-to-funguje" class="bg-paper-dark py-16 md:py-24">
     <div class="container-page">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p class="eyebrow !text-brand-300">Postup</p>
-          <h2 class="section-title !text-white">Jak to u mě funguje</h2>
+          <p class="eyebrow">Postup</p>
+          <h2 class="section-title">Jak to u mě funguje</h2>
         </div>
-        <a href={mainCta.href} class="link-arrow !text-white">Začít prvním krokem <Icon name="arrow-right" class="h-4 w-4" /></a>
+        <a href={mainCta.href} class="link-arrow">Začít prvním krokem <Icon name="arrow-right" class="h-4 w-4" /></a>
       </div>
-      <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
+      <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
         {steps.map((s) => (
           <li class="md:px-10 md:first:pl-0 md:last:pr-0">
-            <span class="font-display text-6xl text-brand-300" aria-hidden="true">{s.n}</span>
-            <h3 class="mt-5 text-xl font-bold">{s.title}</h3>
-            <p class="mt-3 leading-relaxed text-petrol-100">{s.text}</p>
+            <span class="text-sm font-semibold text-petrol-500" aria-hidden="true">{s.n}</span>
+            <h3 class="mt-3 text-xl font-bold text-ink-900">{s.title}</h3>
+            <p class="mt-3 leading-relaxed text-slate-700">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -300,7 +300,7 @@ const homeFaqs = faqs.slice(0, 6);
                 <span class="absolute inset-0 bg-linear-to-t from-ink-900/80 via-ink-900/10 to-transparent" />
                 <span class="absolute inset-x-0 bottom-0 p-5 text-white">
                   <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-200">{closedLabel(l)}</span>
-                  <span class:list={['mt-1 block font-display leading-snug', i === 0 ? 'text-2xl md:text-3xl' : 'text-lg']}>{l.title}</span>
+                  <span class:list={['mt-1 block font-semibold leading-snug', i === 0 ? 'text-xl md:text-2xl' : 'text-base']}>{l.title}</span>
                 </span>
               </a>
             ))}
@@ -317,7 +317,7 @@ const homeFaqs = faqs.slice(0, 6);
       <h2 class="section-title">Co o mně říkají klienti</h2>
       <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         <figure class="lg:col-span-7">
-          <blockquote class="font-display text-2xl leading-snug text-ink-900 md:text-[2rem] md:leading-[1.3]">
+          <blockquote class="text-2xl font-medium leading-snug tracking-tight text-ink-900 md:text-[1.75rem] md:leading-[1.35]">
             „{refs[2].quote}“
           </blockquote>
           <figcaption class="mt-6 text-sm text-slate-600">
@@ -368,7 +368,7 @@ const homeFaqs = faqs.slice(0, 6);
         <ul class="mt-8 border-b border-line">
           {promises.map((t) => (
             <li class="flex items-start gap-3 border-t border-line py-3.5 text-slate-800">
-              <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-brand-700" />{t}
+              <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-petrol-500" />{t}
             </li>
           ))}
         </ul>
@@ -396,7 +396,7 @@ const homeFaqs = faqs.slice(0, 6);
           <details class="group border-t border-line">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
               <span>{f.q}</span>
-              <span class="text-2xl font-normal leading-none text-brand-700 transition group-open:rotate-45" aria-hidden="true">+</span>
+              <span class="text-2xl font-normal leading-none text-petrol-500 transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p class="max-w-2xl pb-6 leading-relaxed text-slate-700">{f.a}</p>
           </details>
@@ -409,7 +409,7 @@ const homeFaqs = faqs.slice(0, 6);
   </section>
 
   <!-- Závěrečná výzva -->
-  <section class="bg-petrol-900 text-white">
+  <section class="on-dark bg-petrol-900 text-white">
     <div class="container-page grid gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-12">
       <div class="lg:col-span-7 lg:self-center lg:pb-24">
         <h2 class="text-4xl leading-[1.05] md:text-6xl">Připraveni na první krok?</h2>
