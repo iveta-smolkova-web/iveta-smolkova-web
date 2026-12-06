@@ -126,6 +126,7 @@ Texty z něj lze převzít, kód ne.
 - `/llms.txt` (`src/pages/llms.txt.ts`) je shrnutí pro jazykové modely. Skládá se z `src/lib/content.ts` a `src/lib/site.ts`, texty se nepíšou dvakrát.
 - `/robots.txt` a `/sitemap.xml` se generují v `src/pages/`. Strukturovaná data jsou v `src/lib/seo.ts`.
 - Na úvodní stránce je prvních šest častých dotazů, všechny jsou na `/caste-dotazy`. Strukturovaná data na každé z obou stránek obsahují jen otázky, které na ní jsou vidět.
+- Odlišení od konkurence je sekce „V čem je to u mě jinak“ na úvodu, body jsou v `differences` v `src/lib/content.ts`. Každý bod je konkrétní závazek, který jde ověřit, ne přídavné jméno. O jiných makléřích nic netvrdit. Než web půjde ven, musí každý bod potvrdit Iveta.
 - Služby, postup, reference a časté dotazy jsou v `src/lib/content.ts`. Do strukturovaných dat ani do llms.txt nedávat nic, co není i na webu.
 
 ## Adresa

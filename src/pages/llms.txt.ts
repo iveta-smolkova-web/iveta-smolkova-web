@@ -2,7 +2,7 @@
 // Skládá se ze stejných textů jako web (src/lib/content.ts, src/lib/site.ts), nic se tu nepíše dvakrát.
 import type { APIRoute } from 'astro';
 import { site } from '../lib/site';
-import { faqs, refs, services, steps } from '../lib/content';
+import { differences, faqs, refs, services, steps } from '../lib/content';
 import { formatPrice, getOfferListings, getSoldListings, locationOf } from '../lib/db';
 
 export const GET: APIRoute = ({ site: base }) => {
@@ -36,6 +36,10 @@ export const GET: APIRoute = ({ site: base }) => {
     '## Služby',
     '',
     ...services.map((s) => `- ${s.title}: ${s.text}`),
+    '',
+    '## Čím se liší od jiných makléřů',
+    '',
+    ...differences.map((d) => `- ${d.title}. ${d.text}`),
     '',
     '## Jak spolupráce probíhá',
     '',

@@ -13,6 +13,17 @@ export const services = [
   { icon: 'scale', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
 ] as const;
 
+// Čím se Iveta liší. Každý bod je konkrétní závazek, který jde ověřit, žádná přídavná jména.
+// Vychází z toho, co už na webu bylo (služby, časté dotazy). Před spuštěním musí každý bod potvrdit Iveta.
+export const differences = [
+  { title: 'Jednáte jen se mnou', text: 'Od ocenění po předání klíčů. Žádný koordinátor ani call centrum, máte moje přímé číslo.' },
+  { title: 'Cenu vám doložím', text: 'Ukážu vám, za kolik se podobné nemovitosti v okolí skutečně prodaly. Cenu nestavím na tom, co chcete slyšet.' },
+  { title: 'Nemovitost nejdřív připravím', text: 'Homestaging, profesionální fotky a video. Do inzerce jde až ve chvíli, kdy vypadá nejlíp, jak může.' },
+  { title: 'Prohlídky vedu já', text: 'Termíny domlouvám a zájemce provázím sama. Vy u toho být nemusíte.' },
+  { title: 'Víte, co se děje', text: 'Pravidelně vám píšu, kolik lidí se ozvalo a co říkali na prohlídkách.' },
+  { title: 'Ze smlouvy můžete odejít', text: 'Provizi znáte písemně předem. A když nemovitost v dohodnutém čase neprodám, odstoupíte bez sankcí.' },
+] as const;
+
 export const steps = [
   { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
   { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
