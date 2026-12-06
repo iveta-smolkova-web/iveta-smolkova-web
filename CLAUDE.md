@@ -18,6 +18,7 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
 
 - Směr „sebevědomě a barevně“ (prosinec 2026, na přání zadavatele, vzor dataclub.cz, nahrazuje „čistě a moderně“): tučné nadpisy (Montserrat 800), velké a těsně prostrkané. Úvod, služby a závěr na tmavé petrolejové ploše s měkkým světlem (`hero-dark`), mezi nimi bílé a světlé sekce. Tlačítka plně zaoblená. Karty a fotky s velkým zaoblením. Služby jako barevné dlaždice. Velké číslice u kroků a rozdílů. Bez patek a bez kurzívy.
+- Pořadí sekcí, texty i grafika vycházejí z `docs/analyza-oboru.md` (data o tom, jak lidé vybírají makléře). Změna má jít obhájit bodem z analýzy, jinak ji označit jako předpoklad k ověření. Na úvodní stránce jdou reference hned za ocenění, nabídka pro kupující až za služby.
 - Hlavní tlačítko je na světlé ploše petrolejové, na tmavé zlaté (rodič má třídu `on-dark`). Zlatá jinak jen v logu a drobných akcentech, žádné velké zlaté plochy.
 - Žádné linky před nadtitulky, nakloněné tvary ani stíny.
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
