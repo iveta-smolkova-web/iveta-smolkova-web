@@ -13,6 +13,7 @@
     "seed:remote": "node scripts/seed-sql.mjs > .wrangler-seed.sql && wrangler d1 execute ivetasmolkova-web --remote --file .wrangler-seed.sql"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/montserrat": "^5.3.0",
     "@fontsource/montserrat-alternates": "^5.3.0",
     "astro": "^7.4.14",

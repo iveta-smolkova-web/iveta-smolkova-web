@@ -6,11 +6,10 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import portret from '../assets/photos/iveta-portret.jpg';
 import { placeholders } from '../assets/placeholder';
-import { closedLabel, getSoldListings, locationOf } from '../lib/db';
+import { closedLabel, getSoldListings } from '../lib/db';
 
 // Skutečné prodané nemovitosti: jedna do úvodu, pět do mozaiky.
 const sold = getSoldListings().filter((l) => l.photos.length > 0);
-const heroSold = sold[0];
 const mosaic = sold.slice(0, 5);
 
 const title = `Pomáhám lidem s bydlením | ${site.name}`;
@@ -134,176 +133,160 @@ const faqs = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
 
   <!-- Úvod -->
-  <section class="bg-linear-to-b from-brand-50 via-white to-white">
-    <div class="container-page grid items-center gap-12 pb-16 pt-12 md:grid-cols-2 md:pb-24 md:pt-20">
-      <div>
-        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-brand-800 shadow-sm">
-          <span class="h-2 w-2 rounded-full bg-brand-500"></span>
-          Realitní služby s osobním přístupem
-        </p>
-        <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink-900 md:text-5xl lg:text-6xl">
-          Pomáhám lidem
-          <span class="block text-brand-600">s&nbsp;bydlením</span>
+  <section>
+    <div class="container-page grid items-center gap-14 pb-16 pt-10 md:grid-cols-12 md:pb-24 md:pt-16">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Realitní makléřka · Olomouc</p>
+        <h1 class="text-[2.75rem] leading-[1.02] text-ink-900 sm:text-6xl lg:text-7xl">
+          Pomáhám lidem <em class="text-brand-700">s&nbsp;bydlením</em>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">
           Prodám vaši nemovitost na&nbsp;Olomoucku bez starostí a&nbsp;bez prohlídek na úkor vašich
-          víkendů. {site.name}, 12&nbsp;let zkušeností, Olomouc, Brno a&nbsp;Zlín.
+          víkendů. Jsem {site.name} a&nbsp;celý prodej vedu osobně.
         </p>
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-          <a href={mainCta.href} class="btn-primary">{mainCta.label} <span aria-hidden="true">→</span></a>
-          <a href={site.phoneHref} class="btn-secondary"><Icon name="phone" class="h-5 w-5 text-brand-700" />{site.phone}</a>
+        <div class="mt-9 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
+          <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
+          <a href={site.phoneHref} class="link-arrow self-start sm:self-auto"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-          {['Nezávazně', 'Ocenění zdarma', 'Odpověď do 24 hodin'].map((t) => (
-            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 shrink-0 text-brand-700" />{t}</li>
-          ))}
-        </ul>
       </div>
-      <div class="relative mx-auto w-full max-w-md md:pb-10">
-        <div class="absolute -right-4 -top-4 hidden h-40 w-40 rounded-full bg-brand-200/60 blur-2xl md:block" aria-hidden="true"></div>
-        <Photo
-          src={placeholders.heroVyskaHalenka.src}
-          alt={placeholders.heroVyskaHalenka.alt}
-          ratio="portrait"
-          width={448}
-          focus="top"
-          priority
-          class="relative shadow-2xl shadow-ink-700/20"
-        />
-        {
-          heroSold && (
-            <a
-              href={`/nabidka/${heroSold.slug}`}
-              class="absolute -bottom-2 -left-6 hidden w-56 rotate-[-3deg] rounded-3xl bg-white p-2.5 shadow-xl shadow-ink-700/20 transition hover:rotate-0 md:block lg:-left-14"
-            >
-              <Photo src={heroSold.photos[0].src} alt={heroSold.photos[0].alt} ratio="landscape" width={220} class="rounded-2xl" />
-              <span class="mt-2 flex items-center gap-2 px-1.5 pb-1 text-xs font-semibold text-ink-900">
-                <span class="rounded-full bg-ink-900 px-2 py-0.5 text-[11px] text-white">{closedLabel(heroSold)}</span>
-                {locationOf(heroSold)}
-              </span>
-            </a>
-          )
-        }
-        <p class="absolute right-0 top-6 hidden rounded-2xl bg-white px-4 py-3 text-sm font-semibold leading-tight text-ink-900 shadow-lg md:block lg:-right-6">
-          <span class="block text-2xl font-extrabold text-brand-700">12 let</span>
-          v realitách
-        </p>
+      <div class="md:col-span-5">
+        <div class="tilt-frame mx-auto max-w-sm md:max-w-none">
+          <Photo
+            src={placeholders.heroVyskaHalenka.src}
+            alt={placeholders.heroVyskaHalenka.alt}
+            ratio="portrait"
+            width={480}
+            focus="top"
+            priority
+          />
+        </div>
       </div>
+    </div>
+    <div class="container-page">
+      <dl class="grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
+        {[
+          ['12 let', 'v realitách'],
+          ['Olomouc, Brno, Zlín', 'kde nejčastěji prodávám'],
+          ['Zdarma a nezávazně', 'ocenění vaší nemovitosti'],
+        ].map(([big, small]) => (
+          <div class="flex flex-col-reverse border-b border-line py-5 last:border-b-0 sm:border-b-0 sm:px-8 sm:first:pl-0">
+            <dt class="text-sm text-slate-600">{small}</dt>
+            <dd class="font-display text-2xl text-ink-900">{big}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
   <!-- Motto -->
-  <section class="bg-ink-900 text-white">
-    <p class="container-page py-6 text-center text-sm font-medium tracking-wide md:text-base">
-      „Vše je o&nbsp;komunikaci. Garantuji vám, že společně najdeme nejlepší možné řešení.“
-    </p>
+  <section class="py-16 md:py-24">
+    <figure class="container-page max-w-4xl text-center">
+      <blockquote class="font-display text-2xl italic leading-snug text-ink-900 md:text-4xl md:leading-snug">
+        „Vše je o&nbsp;komunikaci. Garantuji vám, že společně najdeme nejlepší možné řešení.“
+      </blockquote>
+      <figcaption class="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-800">{site.name}</figcaption>
+    </figure>
   </section>
 
   <!-- Pro koho -->
-  <section id="pro-koho" class="py-16 md:py-24">
-    <div class="container-page">
-      <div class="max-w-2xl">
+  <section id="pro-koho" class="bg-paper-dark py-16 md:py-24">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
         <p class="eyebrow">Pro koho</p>
         <h2 class="section-title">Tohle vás zdržuje od prodeje?</h2>
-        <p class="mt-4 text-lg text-slate-600">Vidím to každý den. A přesně proto pracuji jinak než většina kanceláří.</p>
+        <p class="mt-5 text-lg leading-relaxed text-slate-700">
+          Vidím to každý den. A přesně proto pracuji jinak než většina kanceláří.
+        </p>
       </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <ol class="lg:col-span-8">
         {pains.map((p) => (
-          <div class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-              <Icon name={p.icon} />
-            </div>
-            <h3 class="mb-3 text-xl font-bold text-ink-900">„{p.title}“</h3>
-            <p class="leading-relaxed text-slate-600">{p.text}</p>
-          </div>
+          <li class="grid gap-3 border-t border-line py-8 last:border-b md:grid-cols-2 md:gap-10">
+            <h3 class="font-display text-2xl italic leading-snug text-ink-900">„{p.title}“</h3>
+            <p class="leading-relaxed text-slate-700">{p.text}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <!-- Služby -->
-  <section id="sluzby" class="pb-16 md:pb-24">
-    <div class="container-page">
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p class="eyebrow">Služby</p>
-          <h2 class="section-title">Co všechno za vás zařídím</h2>
-          <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
-            Od první schůzky u kuchyňského stolu po předání klíčů. Všechno vám vysvětlím lidsky
-            a nic nepodepisujete, dokud tomu nerozumíte.
-          </p>
+  <section id="sluzby" class="py-16 md:py-28">
+    <div class="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28">
+          <Photo
+            src={placeholders.jednaniKuchyn.src}
+            alt={placeholders.jednaniKuchyn.alt}
+            ratio="portrait"
+            width={520}
+          />
         </div>
-        <Photo
-          src={placeholders.jednaniKuchyn.src}
-          alt={placeholders.jednaniKuchyn.alt}
-          ratio="landscape"
-          width={560}
-          class="shadow-xl shadow-ink-700/10"
-        />
       </div>
-      <ul class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s) => (
-          <li>
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-              <Icon name={s.icon} />
-            </div>
-            <h3 class="mb-2 text-lg font-bold text-ink-900">{s.title}</h3>
-            <p class="text-sm leading-relaxed text-slate-600">{s.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Služby</p>
+        <h2 class="section-title">Co všechno za vás zařídím</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-700">
+          Od první schůzky u kuchyňského stolu po předání klíčů. Všechno vám vysvětlím lidsky
+          a nic nepodepisujete, dokud tomu nerozumíte.
+        </p>
+        <ol class="mt-10 grid gap-x-10 sm:grid-cols-2">
+          {services.map((s, i) => (
+            <li class="flex gap-5 border-t border-line py-6">
+              <span class="font-display text-lg text-brand-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="font-bold text-ink-900">{s.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- Jak to funguje -->
-  <section id="jak-to-funguje" class="bg-slate-50 py-16 md:py-24">
+  <section id="jak-to-funguje" class="bg-petrol-900 py-16 text-white md:py-24">
     <div class="container-page">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Postup</p>
-        <h2 class="section-title">Jak to u mě funguje</h2>
-        <p class="mt-4 text-lg text-slate-600">Jednoduše. Tři kroky, žádné překvapení.</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow !text-brand-300">Postup</p>
+          <h2 class="section-title !text-white">Jak to u mě funguje</h2>
+        </div>
+        <a href={mainCta.href} class="link-arrow !text-white">Začít prvním krokem <Icon name="arrow-right" class="h-4 w-4" /></a>
       </div>
-      <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
         {steps.map((s) => (
-          <li class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
-            <div class="mb-5 flex items-center justify-between">
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-                <Icon name={s.icon} />
-              </div>
-              <div class="text-sm font-bold tracking-widest text-slate-300">{s.n}</div>
-            </div>
-            <h3 class="mb-3 text-xl font-bold text-ink-900">{s.title}</h3>
-            <p class="leading-relaxed text-slate-600">{s.text}</p>
+          <li class="md:px-10 md:first:pl-0 md:last:pr-0">
+            <span class="font-display text-6xl text-brand-300" aria-hidden="true">{s.n}</span>
+            <h3 class="mt-5 text-xl font-bold">{s.title}</h3>
+            <p class="mt-3 leading-relaxed text-petrol-100">{s.text}</p>
           </li>
         ))}
       </ol>
-      <div class="mt-10 text-center">
-        <a href={mainCta.href} class="btn-primary">Začít prvním krokem <span aria-hidden="true">→</span></a>
-      </div>
     </div>
   </section>
 
   <!-- Prodáno: mozaika skutečných nemovitostí -->
   {
     mosaic.length === 5 && (
-      <section id="prodano" class="py-16 md:py-24">
+      <section id="prodano" class="py-16 md:py-28">
         <div class="container-page">
           <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p class="eyebrow">Prodáno</p>
               <h2 class="section-title">Co už má nové majitele</h2>
-              <p class="mt-3 max-w-xl text-lg text-slate-600">
+              <p class="mt-4 max-w-xl text-lg text-slate-700">
                 Byty i domy v Olomouci, Brně a okolí. Každý měl majitele, který chtěl prodat dobře a v klidu.
               </p>
             </div>
-            <a href="/prodano" class="btn-secondary">Všechny prodané <Icon name="arrow-right" class="h-5 w-5" /></a>
+            <a href="/prodano" class="link-arrow">Všechny prodané <Icon name="arrow-right" class="h-4 w-4" /></a>
           </div>
-          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+          <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
             {mosaic.map((l, i) => (
               <a
                 href={`/nabidka/${l.slug}`}
                 class:list={[
-                  'group relative block overflow-hidden rounded-3xl',
+                  'group relative block overflow-hidden rounded-sm',
                   i === 0 && 'sm:col-span-2 lg:row-span-2',
                   i === 4 && 'hidden lg:block',
                 ]}
@@ -318,8 +301,8 @@ const faqs = [
                 />
                 <span class="absolute inset-0 bg-linear-to-t from-ink-900/80 via-ink-900/10 to-transparent" />
                 <span class="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <span class="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink-900">{closedLabel(l)}</span>
-                  <span class:list={['mt-2 block font-bold leading-snug', i === 0 ? 'text-xl md:text-2xl' : 'text-base']}>{l.title}</span>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-200">{closedLabel(l)}</span>
+                  <span class:list={['mt-1 block font-display leading-snug', i === 0 ? 'text-2xl md:text-3xl' : 'text-lg']}>{l.title}</span>
                 </span>
               </a>
             ))}
@@ -330,46 +313,48 @@ const faqs = [
   }
 
   <!-- Reference -->
-  <section id="reference" class="py-16 md:py-24">
+  <section id="reference" class="bg-paper-dark py-16 md:py-24">
     <div class="container-page">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Reference</p>
-        <h2 class="section-title">Co o mně říkají klienti</h2>
-      </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
-        {refs.map((r) => (
-          <figure class="flex flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
-            <blockquote class="flex-1 leading-relaxed text-slate-700">„{r.quote}“</blockquote>
-            <figcaption class="mt-6 border-t border-slate-100 pt-4">
-              <div class="text-sm font-semibold text-ink-900">{r.name}</div>
-              <div class="text-xs text-slate-500">{r.location}</div>
-            </figcaption>
-          </figure>
-        ))}
+      <p class="eyebrow">Reference</p>
+      <h2 class="section-title">Co o mně říkají klienti</h2>
+      <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <figure class="lg:col-span-7">
+          <blockquote class="font-display text-2xl leading-snug text-ink-900 md:text-[2rem] md:leading-[1.3]">
+            „{refs[2].quote}“
+          </blockquote>
+          <figcaption class="mt-6 text-sm text-slate-600">
+            <span class="font-semibold text-ink-900">{refs[2].name}</span> · {refs[2].location}
+          </figcaption>
+        </figure>
+        <div class="lg:col-span-5">
+          {[refs[0], refs[1]].map((r) => (
+            <figure class="border-t border-line py-7 last:pb-0">
+              <blockquote class="leading-relaxed text-slate-700">„{r.quote}“</blockquote>
+              <figcaption class="mt-4 text-sm text-slate-600">
+                <span class="font-semibold text-ink-900">{r.name}</span> · {r.location}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
   <!-- O Ivetě -->
-  <section id="iveta" class="bg-slate-50 py-16 md:py-24">
-    <div class="container-page grid items-center gap-12 md:grid-cols-5">
-      <div class="md:col-span-2">
-        <Photo
-          src={portret}
-          alt={site.name}
-          ratio="square"
-          width={384}
-          focus="top"
-          class="mx-auto max-w-sm shadow-xl shadow-ink-700/15"
-        />
+  <section id="iveta" class="py-16 md:py-28">
+    <div class="container-page grid items-center gap-14 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-5">
+        <div class="tilt-frame mx-auto max-w-sm md:max-w-none">
+          <Photo src={portret} alt={site.name} ratio="portrait" width={460} focus="top" />
+        </div>
       </div>
-      <div class="md:col-span-3">
+      <div class="md:col-span-7">
         <p class="eyebrow">Vaše realitní makléřka</p>
         <h2 class="section-title">{site.name}</h2>
-        <p class="mt-3 text-sm text-slate-500">
-          Smluvní partner <span class="font-semibold text-slate-700">{site.partner}</span>
+        <p class="mt-3 text-sm text-slate-600">
+          Smluvní partner <span class="font-semibold text-ink-900">{site.partner}</span>
         </p>
-        <p class="mt-6 text-lg leading-relaxed text-slate-700">
+        <p class="mt-7 text-lg leading-relaxed text-slate-700">
           Realitám se věnuji <strong>12&nbsp;let</strong> a pomohla jsem s&nbsp;desítkami úspěšně
           prodaných a&nbsp;pronajatých nemovitostí, především na&nbsp;Olomoucku. Prodej vedu osobně
           od&nbsp;první schůzky po&nbsp;předání klíčů.
@@ -378,38 +363,40 @@ const faqs = [
           Každý člověk je jiný, stejně jako jeho potřeby. Přesně tak pracuji. Společně se podíváme na
           to, co pro vás bude nejvýhodnější.
         </p>
-        <ul class="mt-6 space-y-3 text-slate-700">
+        <ul class="mt-8 border-b border-line">
           {promises.map((t) => (
-            <li class="flex items-start gap-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-700" />{t}</li>
+            <li class="flex items-start gap-3 border-t border-line py-3.5 text-slate-800">
+              <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-brand-700" />{t}
+            </li>
           ))}
         </ul>
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+        <div class="mt-9 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
           <a href={site.phoneHref} class="btn-primary"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
-          <a href={`mailto:${site.email}`} class="btn-secondary"><Icon name="mail" class="h-5 w-5 text-brand-700" />{site.email}</a>
+          <a href={`mailto:${site.email}`} class="link-arrow self-start break-all sm:self-auto">{site.email}</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Časté dotazy -->
-  <section id="caste-dotazy" class="py-16 md:py-24">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="text-center">
+  <section id="caste-dotazy" class="bg-paper-dark py-16 md:py-24">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
         <p class="eyebrow">Časté dotazy</p>
         <h2 class="section-title">Na co se lidé ptají</h2>
-        <p class="mt-4 text-lg text-slate-600">
+        <p class="mt-5 text-lg leading-relaxed text-slate-700">
           Nenašli jste odpověď? Napište mi na{' '}
-          <a href={`mailto:${site.email}`} class="font-medium text-brand-700 underline">{site.email}</a>.
+          <a href={`mailto:${site.email}`} class="break-all font-medium text-petrol-700 underline">{site.email}</a>.
         </p>
       </div>
-      <div class="mt-10 space-y-3">
+      <div class="border-b border-line lg:col-span-8">
         {faqs.map((f) => (
-          <details class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition open:shadow-md hover:border-brand-200">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
+          <details class="group border-t border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
               <span>{f.q}</span>
-              <span class="text-2xl leading-none text-brand-700 transition group-open:rotate-45" aria-hidden="true">+</span>
+              <span class="text-2xl font-normal leading-none text-brand-700 transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-4 leading-relaxed text-slate-600">{f.a}</p>
+            <p class="max-w-2xl pb-6 leading-relaxed text-slate-700">{f.a}</p>
           </details>
         ))}
       </div>
@@ -417,25 +404,21 @@ const faqs = [
   </section>
 
   <!-- Závěrečná výzva -->
-  <section class="bg-ink-900 py-16 text-white md:py-24">
-    <div class="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <h2 class="text-3xl font-extrabold tracking-tight md:text-5xl">Připraveni na první krok?</h2>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 md:text-xl">
+  <section class="bg-petrol-900 text-white">
+    <div class="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <h2 class="text-4xl leading-[1.05] md:text-6xl">Připraveni na první krok?</h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:text-xl">
           Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
         </p>
-        <a href={mainCta.href} class="btn-primary mt-10 text-lg">{mainCta.label} <span aria-hidden="true">→</span></a>
-        <p class="mt-6 text-sm text-slate-400">
-          nebo zavolejte přímo na{' '}
-          <a href={site.phoneHref} class="font-semibold text-white underline">{site.phone}</a>
-        </p>
+        <div class="mt-10 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
+          <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
+          <a href={site.phoneHref} class="link-arrow self-start !text-white sm:self-auto">{site.phone}</a>
+        </div>
       </div>
-      <Photo
-        src={placeholders.detailKliceRuka.src}
-        alt={placeholders.detailKliceRuka.alt}
-        ratio="landscape"
-        width={560}
-      />
+      <div class="lg:col-span-6">
+        <Photo src={placeholders.detailKliceRuka.src} alt={placeholders.detailKliceRuka.alt} ratio="landscape" width={620} />
+      </div>
     </div>
   </section>
 </Base>

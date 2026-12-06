@@ -2,12 +2,8 @@
 
 /* Písma jsou součástí webu, nenačítají se z cizích serverů. */
 @import "@fontsource-variable/montserrat/wght.css";
-@import "@fontsource/montserrat-alternates/latin-600.css";
-@import "@fontsource/montserrat-alternates/latin-ext-600.css";
-@import "@fontsource/montserrat-alternates/latin-700.css";
-@import "@fontsource/montserrat-alternates/latin-ext-700.css";
-@import "@fontsource/montserrat-alternates/latin-800.css";
-@import "@fontsource/montserrat-alternates/latin-ext-800.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
 
 /* Barvy a písma značky. Tailwind 4 je bere odsud, ne z tailwind.config.mjs. */
 @theme {
@@ -23,6 +19,18 @@
   --color-brand-800: #665a31;
   --color-brand-900: #574d2c;
 
+  /* Petrolejová, doplněk značky: tmavé plochy a odkazy */
+  --color-petrol-50: #eef5f5;
+  --color-petrol-100: #d7e6e7;
+  --color-petrol-500: #1f6f7a;
+  --color-petrol-700: #14505a;
+  --color-petrol-900: #0c343c;
+
+  /* Teplý papírový podklad */
+  --color-paper: #faf7f0;
+  --color-paper-dark: #f2ecdf;
+  --color-line: #e2d9c6;
+
   /* Doplňková tmavomodrá */
   --color-ink-50: #f4f6f9;
   --color-ink-100: #e6ebf2;
@@ -31,16 +39,30 @@
   --color-ink-900: #0f172a;
 
   --font-sans: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Montserrat Alternates", "Montserrat Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Fraunces, Georgia, "Times New Roman", serif;
 }
 
 @layer base {
   html {
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
-  h1, h2, h3 {
+  body {
+    background-color: var(--color-paper);
+    /* Nakloněný rámeček fotky nesmí na mobilu roztáhnout stránku do šířky. */
+    overflow-x: clip;
+  }
+  /* Nadpisy patkovým písmem, lehčí řez. Menší nadpisy (h3) zůstávají bezpatkové. */
+  h1, h2 {
     font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
   :focus-visible {
     outline: 2px solid var(--color-brand-700);
@@ -52,25 +74,37 @@
   .container-page {
     @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
   }
-  /* Zlaté tlačítko s tmavým textem: bílý text na zlaté by byl špatně čitelný. */
+  /* Tlačítka: rovné tvary s malým zaoblením. Zlatá s tmavým textem kvůli čitelnosti. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-4 font-semibold text-ink-900 shadow-lg shadow-brand-500/25 transition hover:bg-brand-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brand-500 px-7 py-4 font-semibold text-ink-900 transition hover:bg-brand-400;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-4 font-semibold text-ink-900 transition hover:border-brand-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink-900/25 bg-transparent px-7 py-4 font-semibold text-ink-900 transition hover:border-ink-900;
+  }
+  /* Textový odkaz se šipkou, pro vedlejší výzvy. */
+  .link-arrow {
+    @apply inline-flex items-center gap-2 border-b border-brand-500 pb-1 font-semibold text-ink-900 transition hover:border-ink-900;
   }
   .eyebrow {
-    @apply mb-3 text-xs font-semibold uppercase tracking-widest text-brand-700;
+    @apply mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-800 before:h-px before:w-8 before:bg-brand-500;
   }
   .section-title {
-    @apply text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl;
+    @apply text-3xl text-ink-900 md:text-[2.75rem] md:leading-[1.1];
+  }
+  /* Rámeček z monogramu: nakloněný čtverec za fotkou. */
+  .tilt-frame {
+    @apply relative;
+  }
+  .tilt-frame::before {
+    content: "";
+    @apply absolute -inset-3 -z-10 rotate-[-4deg] border border-brand-500 md:-inset-5;
   }
 }
 
 /* Dlouhé právní a blogové texty. */
 @layer components {
   .legal h2 {
-    @apply mt-10 mb-4 text-2xl font-extrabold tracking-tight text-ink-900;
+    @apply mt-10 mb-4 text-2xl text-ink-900;
   }
   .legal h3 {
     @apply mt-6 mb-2 font-sans text-lg font-bold text-ink-900;
