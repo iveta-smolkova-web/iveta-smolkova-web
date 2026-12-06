@@ -9,6 +9,7 @@ import { placeholders } from '../assets/placeholder';
 import { closedLabel, getOfferListings, getSoldListings } from '../lib/db';
 import ListingCard from '../components/ListingCard.astro';
 import TestNotice from '../components/TestNotice.astro';
+import { faqs, refs, services, steps } from '../lib/content';
 
 // Skutečné prodané nemovitosti: jedna do úvodu, pět do mozaiky.
 const sold = getSoldListings().filter((l) => l.photos.length > 0);
@@ -36,46 +37,6 @@ const pains = [
   },
 ] as const;
 
-// Osm služeb z původního webu, texty zkrácené a bez slibů, které nejdou doložit.
-const services = [
-  { icon: 'house', title: 'Kompletní realitní servis', text: 'Postarám se o celý prodej nebo pronájem. Vy do něj dáte minimum času.' },
-  { icon: 'messages-square', title: 'Konzultace vaší situace', text: 'Probereme, co potřebujete, a navrhnu postup, který vám bude sedět.' },
-  { icon: 'hand-coins', title: 'Finanční poradenství', text: 'Doporučím finanční poradce, se kterými mám dobrou zkušenost.' },
-  { icon: 'tag', title: 'Nastavení prodeje', text: 'Cenu a strategii stavím na datech z trhu, ne na odhadu od oka.' },
-  { icon: 'sofa', title: 'Homestaging', text: 'Připravím nemovitost tak, aby se kupcům líbila na první pohled.' },
-  { icon: 'camera', title: 'Profesionální fotografie', text: 'Fotky, které ukážou to nejlepší z každé místnosti.' },
-  { icon: 'video', title: 'Videoprezentace', text: 'Video, díky kterému si zájemce byt projde ještě před prohlídkou.' },
-  { icon: 'scale', title: 'Právní podpora', text: 'Smlouvy, úschova kupní ceny i katastr pod dohledem právníků.' },
-] as const;
-
-const steps = [
-  { n: '01', icon: 'message-circle', title: 'Ozvěte se mi', text: 'Zavolejte nebo napište. Žádné fotky ani dokumenty zatím nepotřebujete.' },
-  { n: '02', icon: 'search-check', title: 'Probereme, co dává smysl', text: 'Podívám se na nemovitost a řeknu vám, za kolik a jak ji prodat. Zdarma a nezávazně.' },
-  { n: '03', icon: 'key-round', title: 'Prodáme za nejlepší cenu', text: 'Marketing, prohlídky, právní servis a převod. Vy jen podepisujete.' },
-] as const;
-
-// Skutečné reference převzaté ze stránky Reference na původním webu, krácené jen vypuštěním vět.
-const refs = [
-  {
-    quote:
-      'Spolupráci hodnotíme z naší strany velice kladně, příjemné jednání a hlavně jednání na rovinu, přivedla mnoho potencionálních zájemců, nic nenutila, jednání bylo vždy rychlé, vstřícné a velmi ochotné.',
-    name: 'Iva a Jakub',
-    location: 'prodej bytu',
-  },
-  {
-    quote:
-      'Pozitivní přístup, milé vystupování, ochota při prodeji mého bytu v Litovli byla velmi příjemnou zkušeností s paní Smolkovou. Vše proběhlo v pořádku a mohu jen doporučit.',
-    name: 'Dagmar',
-    location: 'prodej bytu, Litovel',
-  },
-  {
-    quote:
-      'Byt byl prodán asi za měsíc za cenu, která dokonce předčila moje očekávání. Při prodeji druhého bytu v Olomouci – Lazcích už jsem se rovnou obrátil na tuto makléřku.',
-    name: 'Zdeněk',
-    location: 'prodej dvou bytů, Olomouc',
-  },
-];
-
 const promises = [
   'Osobní vedení od A do Z, žádný koordinátor',
   'Tržně ověřené ocenění, ne hádání',
@@ -83,52 +44,6 @@ const promises = [
   'Kompletní právní servis (advokátní úschova, katastr)',
 ];
 
-const faqs = [
-  {
-    q: 'Kolik stojí vaše služby a jaká je provize?',
-    a: 'Provize je standardní v oboru a vždy se domlouvá předem písemně, bez skrytých poplatků. Cílem je, aby výsledek po mé práci byl pro vás jednoznačně lepší, než kdybyste prodávali sami.',
-  },
-  {
-    q: 'Kdo platí provizi, prodávající, nebo kupující?',
-    a: 'Provizi hradí strana, se kterou mám podepsanou zprostředkovatelskou smlouvu, nejčastěji prodávající. Kdo co platí, víte předem a černé na bílém, žádné překvapení u podpisu.',
-  },
-  {
-    q: 'Jak dlouho trvá prodej nemovitosti?',
-    a: 'Záleží na nemovitosti, lokalitě a nastavené ceně. Dobře připravený a správně oceněný byt se obvykle prodá v řádu týdnů. Reálný odhad vám řeknu po prohlídce.',
-  },
-  {
-    q: 'Co když se byt nepodaří prodat?',
-    a: 'Smlouvu uzavírám s jasnými výstupy a milníky. Pokud nemovitost v dohodnutém čase neprodáme, máte právo od smlouvy bez sankcí odstoupit.',
-  },
-  {
-    q: 'Jak stanovíte cenu nemovitosti?',
-    a: 'Cenu stavím na reálných datech z dané lokality a z aktuální poptávky, ne na přání. Tržní odhad ceny vám udělám nezávazně a zdarma ještě před tím, než se do prodeje pustíme.',
-  },
-  {
-    q: 'Co potřebuju k prodeji zděděného bytu?',
-    a: 'Hlavní je mít pravomocně skončené dědické řízení a být zapsaný jako vlastník v katastru. Pak stačí výpis z katastru, nabývací titul (usnesení o dědictví) a doklad totožnosti. Pokud je dědiců víc, provedu vás i dohodou mezi spoluvlastníky. Zbytek papírů zařídím za vás.',
-  },
-  {
-    q: 'Jde prodat nemovitost, kterou vlastní víc lidí?',
-    a: 'Ano. K prodeji celé nemovitosti je potřeba souhlas všech spoluvlastníků. Pomůžu s komunikací mezi nimi i s rozdělením výtěžku podle podílů, aby to bylo férové a bez sporů.',
-  },
-  {
-    q: 'Jaký je rozdíl mezi vámi a velkou realitní kanceláří?',
-    a: 'Nejsem franšíza ani algoritmus. Prodej vedu osobně, znáte mě jménem a máte na mě přímé číslo. Nedostanete koordinátora z call centra, jednáte pořád se mnou.',
-  },
-  {
-    q: 'Zařídíte i smlouvy a převod v katastru?',
-    a: 'Ano, kompletně. Rezervační i kupní smlouva, advokátní úschova, návrh na vklad do katastru i předání nemovitosti. Vy jen podepisujete na předem domluvených schůzkách.',
-  },
-  {
-    q: 'Jak je ošetřené, že o peníze nepřijdu?',
-    a: 'Kupní cena jde přes advokátní nebo notářskou úschovu a prodávajícímu se uvolní až po zápisu nového vlastníka do katastru. Ani jedna strana tak neriskuje.',
-  },
-  {
-    q: 'V jakých lokalitách působíte?',
-    a: 'Především Olomouc a okolí, běžně ale vedu obchody i v Brně a Zlíně. Když si nejste jistí, jestli k vám dojedu, zavolejte. Většinou to jde vyřešit.',
-  },
-];
 const offer = getOfferListings().slice(0, 3);
 ---
 
