@@ -9,6 +9,8 @@ export const site = {
   seat: 'V Lukách 795/29, 783 35 Horka nad Moravou',
   phone: '+420 777 879 317',
   phoneHref: 'tel:+420777879317',
+  // WhatsApp na stejném čísle jako telefon.
+  whatsappHref: 'https://wa.me/420777879317',
   email: 'Iveta.Smolkova@email.cz',
   address: {
     street: 'Trnkova 539/36',
@@ -25,6 +27,11 @@ export const site = {
   srealityUrl:
     'https://www.sreality.cz/adresar/iveta-smolkova-reality-proradost-olomouc-nove-sady/38508',
 } as const;
+
+/** Odkaz, který otevře WhatsApp s předepsanou zprávou. */
+export function whatsappLink(text: string): string {
+  return `${site.whatsappHref}?text=${encodeURIComponent(text)}`;
+}
 
 // Veřejný klíč widgetu Cloudflare Turnstile „iveta-smolkova-web“ (platí pro ivetasmolkova.cz
 // a honza-keller.workers.dev). Tajný klíč je ve Workeru jako secret TURNSTILE_SECRET.

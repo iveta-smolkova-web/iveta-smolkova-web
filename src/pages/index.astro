@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, mainCta } from '../lib/site';
+import { site, mainCta, whatsappLink } from '../lib/site';
 import { faqJsonLd } from '../lib/seo';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Cutout from '../components/Cutout.astro';
 import ivetaVyrez from '../assets/photos/iveta-kreslo-vyrez.webp';
 import { placeholders } from '../assets/placeholder';
-import { closedLabel, getSoldListings } from '../lib/db';
+import { closedLabel, getOfferListings, getSoldListings } from '../lib/db';
+import ListingCard from '../components/ListingCard.astro';
+import TestNotice from '../components/TestNotice.astro';
 
 // Skutečné prodané nemovitosti: jedna do úvodu, pět do mozaiky.
 const sold = getSoldListings().filter((l) => l.photos.length > 0);
@@ -128,6 +130,7 @@ const faqs = [
     a: 'Především Olomouc a okolí, běžně ale vedu obchody i v Brně a Zlíně. Když si nejste jistí, jestli k vám dojedu, zavolejte. Většinou to jde vyřešit.',
   },
 ];
+const offer = getOfferListings().slice(0, 3);
 ---
 
 <Base title={title} description={description}>
@@ -145,9 +148,10 @@ const faqs = [
           Prodám vaši nemovitost na&nbsp;Olomoucku bez starostí a&nbsp;bez prohlídek na úkor vašich
           víkendů. Jsem {site.name} a&nbsp;celý prodej vedu osobně.
         </p>
-        <div class="mt-9 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center">
+        <div class="mt-9 flex flex-col gap-x-8 gap-y-5 whitespace-nowrap sm:flex-row sm:flex-wrap sm:items-center">
           <a href={mainCta.href} class="btn-primary">{mainCta.label} <Icon name="arrow-right" class="h-5 w-5" /></a>
           <a href={site.phoneHref} class="link-arrow self-start sm:self-auto"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
+          <a href={whatsappLink('Dobrý den, píšu z vašeho webu.')} target="_blank" rel="noopener" class="link-arrow self-start sm:self-auto"><Icon name="message-circle" class="h-4 w-4 text-brand-700" />WhatsApp</a>
         </div>
       </div>
       <div class="md:col-span-5 md:self-end">
@@ -174,6 +178,60 @@ const faqs = [
           </div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <!-- Z nabídky -->
+  {
+    offer.length > 0 && (
+      <section id="nabidka" class="pt-16 md:pt-24">
+        <div class="container-page">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="eyebrow">Nabídka</p>
+              <h2 class="section-title">Co právě nabízím</h2>
+            </div>
+            <a href="/nabidka" class="link-arrow">Celá nabídka <Icon name="arrow-right" class="h-4 w-4" /></a>
+          </div>
+          {offer.some((l) => l.isTest) && <div class="mt-8"><TestNotice /></div>}
+          <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {offer.map((listing) => <ListingCard listing={listing} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Pro kupující -->
+  <section id="hledam-bydleni" class="pt-16 md:pt-24">
+    <div class="container-page">
+      <div class="relative isolate overflow-hidden bg-petrol-900 px-7 py-12 text-white md:px-14 md:py-16">
+        <span class="absolute -right-16 -top-24 -z-10 h-80 w-80 rotate-[-12deg] border border-brand-500/60" aria-hidden="true"></span>
+        <span class="absolute -right-6 -top-10 -z-10 h-80 w-80 rotate-[8deg] bg-petrol-700/60" aria-hidden="true"></span>
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="eyebrow !text-brand-300">Pro kupující a nájemníky</p>
+            <h2 class="text-4xl leading-[1.05] md:text-5xl">
+              Hledáte bydlení? <em class="text-brand-300">Řekněte mi, jaké.</em>
+            </h2>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100">
+              Napište mi, kde chcete bydlet, jak velké to má být a s jakou částkou počítáte.
+              Když budu mít nemovitost, která tomu odpovídá, ozvu se vám.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4 lg:col-span-5 lg:items-end">
+            <a
+              href={whatsappLink('Dobrý den, hledám bydlení. Lokalita: … Dispozice: … Rozpočet: …')}
+              target="_blank"
+              rel="noopener"
+              class="btn-primary"
+            >
+              <Icon name="message-circle" class="h-5 w-5" /> Napsat na WhatsApp
+            </a>
+            <a href="/kontakt" class="link-arrow self-start !text-white lg:self-end">Raději přes formulář <Icon name="arrow-right" class="h-4 w-4" /></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -205,6 +263,28 @@ const faqs = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- Ocenění nemovitosti -->
+  <section id="oceneni" class="bg-brand-500">
+    <div class="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink-900">Zdarma a nezávazně</p>
+        <h2 class="mt-4 text-4xl leading-[1.02] text-ink-900 md:text-6xl">Kolik dnes stojí vaše nemovitost?</h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-900 md:text-xl">
+          Přijedu se podívat, porovnám ji s tím, co se v okolí skutečně prodalo, a řeknu vám cenu,
+          za kterou má smysl ji nabídnout. Nic tím nepodepisujete.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4 lg:col-span-4 lg:items-end">
+        <a href={mainCta.href} class="inline-flex items-center justify-center gap-2 rounded-sm bg-ink-900 px-7 py-4 font-semibold text-white transition hover:bg-petrol-900">
+          {mainCta.label} <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+        <a href={site.phoneHref} class="inline-flex items-center gap-2 self-start border-b border-ink-900 pb-1 font-semibold text-ink-900 lg:self-end">
+          <Icon name="phone" class="h-4 w-4" />{site.phone}
+        </a>
+      </div>
     </div>
   </section>
 

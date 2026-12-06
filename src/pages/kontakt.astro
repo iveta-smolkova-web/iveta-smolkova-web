@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../lib/site';
+import { site, whatsappLink } from '../lib/site';
 import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Cutout from '../components/Cutout.astro';
@@ -24,14 +24,28 @@ const description =
   </section>
 
   <section class="pb-16 md:pb-24">
-    <div class="container-page grid gap-6 md:grid-cols-3">
+    <div class="container-page grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
       <a href={site.phoneHref} class="group rounded-md border border-line bg-white p-8 shadow-sm transition hover:shadow-lg">
         <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-brand-50 text-brand-700">
           <Icon name="phone" />
         </div>
         <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-700">Telefon</h2>
-        <p class="mt-3 text-2xl font-bold text-ink-900 group-hover:text-brand-700">{site.phone}</p>
+        <p class="mt-3 whitespace-nowrap text-xl font-bold text-ink-900 group-hover:text-brand-700">{site.phone}</p>
         <p class="mt-3 text-slate-600">Když to nezvednu, zavolám zpátky.</p>
+      </a>
+
+      <a
+        href={whatsappLink('Dobrý den, píšu z vašeho webu.')}
+        target="_blank"
+        rel="noopener"
+        class="group rounded-md border border-line bg-white p-8 shadow-sm transition hover:shadow-lg"
+      >
+        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-brand-50 text-brand-700">
+          <Icon name="message-circle" />
+        </div>
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-700">WhatsApp</h2>
+        <p class="mt-3 text-xl font-bold text-ink-900 group-hover:text-brand-700">Napište mi</p>
+        <p class="mt-3 text-slate-600">Hodí se, když zrovna nemůžete volat.</p>
       </a>
 
       <a href={`mailto:${site.email}`} class="group rounded-md border border-line bg-white p-8 shadow-sm transition hover:shadow-lg">
