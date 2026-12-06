@@ -81,7 +81,7 @@ Texty z něj lze převzít, kód ne.
 ## Nabídka
 
 - Stránky berou inzeráty jen přes `src/lib/db.ts`. Tvar odpovídá tabulkám `listings` a `listing_photos`.
-- Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `nabidka.json` (skutečná nabídka opsaná ručně z uložených stránek reality-proradost.cz, id je číslo zakázky, zatím bez fotek a většinou bez popisu). Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
+- Zatím jsou zdrojem dva soubory v `src/data/`: `prodane-nemovitosti.json` (skutečné prodané nemovitosti a jejich fotky z původního webu, id od 101) a `nabidka.json` (skutečná nabídka opsaná ručně z uložených stránek reality-proradost.cz, id je číslo zakázky, fotky jsou malé náhledy 600 × 450 v `src/assets/photos/nabidka/`, popis má zatím jen pozemek v Kuníně). Fotky s vodoznakem AI VIZUALIZACE mají v popisku slovo vizualizace. Do D1 se nahrají přes `npm run seed:local` / `npm run seed:remote`.
 - Zkušební inzeráty mají na webu štítek „Ukázka“ a upozornění (`TestNotice.astro`). Popisy a ceny jsou vymyšlené, fotky si půjčují z prodaných nemovitostí.
 - U prodaných nemovitostí uvádět jen to, co je doložené (typ, dispozice, ulice, město). Nic nedomýšlet.
 - Fotky nemovitostí jsou v `src/assets/photos/prodano/`. Na web jen vlastní fotky Ivety, žádné fotobanky. Obrázky z generátorů jen jako zástupné, viz níže.

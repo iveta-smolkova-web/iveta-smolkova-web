@@ -2,7 +2,7 @@
 //
 // Dočasně jsou zdrojem dva soubory (stejná data se do D1 nahrají přes `npm run seed:local` / `seed:remote`):
 // - src/data/prodane-nemovitosti.json – skutečné prodané nemovitosti převzaté z původního webu,
-// - src/data/nabidka.json – skutečná nabídka, ručně opsaná z uložených stránek reality-proradost.cz (zatím bez fotek).
+// - src/data/nabidka.json – skutečná nabídka, ručně opsaná z uložených stránek reality-proradost.cz s fotkami z výpisu (600 × 450).
 // Až poběží import (krok 6), bude se tady číst z D1 a tenhle soubor zůstane jediným místem,
 // odkud stránky inzeráty berou.
 import type { ImageMetadata } from 'astro';
@@ -43,7 +43,7 @@ export interface Listing {
   isTest: boolean;
 }
 
-const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/prodano/*.jpg', {
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/{prodano,nabidka}/*.jpg', {
   eager: true,
 });
 

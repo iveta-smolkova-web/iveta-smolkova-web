@@ -28,7 +28,32 @@
   "first_seen_at": "2026-12-06T09:05:00Z",
   "updated_at": "2026-12-06T09:05:00Z",
   "sold_at": null,
-  "photos": []
+  "photos": [
+   {
+    "file": "nabidka/31960-ai-1.jpg",
+    "alt": "AI vizualizace 1 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   },
+   {
+    "file": "nabidka/31960-ai-2.jpg",
+    "alt": "AI vizualizace 2 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   },
+   {
+    "file": "nabidka/31960-ai-3.jpg",
+    "alt": "AI vizualizace 3 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   },
+   {
+    "file": "nabidka/31960-4.jpg",
+    "alt": "AI vizualizace 4 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   },
+   {
+    "file": "nabidka/31960-5.jpg",
+    "alt": "Fotka 5 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   },
+   {
+    "file": "nabidka/31960-6.jpg",
+    "alt": "Fotka 6 – Pronájem bytu 2+1 s lodžií, Olomouc-Povel"
+   }
+  ]
  },
  {
   "id": 31845,
@@ -59,7 +84,32 @@
   "first_seen_at": "2026-12-06T09:04:00Z",
   "updated_at": "2026-12-06T09:04:00Z",
   "sold_at": null,
-  "photos": []
+  "photos": [
+   {
+    "file": "nabidka/31845-1.jpg",
+    "alt": "Fotka 1 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   },
+   {
+    "file": "nabidka/31845-2.jpg",
+    "alt": "Fotka 2 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   },
+   {
+    "file": "nabidka/31845-3.jpg",
+    "alt": "Fotka 3 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   },
+   {
+    "file": "nabidka/31845-4.jpg",
+    "alt": "Fotka 4 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   },
+   {
+    "file": "nabidka/31845-5.jpg",
+    "alt": "Fotka 5 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   },
+   {
+    "file": "nabidka/31845-6.jpg",
+    "alt": "Fotka 6 – Pronájem bytu 2+1 v Přerově, ulice Dvořákova"
+   }
+  ]
  },
  {
   "id": 31788,
@@ -90,7 +140,32 @@
   "first_seen_at": "2026-12-06T09:03:00Z",
   "updated_at": "2026-12-06T09:03:00Z",
   "sold_at": null,
-  "photos": []
+  "photos": [
+   {
+    "file": "nabidka/31788-1.jpg",
+    "alt": "Fotka 1 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   },
+   {
+    "file": "nabidka/31788-2.jpg",
+    "alt": "Fotka 2 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   },
+   {
+    "file": "nabidka/31788-3.jpg",
+    "alt": "Fotka 3 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   },
+   {
+    "file": "nabidka/31788-4.jpg",
+    "alt": "Fotka 4 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   },
+   {
+    "file": "nabidka/31788-5.jpg",
+    "alt": "Fotka 5 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   },
+   {
+    "file": "nabidka/31788-6.jpg",
+    "alt": "Fotka 6 – Pronájem krásného bytu 2+kk s prostornou lodžií – Prostějov, ulice Raisova"
+   }
+  ]
  },
  {
   "id": 31498,
@@ -121,7 +196,32 @@
   "first_seen_at": "2026-12-06T09:02:00Z",
   "updated_at": "2026-12-06T09:02:00Z",
   "sold_at": null,
-  "photos": []
+  "photos": [
+   {
+    "file": "nabidka/31498-1.jpg",
+    "alt": "Fotka 1 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   },
+   {
+    "file": "nabidka/31498-2.jpg",
+    "alt": "Fotka 2 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   },
+   {
+    "file": "nabidka/31498-3.jpg",
+    "alt": "Fotka 3 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   },
+   {
+    "file": "nabidka/31498-4.jpg",
+    "alt": "Fotka 4 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   },
+   {
+    "file": "nabidka/31498-5.jpg",
+    "alt": "Fotka 5 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   },
+   {
+    "file": "nabidka/31498-6.jpg",
+    "alt": "Fotka 6 – Atraktivní pronájem moderních kanceláří/ bytu 2+kk se zahradou a dvěma terasami – Olomouc"
+   }
+  ]
  },
  {
   "id": 30701,
@@ -156,6 +256,19 @@
   "first_seen_at": "2026-12-06T09:01:00Z",
   "updated_at": "2026-12-06T09:01:00Z",
   "sold_at": null,
-  "photos": []
+  "photos": [
+   {
+    "file": "nabidka/30701-ai-1.jpg",
+    "alt": "AI vizualizace 1 – Prodej stavebního pozemku v Kuníně, okres Nový Jičín"
+   },
+   {
+    "file": "nabidka/30701-2.jpg",
+    "alt": "AI vizualizace 2 – Prodej stavebního pozemku v Kuníně, okres Nový Jičín"
+   },
+   {
+    "file": "nabidka/30701-3.jpg",
+    "alt": "AI vizualizace 3 – Prodej stavebního pozemku v Kuníně, okres Nový Jičín"
+   }
+  ]
  }
 ]
