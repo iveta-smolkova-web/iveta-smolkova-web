@@ -43,7 +43,8 @@ Texty z něj lze převzít, kód ne.
 ## Před přepnutím na ostrou doménu
 
 - Odstranit `noindex` z `src/layouts/Base.astro`.
-- Ověřit s Ivetou čísla a reference na úvodu (12 let, prodej do 30 dní, tři citace klientů). Jsou převzaté ze starého webu.
+- Ověřit s Ivetou tvrzení „prodej do 30 dní“ na úvodu. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
+- Doplnit do patičky sídlo podnikatelky, až ho Iveta potvrdí.
 
 ## Dočasná řešení
 

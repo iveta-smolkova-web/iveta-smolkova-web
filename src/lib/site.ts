@@ -3,6 +3,8 @@ export const site = {
   name: 'Mgr. Iveta Smolková',
   role: 'Realitní makléřka',
   partner: 'REALITY PRORADOST s.r.o.',
+  // Ověřeno v ARES: fyzická osoba podnikající, zapsaná v živnostenském rejstříku od 17. 6. 2014.
+  ico: '03113884',
   phone: '+420 777 879 317',
   phoneHref: 'tel:+420777879317',
   email: 'Iveta.Smolkova@email.cz',
