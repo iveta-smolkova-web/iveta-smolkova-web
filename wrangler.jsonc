@@ -10,6 +10,8 @@
     "not_found_handling": "404-page",
     // Worker se spouští jen pro API, vše ostatní jde rovnou ze statických souborů.
     "run_worker_first": ["/api/*"]
-  }
+  },
+  // Náhledy větví a pull requestů (wrangler preview) tento blok vyžadují, i když je prázdný.
+  "previews": {}
   // Vazby na D1 a R2 a cron přibudou v krocích 3 a 6, až budou zdroje založené.
 }
