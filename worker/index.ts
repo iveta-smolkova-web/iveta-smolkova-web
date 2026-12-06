@@ -1,3 +1,4 @@
+import { runAnalytics } from './analytics';
 import { handleChat } from './api/chat';
 import { handleLead } from './api/lead';
 
@@ -19,6 +20,12 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   /** Model asistentky (vars ve wrangler.jsonc). */
   CHAT_MODEL?: string;
+  /** Secret: JSON klíč servisního účtu Google pro noční stahování čísel (worker/analytics). */
+  GOOGLE_SERVICE_ACCOUNT?: string;
+  /** Číslo služby (property) v Google Analytics 4. Vars nebo secret. */
+  GA4_PROPERTY_ID?: string;
+  /** Web v Search Console, například sc-domain:ivetasmolkova.cz. Vars nebo secret. */
+  GSC_SITE_URL?: string;
 }
 
 export default {
@@ -33,5 +40,10 @@ export default {
     }
 
     return env.ASSETS.fetch(request);
+  },
+
+  // Cron: noční stažení čísel z Google Analytics a Search Console do metrics_daily.
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runAnalytics(env));
   },
 } satisfies ExportedHandler<Env>;

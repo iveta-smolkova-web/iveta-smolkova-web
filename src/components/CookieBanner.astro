@@ -1,0 +1,119 @@
+---
+// Cookie lišta. Vykreslí se jen tehdy, když je v site.ts nastavený aspoň jeden měřicí nástroj.
+// Odmítnout jde stejně snadno jako povolit. Bez souhlasu se nenačte žádný měřicí kód.
+// Znovu ji otevře každý prvek s atributem data-cookie-settings (odkaz v patičce, tlačítko na /cookies).
+import { tracking } from '../lib/site';
+
+const enabled = Object.values(tracking).some(Boolean);
+const hasAnalytics = Boolean(tracking.ga4);
+const hasMarketing = Boolean(tracking.sklikRetargeting || tracking.sklikConversion || tracking.metaPixel);
+---
+
+{
+  enabled && (
+    <section
+      id="cookie-banner"
+      hidden
+      aria-labelledby="cookie-title"
+      class="fixed inset-x-3 bottom-3 z-[60] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-2xl shadow-ink-900/25 md:inset-x-auto md:bottom-6 md:left-6 md:w-[26rem] md:p-6 print:hidden"
+    >
+      <h2 id="cookie-title" class="font-sans text-lg font-bold text-ink-900">Můžu si počítat návštěvy?</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Web funguje i bez cookies. S vaším souhlasem zjistím, které stránky lidem pomáhají a která reklama
+        má smysl. Volbu můžete kdykoli změnit v patičce. Podrobnosti jsou na stránce{' '}
+        <a href="/cookies" class="font-medium text-ink-900 underline">Cookies</a>.
+      </p>
+
+      <form id="cookie-detail" hidden class="mt-4 space-y-3 border-t border-line pt-4 text-sm">
+        <label class="flex items-start gap-3 text-slate-500">
+          <input type="checkbox" checked disabled class="mt-0.5 h-4 w-4" />
+          <span><span class="font-semibold text-ink-900">Nezbytné</span><br />Uložení této volby a ochrana formulářů. Bez nich web nejde provozovat.</span>
+        </label>
+        {hasAnalytics && (
+          <label class="flex cursor-pointer items-start gap-3 text-slate-600">
+            <input type="checkbox" name="analytics" class="mt-0.5 h-4 w-4 accent-petrol-900" />
+            <span><span class="font-semibold text-ink-900">Statistika</span><br />Kolik lidí přišlo, odkud a co si přečetli. Google Analytics.</span>
+          </label>
+        )}
+        {hasMarketing && (
+          <label class="flex cursor-pointer items-start gap-3 text-slate-600">
+            <input type="checkbox" name="marketing" class="mt-0.5 h-4 w-4 accent-petrol-900" />
+            <span><span class="font-semibold text-ink-900">Reklama</span><br />Vyhodnocení reklamy a její zobrazení lidem, kteří web navštívili.</span>
+          </label>
+        )}
+      </form>
+
+      <div class="mt-5 grid grid-cols-2 gap-3">
+        <button type="button" data-cookie="all" class="rounded-full bg-petrol-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-petrol-700">
+          Povolit vše
+        </button>
+        <button type="button" data-cookie="none" class="rounded-full bg-petrol-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-petrol-700">
+          Jen nezbytné
+        </button>
+      </div>
+      <button type="button" data-cookie="detail" class="mt-3 w-full text-center text-sm font-semibold text-slate-600 underline hover:text-ink-900">
+        Vybrat podrobně
+      </button>
+      <button type="button" data-cookie="save" hidden class="mt-3 w-full rounded-full border-2 border-ink-900/20 px-4 py-2.5 text-sm font-bold text-ink-900 transition hover:border-ink-900">
+        Uložit výběr
+      </button>
+    </section>
+  )
+}
+
+<script>
+  import { applyConsent, readConsent, saveConsent, trackEvent, trackingEnabled } from '../lib/tracking';
+
+  const banner = document.getElementById('cookie-banner');
+  if (trackingEnabled && banner) {
+    const detail = banner.querySelector<HTMLFormElement>('#cookie-detail')!;
+    const detailButton = banner.querySelector<HTMLButtonElement>('[data-cookie="detail"]')!;
+    const saveButton = banner.querySelector<HTMLButtonElement>('[data-cookie="save"]')!;
+    const box = (name: string) => detail.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+
+    const showDetail = (on: boolean) => {
+      detail.hidden = !on;
+      saveButton.hidden = !on;
+      detailButton.hidden = on;
+    };
+
+    const open = (withDetail: boolean) => {
+      const current = readConsent();
+      if (box('analytics')) box('analytics')!.checked = Boolean(current?.analytics);
+      if (box('marketing')) box('marketing')!.checked = Boolean(current?.marketing);
+      showDetail(withDetail);
+      banner.hidden = false;
+    };
+
+    const choose = (analytics: boolean, marketing: boolean) => {
+      banner.hidden = true;
+      saveConsent({ analytics, marketing });
+    };
+
+    banner.addEventListener('click', (event) => {
+      const action = (event.target as HTMLElement).closest<HTMLElement>('[data-cookie]')?.dataset.cookie;
+      if (action === 'all') choose(true, true);
+      if (action === 'none') choose(false, false);
+      if (action === 'detail') showDetail(true);
+      if (action === 'save') choose(Boolean(box('analytics')?.checked), Boolean(box('marketing')?.checked));
+    });
+
+    // Odkaz v patičce a tlačítko na stránce Cookies otevřou lištu rovnou s podrobným výběrem.
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('[data-cookie-settings]')) {
+        event.preventDefault();
+        open(true);
+        return;
+      }
+      // Kliknutí na kontakt jako drobná událost do statistiky. Bez souhlasu se nic neodešle.
+      const href = target.closest('a')?.getAttribute('href') ?? '';
+      if (href.startsWith('tel:')) trackEvent('contact_click', { method: 'telefon' });
+      else if (href.startsWith('mailto:')) trackEvent('contact_click', { method: 'e-mail' });
+      else if (href.includes('wa.me/')) trackEvent('contact_click', { method: 'whatsapp' });
+    });
+
+    if (readConsent()) applyConsent();
+    else open(false);
+  }
+</script>

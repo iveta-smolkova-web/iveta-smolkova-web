@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { getPublicListings } from '../lib/db';
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = ['/', '/odhad-ceny', '/nabidka', '/prodano', '/caste-dotazy', '/kontakt', '/zasady-ochrany-osobnich-udaju'];
+  const paths = ['/', '/odhad-ceny', '/nabidka', '/prodano', '/caste-dotazy', '/kontakt', '/zasady-ochrany-osobnich-udaju', '/cookies'];
   // Zkušební inzeráty do mapy nepatří.
   for (const l of getPublicListings()) if (!l.isTest) paths.push(`/nabidka/${l.slug}`);
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n');

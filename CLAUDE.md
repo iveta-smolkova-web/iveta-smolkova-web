@@ -81,6 +81,20 @@ Texty z něj lze převzít, kód ne.
 - Rozhovor se drží v `sessionStorage` do zavření karty, ukládá se až po první zprávě. Je to nutné pro službu, o kterou si člověk sám řekl, ne měření.
 - Při změně toho, co asistentka zpracovává, upravit oddíl „AI asistentka“ v zásadách ochrany osobních údajů.
 
+## Měření a cookies
+
+- Identifikátory (GA4, Sklik retargeting a konverze, Meta Pixel) jsou v `tracking` v `src/lib/site.ts`. Prázdný identifikátor znamená, že se nástroj nenačte. Když jsou prázdné všechny, cookie lišta se neukáže.
+- Načítání a události řeší `src/lib/tracking.ts`. Měřicí kódy se vkládají jen odtud a jen po souhlasu, nikdy přímo do stránek ani přes Google Tag Manager.
+- Lišta je `src/components/CookieBanner.astro` (vkládá ji `Base.astro`). Odmítnutí musí být stejně snadné jako povolení. Volba je v `localStorage` pod klíčem `souhlas-cookies`. Znovu ji otevře prvek s atributem `data-cookie-settings` (patička, stránka `/cookies`). Odvolání smaže cookies měření a načte stránku znovu.
+- Konverze `generate_lead` se měří na `/dekujeme` (typ leadu jde v adrese jako `?typ=`) a po odeslání formuláře v asistentce. Drobné události: `contact_click` (telefon, e-mail, WhatsApp) a `chat_open`.
+- Stránka `/cookies` vypisuje jen nástroje, které jsou v `tracking` nastavené. Nový nástroj přidat do `tracking`, `tracking.ts`, lišty i na tuto stránku.
+- Noční stahování čísel je ve `worker/analytics/`, spouští ho cron ve `wrangler.jsonc` a zapisuje do `metrics_daily`. Potřebuje secret `GOOGLE_SERVICE_ACCOUNT` (JSON klíč servisního účtu s přístupem ke čtení v Google Analytics a Search Console) a hodnoty `GA4_PROPERTY_ID` a `GSC_SITE_URL`. Bez nich neudělá nic. Proti skutečnému Google API zatím neběželo, ověřené je jen s napodobenými odpověďmi. Čísla ze Skliku se nestahují.
+
+## Rozhodnutí zadavatele
+
+- Výši provize na webu neuvádět (6. 12. 2026).
+- Zásady ochrany osobních údajů prošly právní kontrolou (6. 12. 2026). Po ní se měnil jen oddíl „Cookies a měření“ a přibyla stránka `/cookies`.
+
 ## puls-crm
 
 - Po uložení do D1 zapíše Worker lead i do databáze `puls-crm` (vazba `CRM`, kód `worker/crm.ts`) a vyplní `crm_synced_at`. Když to selže, formulář projde a lead zůstane v D1 s prázdným `crm_synced_at`.
@@ -114,7 +128,7 @@ Texty z něj lze převzít, kód ne.
 - Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
 - Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
 - Odstranit zkušební inzeráty z D1 (řádky s id od 9001). Ze souborů už jsou pryč.
-- Zásady ochrany osobních údajů jsou návrh, musí projít právní kontrolou.
+- Doplnit měřicí identifikátory do `tracking` v `src/lib/site.ts` a přihlášení pro noční stahování čísel (viz Měření).
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
 
 ## Dočasná řešení
@@ -130,7 +144,7 @@ Texty z něj lze převzít, kód ne.
 5. Stránky nabídky nad ručně vloženými zkušebními inzeráty.
 6. Import ze zdroje, až bude jasné, co dá Proradost.
 7. Chatbot s odhadem jako ostrůvek, logika do Workeru. Hotovo jako komponenta Astro se skriptem, bez Reactu.
-8. Měření, cookie lišta, noční stahování čísel.
+8. Měření, cookie lišta, noční stahování čísel. Hotovo, čeká na identifikátory a přihlášení ke Google.
 9. Přesměrování starých adres a přepnutí domény.
 
 ## Vyhledávače a AI

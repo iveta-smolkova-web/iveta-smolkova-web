@@ -167,6 +167,8 @@ const field =
   interface ContactForm { reason: string; summary: string; listingId: number | null }
   interface Answer { reply: string; cards: Card[]; form: ContactForm | null; error?: string }
 
+  import { trackEvent, trackLead } from '../lib/tracking';
+
   const KEY = 'asistentka';
   const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -301,6 +303,7 @@ const field =
           });
           if (res.ok) {
             node.remove();
+            trackLead('chat');
             bubble('assistant', 'Děkuji, kontakt jsem Ivetě předala. Ozve se vám co nejdřív.');
             return;
           }
@@ -382,7 +385,10 @@ const field =
       opener.focus();
     };
 
-    opener.addEventListener('click', open);
+    opener.addEventListener('click', () => {
+      open();
+      trackEvent('chat_open');
+    });
     document.getElementById('chat-close')!.addEventListener('click', close);
     panel.addEventListener('keydown', (event) => event.key === 'Escape' && close());
     quick.addEventListener('click', (event) => {

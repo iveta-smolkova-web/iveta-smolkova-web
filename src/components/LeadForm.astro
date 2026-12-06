@@ -113,7 +113,7 @@ const field =
           body: JSON.stringify(data),
         });
         if (res.ok) {
-          location.href = '/dekujeme';
+          location.href = `/dekujeme?typ=${encodeURIComponent(String(data.type ?? 'kontakt'))}`;
           return;
         }
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
