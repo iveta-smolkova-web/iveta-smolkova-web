@@ -38,7 +38,7 @@ export const turnstileSiteKey = '0x4AAAAAAGh0ZkmpAek_8joy';
 // Načítání a události řeší src/lib/tracking.ts, vždy až po souhlasu návštěvníka.
 export const tracking = {
   /** Google Analytics 4, tvar G-XXXXXXXXXX. */
-  ga4: '',
+  ga4: 'G-F8JNV3ZNJM',
   /** Sklik retargeting, číslo z Nástroje > Retargeting. */
   sklikRetargeting: '',
   /** Sklik konverze, číslo konverzního kódu pro odeslaný formulář. */
