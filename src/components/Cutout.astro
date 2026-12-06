@@ -1,0 +1,36 @@
+---
+// Vyříznutá postava bez pozadí: stojí přímo na ploše stránky, za ní jen nakloněný
+// čtverec z monogramu. Spodní hrana výřezu má vždy sedět na lince nebo na konci sekce.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Největší šířka v px, ve které se postava zobrazí. */
+  width?: number;
+  /** Barva čtverce za postavou. */
+  tone?: 'petrol' | 'sand' | 'gold' | 'deep';
+  priority?: boolean;
+  class?: string;
+}
+
+const { src, alt, width = 480, tone = 'sand', priority = false, class: className = '' } = Astro.props;
+const height = Math.round((width * src.height) / src.width);
+---
+
+<div class:list={['cutout', `cutout-${tone}`, className]}>
+  <Image
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    widths={[Math.round(width / 2), width, Math.min(width * 2, src.width)]}
+    sizes={`(min-width: 768px) ${width}px, 90vw`}
+    format="webp"
+    quality={82}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    class="relative block h-auto w-full"
+  />
+</div>

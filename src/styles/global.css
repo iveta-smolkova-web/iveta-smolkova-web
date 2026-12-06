@@ -99,6 +99,38 @@
     content: "";
     @apply absolute -inset-3 -z-10 rotate-[-4deg] border border-brand-500 md:-inset-5;
   }
+
+  /* Vyříznutá postava: za ní plný nakloněný čtverec a zlatý obrys, dole ořez na lince. */
+  .cutout {
+    @apply relative isolate;
+    clip-path: inset(-40% -40% 0 -40%);
+  }
+  .cutout::before,
+  .cutout::after {
+    content: "";
+    @apply absolute -z-10;
+    inset: 20% 4% -8% 4%;
+  }
+  .cutout::before {
+    @apply rotate-[-4deg];
+    background: var(--cutout-fill);
+  }
+  .cutout::after {
+    @apply rotate-[3deg] border border-brand-500;
+    inset: 14% -1% -8% 9%;
+  }
+  .cutout-petrol {
+    --cutout-fill: var(--color-petrol-900);
+  }
+  .cutout-sand {
+    --cutout-fill: var(--color-paper-dark);
+  }
+  .cutout-gold {
+    --cutout-fill: var(--color-brand-100);
+  }
+  .cutout-deep {
+    --cutout-fill: var(--color-petrol-700);
+  }
 }
 
 /* Dlouhé právní a blogové texty. */

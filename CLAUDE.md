@@ -19,7 +19,8 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 
 - Schválený směr „Klid u kuchyňského stolu“: teplý papírový podklad (`paper`), nadpisy h1 a h2 patkovým písmem Fraunces, text Montserrat, tenké linky (`line`) místo karet, velké fotky, tmavé plochy petrolejové (`petrol-900`), zlatá jen na tlačítka, linky a zvýraznění.
 - Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
-- U hlavních portrétů rámeček z monogramu: třída `.tilt-frame`.
+- Lidé nejsou na webu jako vložená fotka v rámečku. Postava je vyříznutá (průhledné pozadí), stojí přímo na ploše stránky a spodní hranou sedí na lince nebo na konci sekce. Za ní je nakloněný čtverec z monogramu. Dělá to `src/components/Cutout.astro`.
+- Třída `.tilt-frame` zůstává pro obdélníkové fotky bez lidí.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
 - Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
 - Nic nevymýšlet: reference, čísla, loga ani ocenění bez podkladu.
@@ -34,7 +35,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `redirects/` – přesměrování starých adres z WordPressu.
 - `public/brand/` – logo, portrét, favicon.
 - `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
-- Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), originály do `src/assets/photos/`.
+- Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), vyříznuté postavy přes `src/components/Cutout.astro`. Originály do `src/assets/photos/`.
 - Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
 - Písma Montserrat a Fraunces jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
 
@@ -76,7 +77,7 @@ Texty z něj lze převzít, kód ne.
 ## Zástupné obrázky
 
 - `src/assets/placeholder/` – obrázky vygenerované v Higgsfieldu z modelu Ivetiny podoby, s jejím souhlasem. Jen pro návrhy a testovací adresu.
-- Stránky je berou jen přes `src/assets/placeholder/index.ts` (soubor, popis `alt`, případná vada) a zobrazují přes `Photo.astro`.
+- Stránky je berou jen přes `src/assets/placeholder/index.ts` (soubor, popis `alt`, případná vada) a zobrazují přes `Photo.astro`, výřezy (`vyrez/`) přes `Cutout.astro`.
 - Obrázky s polem `defect` (vložený nesmyslný text) se na webu nepoužívají.
 - Odkazy na úložiště Higgsfieldu na web nikdy nevkládat, vždy stáhnout do repozitáře.
 

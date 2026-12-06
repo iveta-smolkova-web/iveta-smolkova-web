@@ -14,6 +14,11 @@ import portretSako from './portret-sako.webp';
 import portretHalenka from './portret-halenka.webp';
 import detailKliceRuka from './detail-klice-ruka.webp';
 import detailKliceStul from './detail-klice-stul.webp';
+import vyrezHalenkaBila from './vyrez/halenka-bila.webp';
+import vyrezSako from './vyrez/sako.webp';
+import vyrezHalenkaCerna from './vyrez/halenka-cerna.webp';
+import vyrezKlice from './vyrez/klice.webp';
+import vyrezProhlidka from './vyrez/prohlidka.webp';
 
 export interface Placeholder {
   src: ImageMetadata;
@@ -51,4 +56,10 @@ export const placeholders = {
     alt: 'Klíče, model domku a smlouva na stole',
     defect: 'Na smlouvě je čitelný nesmyslný text.',
   },
+  // Postavy vyříznuté z obrázků výše (průhledné pozadí), pro komponentu Cutout.
+  vyrezHalenkaBila: { src: vyrezHalenkaBila, alt: 'Mgr. Iveta Smolková v bílé halence' },
+  vyrezSako: { src: vyrezSako, alt: 'Mgr. Iveta Smolková v modrém saku' },
+  vyrezHalenkaCerna: { src: vyrezHalenkaCerna, alt: 'Mgr. Iveta Smolková v černé halence' },
+  vyrezKlice: { src: vyrezKlice, alt: 'Mgr. Iveta Smolková podává klíče od bytu' },
+  vyrezProhlidka: { src: vyrezProhlidka, alt: 'Mgr. Iveta Smolková ukazuje na nabídku nemovitostí' },
 } satisfies Record<string, Placeholder>;

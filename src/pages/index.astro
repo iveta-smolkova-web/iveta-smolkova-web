@@ -4,7 +4,8 @@ import { site, mainCta } from '../lib/site';
 import { faqJsonLd } from '../lib/seo';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import portret from '../assets/photos/iveta-portret.jpg';
+import Cutout from '../components/Cutout.astro';
+import ivetaVyrez from '../assets/photos/iveta-kreslo-vyrez.webp';
 import { placeholders } from '../assets/placeholder';
 import { closedLabel, getSoldListings } from '../lib/db';
 
@@ -134,8 +135,8 @@ const faqs = [
 
   <!-- Úvod -->
   <section>
-    <div class="container-page grid items-center gap-14 pb-16 pt-10 md:grid-cols-12 md:pb-24 md:pt-16">
-      <div class="md:col-span-7">
+    <div class="container-page grid gap-x-14 gap-y-10 pt-10 md:grid-cols-12 md:pt-16">
+      <div class="md:col-span-7 md:self-center md:pb-20">
         <p class="eyebrow">Realitní makléřka · Olomouc</p>
         <h1 class="text-[2.75rem] leading-[1.02] text-ink-900 sm:text-6xl lg:text-7xl">
           Pomáhám lidem <em class="text-brand-700">s&nbsp;bydlením</em>
@@ -149,17 +150,15 @@ const faqs = [
           <a href={site.phoneHref} class="link-arrow self-start sm:self-auto"><Icon name="phone" class="h-4 w-4 text-brand-700" />{site.phone}</a>
         </div>
       </div>
-      <div class="md:col-span-5">
-        <div class="tilt-frame mx-auto max-w-sm md:max-w-none">
-          <Photo
-            src={placeholders.heroVyskaHalenka.src}
-            alt={placeholders.heroVyskaHalenka.alt}
-            ratio="portrait"
-            width={480}
-            focus="top"
-            priority
-          />
-        </div>
+      <div class="md:col-span-5 md:self-end">
+        <Cutout
+          src={placeholders.vyrezHalenkaBila.src}
+          alt={placeholders.vyrezHalenkaBila.alt}
+          width={500}
+          tone="petrol"
+          priority
+          class="mx-auto max-w-xs sm:max-w-sm md:max-w-none"
+        />
       </div>
     </div>
     <div class="container-page">
@@ -210,19 +209,18 @@ const faqs = [
   </section>
 
   <!-- Služby -->
-  <section id="sluzby" class="py-16 md:py-28">
-    <div class="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <div class="lg:sticky lg:top-28">
-          <Photo
-            src={placeholders.jednaniKuchyn.src}
-            alt={placeholders.jednaniKuchyn.alt}
-            ratio="portrait"
-            width={520}
-          />
-        </div>
+  <section id="sluzby" class="border-b border-line pt-16 md:pt-28">
+    <div class="container-page grid gap-x-16 gap-y-12 lg:grid-cols-12">
+      <div class="order-last lg:order-first lg:col-span-5 lg:self-end">
+        <Cutout
+          src={placeholders.vyrezSako.src}
+          alt={placeholders.vyrezSako.alt}
+          width={500}
+          tone="sand"
+          class="mx-auto max-w-xs sm:max-w-sm lg:max-w-none"
+        />
       </div>
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-7 lg:pb-28">
         <p class="eyebrow">Služby</p>
         <h2 class="section-title">Co všechno za vás zařídím</h2>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-700">
@@ -341,14 +339,12 @@ const faqs = [
   </section>
 
   <!-- O Ivetě -->
-  <section id="iveta" class="py-16 md:py-28">
-    <div class="container-page grid items-center gap-14 md:grid-cols-12 md:gap-16">
-      <div class="md:col-span-5">
-        <div class="tilt-frame mx-auto max-w-sm md:max-w-none">
-          <Photo src={portret} alt={site.name} ratio="portrait" width={460} focus="top" />
-        </div>
+  <section id="iveta" class="pt-16 md:pt-28">
+    <div class="container-page grid gap-x-16 gap-y-12 md:grid-cols-12">
+      <div class="order-last md:order-first md:col-span-5 md:self-end">
+        <Cutout src={ivetaVyrez} alt={site.name} width={440} tone="gold" class="mx-auto max-w-xs md:max-w-none" />
       </div>
-      <div class="md:col-span-7">
+      <div class="md:col-span-7 md:self-center md:pb-28">
         <p class="eyebrow">Vaše realitní makléřka</p>
         <h2 class="section-title">{site.name}</h2>
         <p class="mt-3 text-sm text-slate-600">
@@ -405,8 +401,8 @@ const faqs = [
 
   <!-- Závěrečná výzva -->
   <section class="bg-petrol-900 text-white">
-    <div class="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-6">
+    <div class="container-page grid gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-12">
+      <div class="lg:col-span-7 lg:self-center lg:pb-24">
         <h2 class="text-4xl leading-[1.05] md:text-6xl">Připraveni na první krok?</h2>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-petrol-100 md:text-xl">
           Ozvěte se a do 24 hodin se vám ozvu s konkrétním návrhem. Bez závazku.
@@ -416,8 +412,14 @@ const faqs = [
           <a href={site.phoneHref} class="link-arrow self-start !text-white sm:self-auto">{site.phone}</a>
         </div>
       </div>
-      <div class="lg:col-span-6">
-        <Photo src={placeholders.detailKliceRuka.src} alt={placeholders.detailKliceRuka.alt} ratio="landscape" width={620} />
+      <div class="lg:col-span-5 lg:self-end">
+        <Cutout
+          src={placeholders.vyrezKlice.src}
+          alt={placeholders.vyrezKlice.alt}
+          width={500}
+          tone="deep"
+          class="mx-auto max-w-xs sm:max-w-sm lg:max-w-none"
+        />
       </div>
     </div>
   </section>
