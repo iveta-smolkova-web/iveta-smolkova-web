@@ -13,6 +13,16 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 - Žádné tajné klíče v repozitáři, jen jako secrets ve Workeru.
 - Před odesláním čehokoli ven nebo smazáním dat se zeptat.
 
+## Design
+
+Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
+
+- Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
+- Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
+- Nic nevymýšlet: reference, čísla, loga ani ocenění bez podkladu.
+- Vzhled hodnotit jen podle snímku vykreslené stránky na počítači i mobilu, podle `docs/design/design-review-scorecard.md`.
+- Netvrdit, že je něco otestované nebo přístupné, pokud kontrola neproběhla.
+
 ## Jak je to poskládané
 
 - `src/` – stránky, layouty a komponenty Astro. Sestaví se do `dist/`.
