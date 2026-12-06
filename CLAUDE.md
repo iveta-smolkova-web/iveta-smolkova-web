@@ -86,7 +86,7 @@ Texty z něj lze převzít, kód ne.
 
 ## Měření a cookies
 
-- Identifikátory (GA4, Sklik retargeting a konverze, Meta Pixel) jsou v `tracking` v `src/lib/site.ts`. Prázdný identifikátor znamená, že se nástroj nenačte. Když jsou prázdné všechny, cookie lišta se neukáže.
+- GA4 je `G-F8JNV3ZNJM`, stejná vlastnost jako na starém webu (tam přes Tag Manager GTM-P2TNRZ9V), historie zůstává. Identifikátory (GA4, Sklik retargeting a konverze, Meta Pixel) jsou v `tracking` v `src/lib/site.ts`. Prázdný identifikátor znamená, že se nástroj nenačte. Když jsou prázdné všechny, cookie lišta se neukáže.
 - Načítání a události řeší `src/lib/tracking.ts`. Měřicí kódy se vkládají jen odtud a jen po souhlasu, nikdy přímo do stránek ani přes Google Tag Manager.
 - Lišta je `src/components/CookieBanner.astro` (vkládá ji `Base.astro`). Odmítnutí musí být stejně snadné jako povolení. Volba je v `localStorage` pod klíčem `souhlas-cookies`. Znovu ji otevře prvek s atributem `data-cookie-settings` (patička, stránka `/cookies`). Odvolání smaže cookies měření a načte stránku znovu.
 - Konverze `generate_lead` se měří na `/dekujeme` (typ leadu jde v adrese jako `?typ=`) a po odeslání formuláře v asistentce. Drobné události: `contact_click` (telefon, e-mail, WhatsApp) a `chat_open`.
