@@ -2,12 +2,12 @@
 //
 // Dočasně jsou zdrojem dva soubory (stejná data se do D1 nahrají přes `npm run seed:local` / `seed:remote`):
 // - src/data/prodane-nemovitosti.json – skutečné prodané nemovitosti převzaté z původního webu,
-// - src/data/zkusebni-inzeraty.json – zkušební inzeráty pro ladění nabídky.
+// - src/data/nabidka.json – skutečná nabídka, ručně opsaná z uložených stránek reality-proradost.cz s fotkami z výpisu (600 × 450).
 // Až poběží import (krok 6), bude se tady číst z D1 a tenhle soubor zůstane jediným místem,
 // odkud stránky inzeráty berou.
 import type { ImageMetadata } from 'astro';
 import soldRows from '../data/prodane-nemovitosti.json';
-import testRows from '../data/zkusebni-inzeraty.json';
+import offerRows from '../data/nabidka.json';
 
 export type ListingStatus = 'active' | 'reserved' | 'sold' | 'hidden';
 export type DealType = 'prodej' | 'pronajem';
@@ -43,7 +43,7 @@ export interface Listing {
   isTest: boolean;
 }
 
-const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/prodano/*.jpg', {
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/{prodano,nabidka}/*.jpg', {
   eager: true,
 });
 
@@ -78,7 +78,7 @@ interface Row {
   photos: { file: string; alt: string }[];
 }
 
-const rows: Row[] = [...soldRows, ...testRows];
+const rows: Row[] = [...soldRows, ...offerRows];
 
 const all: Listing[] = rows.map((row) => ({
   id: row.id,
