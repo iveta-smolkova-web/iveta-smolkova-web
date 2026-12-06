@@ -17,6 +17,9 @@ Leady se zapisují do D1 a do puls-crm. Pipedrive se nepoužívá.
 
 Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh stránky, implementace, kritika, kontrola před spuštěním) a v `docs/design/`.
 
+- Schválený směr „Klid u kuchyňského stolu“: teplý papírový podklad (`paper`), nadpisy h1 a h2 patkovým písmem Fraunces, text Montserrat, tenké linky (`line`) místo karet, velké fotky, tmavé plochy petrolejové (`petrol-900`), zlatá jen na tlačítka, linky a zvýraznění.
+- Tvary rovné s malým zaoblením (`rounded-sm`, `rounded-md`). Vedlejší výzvy jako `.link-arrow`, ne druhé tlačítko.
+- U hlavních portrétů rámeček z monogramu: třída `.tilt-frame`.
 - Nejdřív směr a stavba stránky, potom kód. Větší změnu vzhledu nechat schválit.
 - Žádný generický vzhled: opakované karty, mřížky ikon, všude zaoblené pilulky, stejná šablona sekce pod sebou.
 - Nic nevymýšlet: reference, čísla, loga ani ocenění bez podkladu.
@@ -33,7 +36,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `src/lib/site.ts` – telefon, e-mail, adresa, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
 - Fotky jdou vždy přes `src/components/Photo.astro` (jednotný ořez, WebP), originály do `src/assets/photos/`.
 - Piktogramy jen přes `src/components/Icon.astro` (sada Lucide). Žádné emoji místo ikon.
-- Písma Montserrat jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
+- Písma Montserrat a Fraunces jsou v balíčcích `@fontsource`, nenačítají se z cizích serverů.
 
 Původní web (Astro 5, Netlify, Pipedrive) je v historii větve `main` před touto kostrou.
 Texty z něj lze převzít, kód ne.
