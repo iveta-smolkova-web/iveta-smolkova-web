@@ -96,6 +96,7 @@ Texty z něj lze převzít, kód ne.
 ## Rozhodnutí zadavatele
 
 - Výši provize na webu neuvádět (6. 12. 2026).
+- Kroky pronájmu, stránka O mně a šest převzatých článků schváleny (6. 12. 2026).
 - Zásady ochrany osobních údajů prošly právní kontrolou (6. 12. 2026). Po ní se měnil jen oddíl „Cookies a měření“ a přibyla stránka `/cookies`.
 
 ## puls-crm
@@ -162,7 +163,7 @@ Texty z něj lze převzít, kód ne.
 ## Stránky služeb
 
 - `/prodej-nemovitosti`, `/pronajem-nemovitosti`, `/o-mne` a `/reference`. Texty kroků jsou v `saleSteps` a `rentSteps`, celé reference v `refsFull` v `src/lib/content.ts`.
-- Kroky pronájmu (`rentSteps`) a stránku O mně musí před spuštěním potvrdit Iveta. O mně obsahuje jen doložená fakta, vlastní příběh se doplní, až ho dodá.
+- Kroky pronájmu (`rentSteps`), stránka O mně a převzaté články jsou schválené (6. 12. 2026). O mně obsahuje jen doložená fakta, vlastní příběh se doplní, až ho Iveta dodá.
 - Závěrečná výzva na podstránkách je `src/components/CtaBand.astro` (bez postavy).
 - Hodnocení (Review) do strukturovaných dat nedávat, vlastní reference na vlastním webu vyhledávače neberou.
 
