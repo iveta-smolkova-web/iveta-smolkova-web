@@ -47,9 +47,9 @@ export const tracking = {
   metaPixel: '',
 };
 
-// Smí web do vyhledávačů a k robotům AI? Na testovací adrese ne.
-// Při přepnutí na ostrou doménu změnit na true: zmizí noindex a robots.txt pustí vyhledávače i roboty AI.
-export const indexable = false;
+// Smí web do vyhledávačů a k robotům AI? Od přepnutí na ostrou doménu ano.
+// Testovací adresu a náhledy drží mimo vyhledávače Worker (hlavička X-Robots-Tag a vlastní robots.txt).
+export const indexable = true;
 
 // Hlavní výzva webu vede na formulář ocenění.
 export const mainCta = {

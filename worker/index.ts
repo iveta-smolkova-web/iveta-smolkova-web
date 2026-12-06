@@ -28,9 +28,26 @@ export interface Env {
   GSC_SITE_URL?: string;
 }
 
+// Ostrá doména. Varianta s www se na ni přesměruje, ostatní adresy (testovací workers.dev, náhledy,
+// localhost) dál fungují, ale nesmí do vyhledávačů, aby nevznikl duplicitní web.
+const MAIN_HOST = 'ivetasmolkova.cz';
+
+function testOnly(response: Response): Response {
+  const res = new Response(response.body, response);
+  res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return res;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (url.hostname === `www.${MAIN_HOST}`) {
+      url.hostname = MAIN_HOST;
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
 
     if (pathname === '/api/lead') return handleLead(request, env, ctx);
     if (pathname === '/api/chat') return handleChat(request, env);
@@ -39,7 +56,16 @@ export default {
       return Response.json({ error: 'not_found' }, { status: 404 });
     }
 
-    return env.ASSETS.fetch(request);
+    if (url.hostname === MAIN_HOST) return env.ASSETS.fetch(request);
+
+    if (pathname === '/robots.txt') {
+      return testOnly(
+        new Response('# Testovací adresa, web je na https://ivetasmolkova.cz\nUser-agent: *\nDisallow: /\n', {
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        }),
+      );
+    }
+    return testOnly(await env.ASSETS.fetch(request));
   },
 
   // Cron: noční stažení čísel z Google Analytics a Search Console do metrics_daily.

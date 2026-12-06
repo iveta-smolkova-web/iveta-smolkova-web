@@ -127,7 +127,8 @@ Texty z něj lze převzít, kód ne.
 
 ## Před přepnutím na ostrou doménu
 
-- V `src/lib/site.ts` přepnout `indexable` na `true`: zmizí `noindex` a `robots.txt` pustí vyhledávače i roboty AI.
+- Postup přepnutí a návratu je v `docs/prepnuti-domeny.md`.
+- `indexable` v `src/lib/site.ts` je `true`. Testovací adresu a náhledy drží mimo vyhledávače Worker (`X-Robots-Tag` a vlastní robots.txt), www přesměruje na hlavní doménu. Proto Worker běží i pro stránky (`run_worker_first`), statické soubory jdou mimo něj.
 - V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI.
 - Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (ověření robots.txt a llms.txt, nástroje pro správce webu, kontrola odpovědí AI).
 - Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
