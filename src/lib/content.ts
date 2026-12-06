@@ -111,8 +111,7 @@ export const saleSteps = [
   { title: 'Předání', text: 'Nemovitost předám novému majiteli. Vy přijdete podepsat a převzít peníze.' },
 ] as const;
 
-// Pronájem krok za krokem pro stránku /pronajem-nemovitosti. Vychází z obecných služeb výše.
-// Před spuštěním musí Iveta potvrdit, že takhle pronájem opravdu vede.
+// Pronájem krok za krokem pro stránku /pronajem-nemovitosti. Schváleno 6. 12. 2026.
 export const rentSteps = [
   { title: 'Podívám se na byt', text: 'Přijedu, projdeme ho spolu a řeknu vám, za jaké nájemné má smysl ho nabídnout. Vycházím z toho, za kolik se v okolí skutečně pronajímá.' },
   { title: 'Připravím nabídku', text: 'Profesionální fotky a inzerát, ze kterého zájemce pozná, co ho čeká, ještě než přijde.' },
