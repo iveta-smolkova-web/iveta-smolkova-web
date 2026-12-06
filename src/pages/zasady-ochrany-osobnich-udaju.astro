@@ -1,0 +1,139 @@
+---
+// NÁVRH. Vychází ze zásad na původním webu (účinných od 17. 5. 2026) a doplňuje,
+// co se s novým webem mění. Před spuštěním musí projít právní kontrolou.
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+
+const title = `Zásady ochrany osobních údajů | ${site.name}`;
+const description = 'Jak nakládám s osobními údaji, které mi svěříte přes web nebo při spolupráci.';
+const updated = '6. prosince 2026';
+---
+
+<Base title={title} description={description}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+    <p class="eyebrow">Právní informace</p>
+    <h1 class="text-4xl font-extrabold tracking-tight text-ink-900 md:text-5xl">Zásady ochrany osobních údajů</h1>
+    <p class="mt-4 text-sm text-slate-500">Poslední úprava: {updated}</p>
+
+    <div class="legal mt-10">
+      <h2>Kdo vaše údaje spravuje</h2>
+      <p>
+        Správcem osobních údajů je {site.name}, IČO {site.ico}, se sídlem {site.seat}, podnikatelka
+        zapsaná v živnostenském rejstříku. Realitní služby poskytuji jako smluvní partner společnosti
+        {site.partner}.
+      </p>
+      <p>
+        Napsat mi můžete na <a href={`mailto:${site.email}`}>{site.email}</a>, zavolat na
+        <a href={site.phoneHref}>{site.phone}</a>.
+      </p>
+      <p>
+        Údaje zpracovávám podle nařízení (EU) 2016/679 (GDPR) a zákona č. 110/2019 Sb., o zpracování
+        osobních údajů.
+      </p>
+
+      <h2>Jaké údaje zpracovávám</h2>
+      <h3>Když mi napíšete přes web</h3>
+      <ul>
+        <li>jméno, telefon, e-mail a text vaší zprávy,</li>
+        <li>údaje o nemovitosti, které sami uvedete (například při žádosti o odhad ceny),</li>
+        <li>
+          adresu stránky, ze které jste formulář odeslali, a z jakého odkazu nebo kampaně jste na web
+          přišli,
+        </li>
+        <li>informaci, zda jste udělili souhlas se zasíláním novinek, a znění, které jste při tom viděli.</li>
+      </ul>
+      <h3>Když spolu uzavřeme smlouvu</h3>
+      <ul>
+        <li>identifikační údaje: jméno, příjmení, titul, datum narození, rodné číslo, číslo dokladu totožnosti,</li>
+        <li>kontaktní údaje: adresa trvalého pobytu, doručovací adresa, telefon, e-mail,</li>
+        <li>údaje o nemovitosti: vlastnické vztahy, výpis z katastru, technické a popisné informace,</li>
+        <li>finanční údaje: číslo bankovního účtu, způsob financování,</li>
+        <li>
+          údaje potřebné k identifikaci a kontrole klienta podle zákona č. 253/2008 Sb. (zákon proti praní
+          špinavých peněz).
+        </li>
+      </ul>
+
+      <h2>Proč je zpracovávám a na jakém základě</h2>
+      <ul>
+        <li>
+          <strong>Vyřízení vašeho dotazu a jednání o smlouvě</strong> podle čl. 6 odst. 1 písm. b) GDPR.
+        </li>
+        <li>
+          <strong>Plnění smlouvy o realitním zprostředkování</strong> podle čl. 6 odst. 1 písm. b) GDPR.
+        </li>
+        <li>
+          <strong>Plnění právních povinností</strong> podle čl. 6 odst. 1 písm. c) GDPR, zejména podle
+          zákona č. 39/2020 Sb., o realitním zprostředkování, zákona č. 253/2008 Sb., občanského zákoníku
+          a daňových a účetních předpisů.
+        </li>
+        <li>
+          <strong>Oprávněný zájem</strong> podle čl. 6 odst. 1 písm. f) GDPR: evidence klientů, ochrana
+          právních nároků, ochrana formulářů před zneužitím a přímý marketing vůči stávajícím klientům.
+        </li>
+        <li>
+          <strong>Váš souhlas</strong> podle čl. 6 odst. 1 písm. a) GDPR: zasílání novinek e-mailem
+          a měření návštěvnosti a reklamy. Souhlas je dobrovolný a můžete ho kdykoli odvolat.
+        </li>
+      </ul>
+
+      <h2>Jak dlouho údaje uchovávám</h2>
+      <ul>
+        <li>dotazy z webu, ze kterých nevznikne spolupráce: nejdéle 2 roky od poslední komunikace,</li>
+        <li>údaje ze smlouvy: po dobu jejího trvání a 10 let od ukončení,</li>
+        <li>údaje pro účely zákona č. 253/2008 Sb.: 10 let od ukončení obchodu,</li>
+        <li>účetní a daňové doklady: 10 let od konce zdaňovacího období,</li>
+        <li>údaje zpracovávané na základě souhlasu: do odvolání souhlasu, nejdéle 5 let.</li>
+      </ul>
+
+      <h2>Komu údaje předávám</h2>
+      <ul>
+        <li>společnosti {site.partner}, jejímž jsem smluvním partnerem,</li>
+        <li>advokátům, notářům, znalcům a bankám, pokud je to k obchodu potřeba,</li>
+        <li>katastrálním úřadům, finančním úřadům a dalším orgánům veřejné moci, když to ukládá zákon,</li>
+        <li>poskytovatelům IT, účetních a daňových služeb na základě zpracovatelských smluv,</li>
+        <li>realitním portálům (například Sreality.cz) jen v rozsahu nutném pro inzerci nemovitosti.</li>
+      </ul>
+      <p>
+        Web a databázi dotazů provozuji u společnosti Cloudflare. Dotazy z formulářů jsou uložené
+        v datovém centru v Evropské unii. Cloudflare je společnost se sídlem v USA, a pokud by při
+        poskytování služby došlo k předání údajů mimo EU, děje se tak na základě rozhodnutí Evropské
+        komise o odpovídající ochraně (EU–US Data Privacy Framework) a standardních smluvních doložek.
+      </p>
+
+      <h2>Ochrana formulářů před roboty</h2>
+      <p>
+        Formuláře chrání služba Cloudflare Turnstile. Při odeslání ověřuje, že formulář vyplnil člověk,
+        a zpracovává k tomu technické údaje o vašem prohlížeči a IP adresu. Nepoužívá je k reklamě.
+      </p>
+
+      <h2>Cookies a měření</h2>
+      <p>
+        Web zatím nepoužívá žádné měřicí ani reklamní cookies. Až je začne používat, zeptá se vás
+        předem na souhlas a tento text doplním o podrobnosti.
+      </p>
+
+      <h2>Vaše práva</h2>
+      <ul>
+        <li>právo na přístup k údajům (čl. 15 GDPR),</li>
+        <li>právo na opravu (čl. 16),</li>
+        <li>právo na výmaz (čl. 17),</li>
+        <li>právo na omezení zpracování (čl. 18),</li>
+        <li>právo na přenositelnost údajů (čl. 20),</li>
+        <li>právo vznést námitku proti zpracování, včetně přímého marketingu (čl. 21),</li>
+        <li>právo kdykoli odvolat souhlas,</li>
+        <li>
+          právo podat stížnost u Úřadu pro ochranu osobních údajů,
+          <a href="https://www.uoou.cz" target="_blank" rel="noopener">www.uoou.cz</a>.
+        </li>
+      </ul>
+      <p>
+        Stačí napsat na <a href={`mailto:${site.email}`}>{site.email}</a>. Žádost vyřídím nejpozději do
+        jednoho měsíce.
+      </p>
+
+      <h2>Změny zásad</h2>
+      <p>Zásady můžu upravit. Aktuální znění najdete vždy na této stránce i s datem poslední úpravy.</p>
+    </div>
+  </article>
+</Base>

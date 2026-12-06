@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+
+<Base title={`Děkuji za zprávu | ${site.name}`} description="Vaše zpráva dorazila. Ozvu se vám do 24 hodin.">
+  <section class="container-page py-24 text-center md:py-32">
+    <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+      <Icon name="check" class="h-8 w-8" />
+    </div>
+    <h1 class="text-4xl font-extrabold tracking-tight text-ink-900 md:text-5xl">Děkuji, zpráva dorazila</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-slate-600">
+      Ozvu se vám do 24 hodin. Kdyby to spěchalo, zavolejte mi rovnou.
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+      <a href={site.phoneHref} class="btn-primary"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
+      <a href="/" class="btn-secondary">Zpět na úvod</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,186 @@
+// POST /api/lead
+// Přijme formulář z webu, ověří Turnstile a zapíše lead do D1.
+// Zápis do puls-crm přibude v kroku 4 (sloupec crm_synced_at zůstává prázdný).
+
+import type { Env } from '../index';
+
+const TYPES = ['odhad', 'poptavka', 'ebook', 'kontakt', 'chat'] as const;
+type LeadType = (typeof TYPES)[number];
+
+const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+// Znění informace u formuláře. Ukládá se ke každému leadu, aby šlo doložit,
+// co člověk při odeslání viděl. Při změně textu ve formuláři změnit i tady.
+export const CONSENT_TEXT_VERSION = '2026-12-06';
+const CONSENT_INFO =
+  'Odesláním formuláře beru na vědomí zpracování osobních údajů za účelem vyřízení dotazu podle Zásad ochrany osobních údajů.';
+const CONSENT_MARKETING =
+  'Souhlasím se zasíláním novinek a tipů k nemovitostem e-mailem. Souhlas mohu kdykoli odvolat.';
+
+interface LeadInput {
+  type: LeadType;
+  name: string | null;
+  email: string | null;
+  phone: string | null;
+  message: string | null;
+  listingId: number | null;
+  payload: Record<string, unknown> | null;
+  utm: Record<'source' | 'medium' | 'campaign' | 'content' | 'term', string | null>;
+  referrer: string | null;
+  landingPage: string | null;
+  consentMarketing: boolean;
+}
+
+class InputError extends Error {}
+
+function text(value: unknown, max: number): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, max) : null;
+}
+
+function parseLead(data: Record<string, unknown>): LeadInput {
+  const type = text(data.type, 20) ?? 'kontakt';
+  if (!TYPES.includes(type as LeadType)) throw new InputError('Neznámý typ formuláře.');
+
+  const name = text(data.name, 120);
+  const email = text(data.email, 200);
+  const phone = text(data.phone, 40);
+
+  if (!name) throw new InputError('Napište prosím své jméno.');
+  if (!email && !phone) throw new InputError('Nechte mi prosím telefon nebo e-mail, ať se vám můžu ozvat.');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new InputError('E-mail nevypadá správně.');
+  if (phone && !/^[+\d][\d\s()/-]{7,}$/.test(phone)) throw new InputError('Telefon nevypadá správně.');
+
+  const listingId = Number(data.listing_id);
+  const payload =
+    data.payload && typeof data.payload === 'object' && !Array.isArray(data.payload)
+      ? (data.payload as Record<string, unknown>)
+      : null;
+  if (payload && JSON.stringify(payload).length > 8000) throw new InputError('Formulář je příliš dlouhý.');
+
+  return {
+    type: type as LeadType,
+    name,
+    email,
+    phone,
+    message: text(data.message, 4000),
+    listingId: Number.isInteger(listingId) && listingId > 0 ? listingId : null,
+    payload,
+    utm: {
+      source: text(data.utm_source, 200),
+      medium: text(data.utm_medium, 200),
+      campaign: text(data.utm_campaign, 200),
+      content: text(data.utm_content, 200),
+      term: text(data.utm_term, 200),
+    },
+    referrer: text(data.referrer, 500),
+    landingPage: text(data.landing_page, 500),
+    consentMarketing: data.consent_marketing === true || data.consent_marketing === 'on' || data.consent_marketing === '1',
+  };
+}
+
+async function verifyTurnstile(token: string | null, request: Request, env: Env): Promise<boolean> {
+  if (!token || !env.TURNSTILE_SECRET) return false;
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) body.set('remoteip', ip);
+  try {
+    // TURNSTILE_VERIFY_URL slouží jen pro lokální testy bez přístupu k internetu.
+    const res = await fetch(env.TURNSTILE_VERIFY_URL || VERIFY_URL, { method: 'POST', body });
+    const result = (await res.json()) as { success?: boolean };
+    return result.success === true;
+  } catch {
+    return false;
+  }
+}
+
+async function insertLead(db: D1Database, lead: LeadInput): Promise<number> {
+  const consentText = lead.consentMarketing
+    ? `[${CONSENT_TEXT_VERSION}] ${CONSENT_INFO} ${CONSENT_MARKETING}`
+    : `[${CONSENT_TEXT_VERSION}] ${CONSENT_INFO}`;
+
+  const result = await db
+    .prepare(
+      `INSERT INTO leads (
+        created_at, type, name, email, phone, message, listing_id, payload_json,
+        utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+        referrer, landing_page, consent_marketing, consent_text
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(
+      new Date().toISOString(),
+      lead.type,
+      lead.name,
+      lead.email,
+      lead.phone,
+      lead.message,
+      lead.listingId,
+      lead.payload ? JSON.stringify(lead.payload) : null,
+      lead.utm.source,
+      lead.utm.medium,
+      lead.utm.campaign,
+      lead.utm.content,
+      lead.utm.term,
+      lead.referrer,
+      lead.landingPage,
+      lead.consentMarketing ? 1 : 0,
+      consentText,
+    )
+    .run();
+  return result.meta.last_row_id;
+}
+
+export async function handleLead(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') {
+    return Response.json({ error: 'Metoda není povolena.' }, { status: 405, headers: { Allow: 'POST' } });
+  }
+
+  // Formulář posílá JSON. Bez JavaScriptu přijde běžné odeslání formuláře,
+  // na které odpovídáme přesměrováním místo JSON.
+  const isJson = (request.headers.get('Content-Type') ?? '').includes('application/json');
+  const fail = (message: string, status: number) =>
+    isJson
+      ? Response.json({ error: message }, { status })
+      : new Response(`${message}\n\nVraťte se prosím zpět a zkuste to znovu.`, {
+          status,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+
+  let data: Record<string, unknown>;
+  try {
+    data = isJson
+      ? ((await request.json()) as Record<string, unknown>)
+      : Object.fromEntries(await request.formData());
+  } catch {
+    return fail('Formulář se nepodařilo přečíst.', 400);
+  }
+  if (!data || typeof data !== 'object') return fail('Formulář se nepodařilo přečíst.', 400);
+
+  // Past na roboty: pole, které člověk nevidí. Tváříme se, že vše proběhlo.
+  if (text(data.website, 10)) {
+    return isJson ? Response.json({ ok: true }) : Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
+  }
+
+  let lead: LeadInput;
+  try {
+    lead = parseLead(data);
+  } catch (err) {
+    if (err instanceof InputError) return fail(err.message, 400);
+    throw err;
+  }
+
+  const token = text(data['cf-turnstile-response'], 4000);
+  if (!(await verifyTurnstile(token, request, env))) {
+    return fail('Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo mi zavolejte.', 403);
+  }
+
+  try {
+    await insertLead(env.DB, lead);
+  } catch (err) {
+    console.error('Zápis leadu selhal', err);
+    return fail('Zprávu se nepodařilo uložit. Zkuste to prosím znovu, nebo mi zavolejte.', 500);
+  }
+
+  return isJson ? Response.json({ ok: true }) : Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
+}
