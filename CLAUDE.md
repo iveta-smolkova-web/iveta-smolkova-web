@@ -38,7 +38,7 @@ Postup a měřítka jsou ve skillech v `.claude/skills/` (art direction, návrh 
 - `worker/` – Worker. Obsluhuje jen `/api/*` a cron, zbytek jde ze statických souborů.
 - `migrations/` – schéma D1.
 - `redirects/_redirects` – přesměrování starých adres z WordPressu. `npm run build` ho kopíruje do `dist/`. Staré články z roku 2019, rubriky a štítky vedou na `/blog`, e-book zatím dočasně (302) na úvod. Pravidlo `/blog/*` tam být nesmí, přebilo by převedené články.
-- `public/brand/` – logo, portrét, favicon. Na webu se používá `iveta-logo.png` (oříznuté na obsah), `iveta-logo-full.png` s okraji zůstává pro strukturovaná data.
+- `public/brand/` – logo, portrét, favicon. Na webu je logo jako SVG, obkreslené z původního `iveta-logo.png` (tvar beze změny). `iveta-logo.svg` je pro světlou plochu (zlatá `brand-600` kvůli kontrastu, jméno lehce zesílené obrysem), `iveta-logo-tmave.svg` pro tmavou (světlé jméno, zlatá `brand-400`). PNG zůstávají jako zdroj, `iveta-logo-full.png` s okraji pro strukturovaná data.
 - Na telefonu stojí Iveta v úvodu hned vedle textu (malý výřez na lince nad tlačítkem), velký výřez je až od šířky `md`.
 - Karty inzerátů mají fotku v poměru 4 : 3 (`ratio="classic"`), stejně jako zdrojové fotky, ať se neořízne vodoznak vizualizace.
 - `src/lib/site.ts` – telefon, e-mail, navigace a hlavní výzva (`mainCta`). Kontaktní údaje nepsat do stránek natvrdo.
@@ -129,6 +129,7 @@ Texty z něj lze převzít, kód ne.
 ## Ostrá doména
 
 - Od 10. 12. 2026 běží web na ivetasmolkova.cz. Doména i www jsou připojené k Workeru jako vlastní domény (Cloudflare, Worker, Domains & Routes), www přesměruje Worker na hlavní doménu. Pošta zůstala u WEDOS (MX beze změny).
+- Aplikace Netlify je na GitHubu pozastavená (10. 12. 2026), starý projekt cool-speculoos-90047e už nestaví.
 - Postup návratu je v `docs/prepnuti-domeny.md`. Starý web běžel na 89.221.213.63 (záznamy A pro ivetasmolkova.cz a www, s proxy). Starý hosting nerušit aspoň měsíc.
 - `indexable` v `src/lib/site.ts` je `true`. Testovací adresu a náhledy drží mimo vyhledávače Worker (`X-Robots-Tag` a vlastní robots.txt). Proto Worker běží i pro stránky (`run_worker_first`), statické soubory jdou mimo něj.
 - V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI (ověřeno 10. 12. 2026, vše povoleno).
@@ -139,7 +140,6 @@ Texty z něj lze převzít, kód ne.
 
 - Nahradit zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
 - Doplnit identifikátory Skliku do `tracking` v `src/lib/site.ts` a přihlášení pro noční stahování čísel (viz Měření).
-- Odpojit starý projekt na Netlify (cool-speculoos-90047e) od repozitáře.
 - Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (Search Console, Bing, Seznam, mapa webu, kontrola odpovědí AI).
 - Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
 
