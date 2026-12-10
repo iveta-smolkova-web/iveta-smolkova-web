@@ -126,17 +126,22 @@ Texty z něj lze převzít, kód ne.
 - Obrázky s polem `defect` (vložený nesmyslný text) se na webu nepoužívají.
 - Odkazy na úložiště Higgsfieldu na web nikdy nevkládat, vždy stáhnout do repozitáře.
 
-## Před přepnutím na ostrou doménu
+## Ostrá doména
 
-- Postup přepnutí a návratu je v `docs/prepnuti-domeny.md`.
-- `indexable` v `src/lib/site.ts` je `true`. Testovací adresu a náhledy drží mimo vyhledávače Worker (`X-Robots-Tag` a vlastní robots.txt), www přesměruje na hlavní doménu. Proto Worker běží i pro stránky (`run_worker_first`), statické soubory jdou mimo něj.
-- V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI.
-- Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (ověření robots.txt a llms.txt, nástroje pro správce webu, kontrola odpovědí AI).
-- Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
-- Nahradit všechny zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
-- Odstranit zkušební inzeráty z D1 (řádky s id od 9001). Ze souborů už jsou pryč.
-- Doplnit měřicí identifikátory do `tracking` v `src/lib/site.ts` a přihlášení pro noční stahování čísel (viz Měření).
+- Od 10. 12. 2026 běží web na ivetasmolkova.cz. Doména i www jsou připojené k Workeru jako vlastní domény (Cloudflare, Worker, Domains & Routes), www přesměruje Worker na hlavní doménu. Pošta zůstala u WEDOS (MX beze změny).
+- Postup návratu je v `docs/prepnuti-domeny.md`. Starý web běžel na 89.221.213.63 (záznamy A pro ivetasmolkova.cz a www, s proxy). Starý hosting nerušit aspoň měsíc.
+- `indexable` v `src/lib/site.ts` je `true`. Testovací adresu a náhledy drží mimo vyhledávače Worker (`X-Robots-Tag` a vlastní robots.txt). Proto Worker běží i pro stránky (`run_worker_first`), statické soubory jdou mimo něj.
+- V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI (ověřeno 10. 12. 2026, vše povoleno).
+- Kanonická adresa stránky je bez přípony `.html` a úvod je `/`, stejně jako v sitemap.xml.
 - Na web nedávat konkrétní lhůty prodeje ani jiné sliby, které nejdou doložit. Reference jsou skutečné, převzaté z původního webu ivetasmolkova.cz/reference.
+
+## Zbývá po přepnutí
+
+- Nahradit zástupné obrázky ze `src/assets/placeholder/` fotkami z profesionálního focení.
+- Doplnit identifikátory Skliku do `tracking` v `src/lib/site.ts` a přihlášení pro noční stahování čísel (viz Měření).
+- Odpojit starý projekt na Netlify (cool-speculoos-90047e) od repozitáře.
+- Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (Search Console, Bing, Seznam, mapa webu, kontrola odpovědí AI).
+- Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
 
 ## Dočasná řešení
 
@@ -152,7 +157,7 @@ Texty z něj lze převzít, kód ne.
 6. Import ze zdroje, až bude jasné, co dá Proradost.
 7. Chatbot s odhadem jako ostrůvek, logika do Workeru. Hotovo jako komponenta Astro se skriptem, bez Reactu.
 8. Měření, cookie lišta, noční stahování čísel. Hotovo, čeká na identifikátory a přihlášení ke Google.
-9. Přesměrování starých adres a přepnutí domény.
+9. Přesměrování starých adres a přepnutí domény. Hotovo 10. 12. 2026.
 
 ## Vyhledávače a AI
 
