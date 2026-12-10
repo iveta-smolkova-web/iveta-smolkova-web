@@ -98,6 +98,7 @@ Texty z něj lze převzít, kód ne.
 - Výši provize na webu neuvádět (6. 12. 2026).
 - Kroky pronájmu, stránka O mně, šest převzatých článků a body „V čem je to u mě jinak“ schváleny (6. 12. 2026).
 - Upozornění na nový lead e-mailem jde na adresu zadavatele (secret `NOTIFY_TO`), odesílá se z domény honzakeller.cz (`NOTIFY_FROM`). Doména ivetasmolkova.cz má poštu u WEDOS, Email Routing se na ní zapnout nesmí, přepsal by MX záznamy.
+- Web jde na ostrou doménu se zástupnými obrázky z Higgsfieldu, fotky z focení se doplní později (10. 12. 2026).
 - Zásady ochrany osobních údajů prošly právní kontrolou (6. 12. 2026). Po ní se měnil jen oddíl „Cookies a měření“ a přibyla stránka `/cookies`.
 
 ## puls-crm
