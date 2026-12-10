@@ -98,6 +98,7 @@ Texty z něj lze převzít, kód ne.
 - Výši provize na webu neuvádět (6. 12. 2026).
 - Kroky pronájmu, stránka O mně, šest převzatých článků a body „V čem je to u mě jinak“ schváleny (6. 12. 2026).
 - Upozornění na nový lead e-mailem jde na adresu zadavatele (secret `NOTIFY_TO`), odesílá se z domény honzakeller.cz (`NOTIFY_FROM`). Doména ivetasmolkova.cz má poštu u WEDOS, Email Routing se na ní zapnout nesmí, přepsal by MX záznamy.
+- Web jde na ostrou doménu se zástupnými obrázky z Higgsfieldu, fotky z focení se doplní později (10. 12. 2026).
 - Zásady ochrany osobních údajů prošly právní kontrolou (6. 12. 2026). Po ní se měnil jen oddíl „Cookies a měření“ a přibyla stránka `/cookies`.
 
 ## puls-crm
@@ -127,7 +128,8 @@ Texty z něj lze převzít, kód ne.
 
 ## Před přepnutím na ostrou doménu
 
-- V `src/lib/site.ts` přepnout `indexable` na `true`: zmizí `noindex` a `robots.txt` pustí vyhledávače i roboty AI.
+- Postup přepnutí a návratu je v `docs/prepnuti-domeny.md`.
+- `indexable` v `src/lib/site.ts` je `true`. Testovací adresu a náhledy drží mimo vyhledávače Worker (`X-Robots-Tag` a vlastní robots.txt), www přesměruje na hlavní doménu. Proto Worker běží i pro stránky (`run_worker_first`), statické soubory jdou mimo něj.
 - V nastavení domény na Cloudflare nesmí být zapnuté blokování robotů AI.
 - Projít oddíl „Při přepnutí domény“ v `docs/profily-a-ai.md` (ověření robots.txt a llms.txt, nástroje pro správce webu, kontrola odpovědí AI).
 - Jednotné údaje pro profily mimo web (Google, Firmy.cz, Sreality, sociální sítě) jsou v `docs/profily-a-ai.md`.
