@@ -17,7 +17,10 @@ interface Props {
 
 const { title, description, image = '/brand/iveta-portrait.jpg' } = Astro.props;
 const siteUrl = Astro.site!.toString();
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// Při sestavení do souborů má Astro.url příponu .html (úvod /index.html). Kanonická adresa má být
+// ta, na které stránka opravdu běží: bez přípony a úvod jako /. Stejný tvar používá sitemap.xml.
+const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, Astro.site).toString();
 const imageUrl = new URL(image, Astro.site).toString();
 ---
 
