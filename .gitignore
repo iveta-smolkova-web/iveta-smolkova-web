@@ -7,3 +7,5 @@ dist/
 .env.*
 .DS_Store
 .wrangler-seed.sql
+__pycache__/
+scripts/irmonitor-ceny/nabidky.db
