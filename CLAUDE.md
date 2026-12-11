@@ -67,11 +67,18 @@ Texty z něj lze převzít, kód ne.
 ## Leady a formuláře
 
 - Formulář je `src/components/LeadForm.astro`, zpracování `worker/api/lead.ts`, cíl `POST /api/lead`.
-- Hlavní výzva webu (`mainCta`) vede na `/odhad-ceny`. Formulář ocenění `src/components/ValuationForm.astro` má tři kroky, kontakt až v posledním. Odpovědi z prvních kroků jdou v poli `payload` a shrnuté ve zprávě. Text o zpracování údajů má stejný jako `LeadForm`.
+- Hlavní výzva webu (`mainCta`) vede na `/odhad-ceny`. Formulář ocenění `src/components/ValuationForm.astro` má tři kroky, kontakt až v posledním. Plocha (`area`) a dispozice (`layout`) jsou nepovinné, plocha je potřeba pro okamžitý odhad. Odpovědi z prvních kroků jdou v poli `payload` a shrnuté ve zprávě. Text o zpracování údajů má stejný jako `LeadForm`.
 - Databáze D1 `ivetasmolkova-web` je v evropské jurisdikci. Migrace: `npx wrangler d1 migrations apply ivetasmolkova-web --remote`.
 - Text o zpracování údajů u formuláře musí odpovídat konstantám ve `worker/api/lead.ts`; při změně zvýšit `CONSENT_TEXT_VERSION`.
 - Údaje o zdroji návštěvy (UTM) se berou jen z aktuální adresy. Do prohlížeče se bez souhlasu nic neukládá.
 - Lokální test: `npm run preview`. Turnstile se lokálně neověří bez internetu, pro testy jde nastavit `TURNSTILE_VERIFY_URL`.
+
+## Okamžitý odhad
+
+- Formulář ocenění se ptá i na plochu. S ní Worker po odeslání vrátí rozmezí nabídkových cen podobných nemovitostí v okrese (`worker/odhad.ts`) a formulář ho ukáže místo sebe. Bez plochy, u neznámé obce nebo při málo nabídkách (méně než `MIN_NABIDEK`) jde člověk na `/dekujeme` jako dřív.
+- Ceny za m² jsou v tabulce `price_index` (migrace `0003`). Plní ji každou noc skript `scripts/irmonitor-ceny/sber_cen.py` na Mac Mini z IRmonitoru, ne Worker (parsování XML by se nevešlo do limitu bezplatného tarifu). Postup, pravidla rozmezí a pokrytí jsou v `docs/odhad-ceny.md`.
+- Jsou to nabídkové ceny z inzerátů a na webu se to tak vždy píše, i s počtem nabídek, okresem a obdobím. Číslo se nenadsazuje ani neupravuje mimo pravidla v `docs/odhad-ceny.md`. Rozmezí, které člověk viděl, se ukládá k leadu (`payload.odhad`) a jde do zprávy v puls-crm.
+- Okres se hledá podle `src/data/obce-okresy.json` (skript `scripts/obce-okresy.mjs`). Kódy okresů jsou stejné jako DistrictId v IRmonitoru.
 
 ## Asistentka
 

@@ -7,6 +7,7 @@
 import type { Env } from '../index';
 import { syncLeadToCrm } from '../crm';
 import { notifyLead } from '../notify';
+import { rozmeziTextem, spocitejOdhad, type Odhad } from '../odhad';
 
 const TYPES = ['odhad', 'poptavka', 'ebook', 'kontakt', 'chat'] as const;
 type LeadType = (typeof TYPES)[number];
@@ -227,6 +228,29 @@ export async function handleLead(request: Request, env: Env, ctx: ExecutionConte
     return fail('Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo mi zavolejte.', 403);
   }
 
+  // Okamžitý odhad (worker/odhad.ts). Ukázané rozmezí se uloží k leadu, ať Iveta na schůzce ví,
+  // jaké číslo člověk viděl. Když se odhad spočítat nedá nebo výpočet selže, formulář projde bez něj.
+  let odhad: Odhad | null = null;
+  if (lead.type === 'odhad' && lead.payload) {
+    try {
+      odhad = await spocitejOdhad(env.DB, lead.payload);
+    } catch (err) {
+      console.error('Výpočet odhadu selhal', err);
+    }
+    if (odhad) {
+      lead = {
+        ...lead,
+        payload: { ...lead.payload, odhad },
+        message: [
+          lead.message,
+          `Na webu ukázané rozmezí: ${rozmeziTextem(odhad)} (nabídkové ceny, okres ${odhad.okres}, ${odhad.n} nabídek)`,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      };
+    }
+  }
+
   let saved: { id: number; lead: LeadInput };
   try {
     saved = await insertLead(env.DB, lead);
@@ -262,5 +286,6 @@ export async function handleLead(request: Request, env: Env, ctx: ExecutionConte
     }).catch((err) => console.error(`Upozornění na lead ${saved.id} se neodeslalo`, err)),
   );
 
-  return isJson ? Response.json({ ok: true }) : Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
+  if (!isJson) return Response.redirect(new URL('/dekujeme', request.url).toString(), 303);
+  return Response.json(odhad ? { ok: true, odhad } : { ok: true });
 }

@@ -59,12 +59,23 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
         ))
       }
     </div>
-    <div class="mt-6">
-      <label class="text-sm font-semibold text-ink-900" for="vf-size">
-        Velikost <span class="font-normal text-slate-500">(nepovinné)</span>
-      </label>
-      <input class={field} id="vf-size" name="size" type="text" maxlength="120" placeholder="Třeba 3+1, 74 m²" />
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="text-sm font-semibold text-ink-900" for="vf-area">
+          <span class="vf-area-label">Užitná plocha v m²</span> <span class="font-normal text-slate-500">(nepovinné)</span>
+        </label>
+        <input class={field} id="vf-area" name="area" type="text" inputmode="decimal" maxlength="12" placeholder="Třeba 68" autocomplete="off" />
+      </div>
+      <div class="vf-layout-wrap">
+        <label class="text-sm font-semibold text-ink-900" for="vf-layout">
+          Dispozice <span class="font-normal text-slate-500">(nepovinné)</span>
+        </label>
+        <input class={field} id="vf-layout" name="layout" type="text" maxlength="40" placeholder="Třeba 3+1" autocomplete="off" />
+      </div>
     </div>
+    <p class="mt-2 text-sm text-slate-500">
+      S plochou vám po odeslání rovnou ukážu, za kolik se podobné nemovitosti v okolí nabízejí. Funguje to tam, kde mám dost nabídek ke srovnání.
+    </p>
     <p class="mt-6 text-sm font-semibold text-ink-900">Kdy chcete prodávat?</p>
     <div class="mt-2 grid gap-3 sm:grid-cols-3">
       {
@@ -106,6 +117,29 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
 
   <p class="vf-error mt-6 hidden rounded-md bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></p>
 
+  <!-- Okamžitý odhad. Vyplní ho skript, když Worker vrátí rozmezí (worker/odhad.ts). -->
+  <div class="vf-result mt-2 hidden scroll-mt-28" role="status" aria-live="polite">
+    <div class="rounded-md border border-line bg-paper-dark p-6 md:p-8">
+      <p class="eyebrow">Orientační rozmezí</p>
+      <h2 class="vf-result-title text-xl font-bold text-ink-900" tabindex="-1">
+        Podobné <span class="vf-r-typ">byty</span> v okolí se teď nabízejí za
+      </h2>
+      <p class="vf-r-range mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight text-petrol-900 md:text-5xl"></p>
+      <p class="vf-r-basis mt-4 text-sm leading-relaxed text-slate-600"></p>
+      <p class="mt-6 leading-relaxed text-slate-700">
+        Kde v tom rozmezí skončí ta vaše, rozhoduje stav, patro, okolí a hlavně příprava. S dobrými fotkami
+        a home stagingem míříme k horní hranici. Přesnou cenu vám řeknu na místě a ukážu, z čeho vychází.
+      </p>
+      <p class="mt-6 font-semibold text-ink-900">Ozvu se vám do 24 hodin.</p>
+      <p class="mt-2 text-slate-700">
+        Nechcete čekat?
+        <a href={site.phoneHref} class="link-arrow ml-2 whitespace-nowrap" data-contact="phone"
+          ><Icon name="phone" class="h-4 w-4 text-petrol-500" />{site.phone}</a
+        >
+      </p>
+    </div>
+  </div>
+
   <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
     <button type="button" class="vf-next btn-primary hidden w-full sm:w-auto">
       Pokračovat <Icon name="arrow-right" class="h-5 w-5" />
@@ -131,7 +165,42 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <script>
+  import { trackLead } from '../lib/tracking';
+
   const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+  const TYP_MNOZNE: Record<string, string> = { byt: 'byty', dum: 'domy', pozemek: 'pozemky' };
+  const TYP_2P: Record<string, string> = { byt: 'bytů', dum: 'domů', pozemek: 'pozemků' };
+
+  interface Odhad {
+    od: number;
+    do: number;
+    typ: string;
+    plocha: number;
+    okres: string;
+    n: number;
+    obdobiOd: string;
+    obdobiDo: string;
+  }
+
+  // „4,2 až 5,6 mil. Kč“, „850 tis. až 1,1 mil. Kč“. Stejně jako rozmeziTextem ve worker/odhad.ts.
+  const rozmezi = (o: Odhad) => {
+    const mil = (v: number) => (Math.round(v / 100_000) / 10).toString().replace('.', ',');
+    const tis = (v: number) => String(Math.round(v / 1000));
+    if (o.od >= 1_000_000) return `${mil(o.od)} až ${mil(o.do)} mil. Kč`;
+    if (o.do >= 1_000_000) return `${tis(o.od)} tis. až ${mil(o.do)} mil. Kč`;
+    return `${tis(o.od)} až ${tis(o.do)} tis. Kč`;
+  };
+
+  // „od června do prosince 2026“, případně s rokem u obou měsíců.
+  const obdobi = (from: string, to: string) => {
+    const [y1, m1] = from.split('-').map(Number);
+    const [y2, m2] = to.split('-').map(Number);
+    if (!y1 || !m1 || !y2 || !m2) return '';
+    if (y1 === y2 && m1 === m2) return `${m2 === 9 ? 'ze' : 'z'} ${MESICE[m2 - 1]} ${y2}`;
+    return y1 === y2 ? `od ${MESICE[m1 - 1]} do ${MESICE[m2 - 1]} ${y2}` : `od ${MESICE[m1 - 1]} ${y1} do ${MESICE[m2 - 1]} ${y2}`;
+  };
+
   const form = document.querySelector<HTMLFormElement>('form.valuation-form');
 
   if (form) {
@@ -213,12 +282,14 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
         property_type: value('property_type'),
         locality: value('locality'),
         condition: value('condition'),
-        size: value('size'),
+        area: value('area'),
+        layout: value('layout'),
         timing: value('timing'),
       };
       const message = [
         `Ocenění: ${payload.property_type || 'neuvedeno'}, ${payload.locality || 'lokalita neuvedena'}`,
-        payload.size && `Velikost: ${payload.size}`,
+        payload.area && `Plocha: ${payload.area} m²`,
+        payload.layout && `Dispozice: ${payload.layout}`,
         payload.condition && `Stav: ${payload.condition}`,
         payload.timing && `Prodej: ${payload.timing}`,
       ]
@@ -250,6 +321,8 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
           body: JSON.stringify(data),
         });
         if (res.ok) {
+          const body = (await res.json().catch(() => null)) as { odhad?: Odhad } | null;
+          if (body?.odhad) return showResult(body.odhad);
           location.href = '/dekujeme?typ=odhad';
           return;
         }
@@ -262,6 +335,35 @@ const timings = ['Co nejdřív', 'Do půl roku', 'Zatím jen zjišťuji cenu'];
       submit.textContent = submitLabel;
       if (widget !== undefined) (window as any).turnstile?.reset(widget);
     });
+
+    // Rozmezí se ukáže místo formuláře. Konverze se změří tady, protože na /dekujeme se nepřechází.
+    function showResult(o: Odhad) {
+      const box = form!.querySelector<HTMLElement>('.vf-result')!;
+      box.querySelector('.vf-r-typ')!.textContent = TYP_MNOZNE[o.typ] ?? 'nemovitosti';
+      box.querySelector('.vf-r-range')!.textContent = rozmezi(o);
+      const plocha = o.plocha.toString().replace('.', ',');
+      box.querySelector('.vf-r-basis')!.textContent =
+        [`Spočítáno na vašich ${plocha} m² z ${o.n} nabídek ${TYP_2P[o.typ] ?? ''}`, `v okrese ${o.okres}`, obdobi(o.obdobiOd, o.obdobiDo)]
+          .filter(Boolean)
+          .join(' ') +
+        '. Jsou to ceny z inzerátů, skutečná prodejní cena bývá jiná.';
+      [...form!.children].forEach((el) => {
+        if (el !== box) (el as HTMLElement).hidden = true;
+      });
+      box.classList.remove('hidden');
+      box.querySelector<HTMLElement>('.vf-result-title')?.focus();
+      box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      trackLead('odhad');
+    }
+
+    // U pozemku se ptáme na výměru a dispozice nedává smysl.
+    form.querySelectorAll<HTMLInputElement>('input[name="property_type"]').forEach((input) =>
+      input.addEventListener('change', () => {
+        const pozemek = input.checked && input.value === 'Pozemek';
+        form.querySelector('.vf-area-label')!.textContent = pozemek ? 'Výměra pozemku v m²' : 'Užitná plocha v m²';
+        form.querySelector<HTMLElement>('.vf-layout-wrap')!.hidden = pozemek;
+      }),
+    );
 
     show(0, false);
   }
