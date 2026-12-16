@@ -90,7 +90,7 @@ const tilePlain = 'bg-white/[0.06] text-white ring-1 ring-inset ring-white/15';
       </div>
     </div>
     <div class="border-t border-white/15 bg-black/15">
-      <dl class="container-page grid sm:grid-cols-3 sm:divide-x sm:divide-white/15">
+      <dl class="container-page grid sm:grid-cols-3 sm:divide-x sm:divide-white/15 lg:grid-cols-[1fr_auto_1fr]">
         {[
           ['12 let', 'v realitách'],
           ['Olomouc, Brno, Zlín, Ostrava', 'kde prodávám'],
@@ -98,7 +98,7 @@ const tilePlain = 'bg-white/[0.06] text-white ring-1 ring-inset ring-white/15';
         ].map(([big, small]) => (
           <div class="flex flex-col-reverse border-b border-white/15 py-5 last:border-b-0 sm:border-b-0 sm:px-8 sm:py-7 sm:first:pl-0">
             <dt class="text-sm text-petrol-100">{small}</dt>
-            <dd class="text-xl font-extrabold tracking-tight text-white md:text-2xl">{big}</dd>
+            <dd class="text-xl font-extrabold tracking-tight text-white md:text-2xl lg:whitespace-nowrap">{big}</dd>
           </div>
         ))}
       </dl>
