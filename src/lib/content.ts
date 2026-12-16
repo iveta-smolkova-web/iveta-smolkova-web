@@ -163,6 +163,6 @@ export const faqs = [
   },
   {
     q: 'V jakých lokalitách působíte?',
-    a: 'Především Olomouc a okolí, běžně ale vedu obchody i v Brně a Zlíně. Když si nejste jistí, jestli k vám dojedu, zavolejte. Většinou to jde vyřešit.',
+    a: 'Především Olomouc a okolí, běžně ale vedu obchody i v Brně, Zlíně a Ostravě. Když si nejste jistí, jestli k vám dojedu, zavolejte. Většinou to jde vyřešit.',
   },
 ];

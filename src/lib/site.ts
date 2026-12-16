@@ -12,7 +12,7 @@ export const site = {
   // WhatsApp na stejném čísle jako telefon.
   whatsappHref: 'https://wa.me/420777879317',
   email: 'iveta.smolkova@email.cz',
-  regions: ['Olomouc', 'Brno', 'Zlín'],
+  regions: ['Olomouc', 'Brno', 'Zlín', 'Ostrava'],
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/ivetasmolkova.cz/' },
     { label: 'Instagram', href: 'https://www.instagram.com/iveta.smolkova/' },
