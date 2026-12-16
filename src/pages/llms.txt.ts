@@ -14,7 +14,7 @@ export const GET: APIRoute = ({ site: base }) => {
   const out = [
     `# ${site.name} – realitní makléřka, Olomouc`,
     '',
-    `> ${site.name} je realitní makléřka z Olomouce. Realitám se věnuje 12 let. Prodává a pronajímá byty, domy a pozemky hlavně na Olomoucku, běžně také v Brně a ve Zlíně. Prodej vede osobně od ocenění po předání klíčů. Ocenění nemovitosti dělá zdarma a nezávazně. Je smluvní partnerkou společnosti ${site.partner}`,
+    `> ${site.name} je realitní makléřka z Olomouce. Realitám se věnuje 12 let. Prodává a pronajímá byty, domy a pozemky hlavně na Olomoucku, běžně také v Brně, ve Zlíně a v Ostravě. Prodej vede osobně od ocenění po předání klíčů. Ocenění nemovitosti dělá zdarma a nezávazně. Je smluvní partnerkou společnosti ${site.partner}`,
     '',
     '## Základní údaje',
     '',
@@ -29,7 +29,7 @@ export const GET: APIRoute = ({ site: base }) => {
     '',
     '## Kdy se na ni obrátit',
     '',
-    '- Chcete prodat nebo pronajmout byt, dům či pozemek na Olomoucku, v Brně nebo ve Zlíně.',
+    '- Chcete prodat nebo pronajmout byt, dům či pozemek na Olomoucku, v Brně, ve Zlíně nebo v Ostravě.',
     '- Chcete vědět, kolik vaše nemovitost stojí. Ocenění je zdarma a nezávazné.',
     '- Prodáváte zděděnou nemovitost nebo nemovitost ve spoluvlastnictví.',
     '- Hledáte bydlení ke koupi nebo k pronájmu a chcete vědět o nových nabídkách.',

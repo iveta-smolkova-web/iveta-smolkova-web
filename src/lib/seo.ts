@@ -3,7 +3,7 @@ import { services } from './content';
 
 const profiles = [site.srealityUrl, site.proradostUrl, ...site.social.map((x) => x.href)];
 const about =
-  'Mgr. Iveta Smolková je realitní makléřka z Olomouce. Realitám se věnuje 12 let, prodává a pronajímá byty, domy a pozemky na Olomoucku, v Brně a ve Zlíně. Prodej vede osobně od ocenění po předání klíčů. Je smluvní partnerkou REALITY PRORADOST s.r.o.';
+  'Mgr. Iveta Smolková je realitní makléřka z Olomouce. Realitám se věnuje 12 let, prodává a pronajímá byty, domy a pozemky na Olomoucku, v Brně, ve Zlíně a v Ostravě. Prodej vede osobně od ocenění po předání klíčů. Je smluvní partnerkou REALITY PRORADOST s.r.o.';
 
 /** Strukturovaná data o Ivetě a její praxi, vkládají se na každou stránku. */
 export function agentJsonLd(siteUrl: string) {
@@ -28,7 +28,7 @@ export function agentJsonLd(siteUrl: string) {
         telephone: site.phoneHref.replace('tel:', ''),
         email: site.email,
         worksFor: { '@id': `${url}/#agent` },
-        areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
+        areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín', 'Ostrava'],
         sameAs: profiles,
       },
       {
@@ -49,7 +49,7 @@ export function agentJsonLd(siteUrl: string) {
         employee: { '@id': `${url}/#iveta` },
         founder: { '@id': `${url}/#iveta` },
         description: about,
-        areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
+        areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín', 'Ostrava'],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Realitní služby',
@@ -122,7 +122,7 @@ export function serviceJsonLd(siteUrl: string, service: { name: string; descript
     description: service.description,
     url: `${url}${service.path}`,
     provider: { '@id': `${url}/#agent` },
-    areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín'],
+    areaServed: ['Olomouc', 'Olomoucký kraj', 'Brno', 'Zlín', 'Ostrava'],
   };
 }
 
